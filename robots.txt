@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://nazdabisnis-pixel.github.io/pusatcpns/sitemap.xml

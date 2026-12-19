@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kalkulator Skor SKD CPNS 2027 dan Cek Passing Grade</title>
+<meta name="claude:search" content="Kalkulator skor SKD CPNS gratis. Masukkan jumlah jawaban benar TWK dan TIU serta nilai TKP, lalu lihat total skor, status ambang batas tiap subtes, dan berapa soal lagi yang perlu dikejar. Halaman biru dengan aksen kuning, berbahasa Indonesia.">
+<meta name="description" content="Hitung skor SKD CPNS 2027 kamu: TWK, TIU, TKP. Langsung tahu lolos passing grade atau kurang berapa soal. Gratis, tanpa daftar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap"><nav><a class="brand" href="index.html">Pusat CPNS</a><a href="kalkulator.html">Kalkulator SKD</a><a href="kuis.html">Cek kesiapan</a><a href="contoh-soal.html">Contoh soal</a></nav></div></header>
+<div class="hero"><div class="wrap">
+<h1>Kalkulator skor SKD</h1>
+<p>Isi hasil tryout terakhirmu. Kamu langsung tahu subtes mana yang sudah aman dan berapa soal lagi yang perlu dikejar.</p>
+</div></div>
+<main class="wrap">
+<section class="grid">
+<div class="card">
+<h3>Hasil tryout kamu</h3>
+<p><label for="twk">TWK: jumlah jawaban benar (dari 30)</label><input id="twk" type="number" min="0" max="30" inputmode="numeric" value="14"></p>
+<p><label for="tiu">TIU: jumlah jawaban benar (dari 35)</label><input id="tiu" type="number" min="0" max="35" inputmode="numeric" value="15"></p>
+<p><label for="tkp">TKP: total nilai (45 sampai 225)</label><input id="tkp" type="number" min="0" max="225" inputmode="numeric" value="160"></p>
+<p class="muted">TWK dan TIU: benar = 5 poin, salah atau kosong = 0. TKP: tiap jawaban bernilai 1 sampai 5. Angka awal di atas hanya contoh.</p>
+</div>
+<div class="card" id="out" aria-live="polite"></div>
+</section>
+<section>
+<div class="cta" id="rec"></div>
+</section>
+<section class="muted">
+<p>Ambang batas yang dipakai: TWK 65, TIU 80, TKP 166 (formasi umum, seperti yang diberitakan untuk seleksi CPNS 2026). Formasi khusus bisa berbeda. Selalu cek pengumuman resmi di sscasn.bkn.go.id dan instansi tujuanmu. Kalkulator ini alat bantu belajar, bukan prediksi kelulusan.</p>
+</section>
+</main>
+<footer><div class="wrap">Pusat CPNS · Teman belajar SKD CPNS &amp; P3K. Bukan situs resmi BKN.</div></footer>
+<script>
+{
+const STORE='https://lynk.id/pusatcpns';
+const U={tryout:'https://lynk.id/pusatcpns/ozxkxzlgrdxl',twk:'https://lynk.id/pusatcpns/xnxpxjjwpp5z',tiu:'https://lynk.id/pusatcpns/qjx0xo4kj01r',tkp:'https://lynk.id/pusatcpns/88ewe8dnq0xd',all:'https://lynk.id/pusatcpns/dyqv17nyo8kn'};
+const S=[{k:'twk',n:'TWK',max:150,pg:65,mul:5,cap:30},{k:'tiu',n:'TIU',max:175,pg:80,mul:5,cap:35},{k:'tkp',n:'TKP',max:225,pg:166,mul:1,cap:225}];
+const $=i=>document.getElementById(i);
+function draw(){
+ let tot=0,ok=0,worst=null;
+ const rows=S.map(s=>{
+  let v=Math.max(0,Math.min(s.cap,parseInt($(s.k).value)||0));
+  const sc=v*s.mul;tot+=sc;const pass=sc>=s.pg;if(pass)ok++;
+  const gap=s.pg-sc;
+  if(!pass&&(!worst||gap/s.pg>worst.gap/worst.pg))worst={...s,gap};
+  const need=s.mul===5?Math.ceil(gap/5)+' soal benar lagi':gap+' poin lagi';
+  return `<p><b>${s.n}</b> ${sc} / ${s.max} · ambang ${s.pg} · ${pass?'<span class="pass">aman</span>':'<span class="fail">kurang '+need+'</span>'}</p><div class="bar"><i class="${pass?'':'low'}" style="width:${sc/s.max*100}%"></i><b style="left:${s.pg/s.max*100}%"></b></div>`;
+ }).join('');
+ $('out').innerHTML=`<h3>Skor kamu</h3><div class="big">${tot}<span class="muted"> / 550</span></div><p>${ok===3?'<span class="pass">Ketiga subtes melewati ambang batas.</span> Langkah berikutnya: menaikkan total skor, karena peringkat ditentukan total.':'<span class="fail">'+(3-ok)+' subtes belum melewati ambang batas.</span> Satu subtes saja kurang, kamu gugur walau total tinggi.'}</p>${rows}`;
+ let h;
+ if(worst){
+  h=`<h2>Fokus dulu di ${worst.n}</h2><p>${worst.n} paling jauh dari ambang batas. Latih ${worst.n} dengan bank soal khusus, lalu ukur lagi lewat tryout.</p><div class="row"><a class="btn" href="${U[worst.k]}">Bank soal ${worst.n} (Rp7.500)</a><a class="btn ghost" href="${U.tryout}">Tryout gratis 110 soal</a></div>`;
+ }else{
+  h=`<h2>Saatnya kejar total skor</h2><p>Persaingan formasi ditentukan peringkat total. Perbanyak latihan campuran supaya skor naik di ketiga subtes.</p><div class="row"><a class="btn" href="${U.all}">5.000 soal + pembahasan (Rp19.900)</a><a class="btn ghost" href="${U.tryout}">Tryout gratis 110 soal</a></div>`;
+ }
+ const msg=`Skor SKD tryout aku ${tot}/550. Coba hitung punyamu: ${location.href.split('#')[0]}`;
+ h+=`<p class="row"><a class="btn ghost" href="https://wa.me/?text=${encodeURIComponent(msg)}">Bagikan ke WhatsApp</a></p><p class="muted">Lihat semua produk di <a href="${STORE}">lynk.id/pusatcpns</a></p>`;
+ $('rec').innerHTML=h;
+}
+document.querySelectorAll('input').forEach(e=>e.addEventListener('input',draw));
+draw();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
