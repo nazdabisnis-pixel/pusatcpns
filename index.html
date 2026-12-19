@@ -42,6 +42,7 @@
 <a class="card" href="contoh-soal.html" style="text-decoration:none"><h3>Contoh soal + pembahasan</h3><p>Latihan TWK, TIU, TKP dengan kunci jawaban dan cara cepat mengerjakannya.</p></a>
 </div>
 </section>
+<section id="kabar"><h2>Kabar CPNS Terbaru</h2><p class="muted">Judul berita dari berbagai media, diperbarui otomatis tiap beberapa jam. Ketuk untuk membaca di situs sumbernya. Untuk keputusan penting, selalu cek <a href="https://sscasn.bkn.go.id">sscasn.bkn.go.id</a>.</p><div id="berita" class="grid"><p class="muted">Memuat kabar terbaru...</p></div></section>
 <section>
 <div class="cta">
 <h2>Mulai dari tryout gratis 110 soal</h2>
@@ -58,6 +59,20 @@
 const t=new Date(2027,1,2),n=new Date();n.setHours(0,0,0,0);
 const d=Math.round((t-n)/864e5);
 document.getElementById('days').textContent=d>0?d:'0';
+}
+</script>
+<script>
+{
+const box=document.getElementById('berita');
+const fmt=d=>{try{return new Date(d).toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'})}catch(e){return ''}};
+fetch('https://nazdabisnis-pixel.github.io/pusatcpns/berita.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{
+ const L=(j.berita||[]).slice(0,6);
+ if(!L.length){box.innerHTML='<p class="muted">Belum ada kabar baru. Cek pengumuman resmi di sscasn.bkn.go.id.</p>';return}
+ box.textContent='';
+ for(const b of L){const a=document.createElement('a');a.className='card';a.href=b.tautan;a.rel='noopener';a.style.textDecoration='none';
+  const h=document.createElement('h3');h.textContent=b.judul;const p=document.createElement('p');p.className='muted';p.textContent=[b.sumber,fmt(b.tanggal)].filter(Boolean).join(' · ');
+  a.append(h,p);box.append(a)}
+}).catch(()=>{box.innerHTML='<p class="muted">Kabar belum bisa dimuat. Cek pengumuman resmi di sscasn.bkn.go.id.</p>'});
 }
 </script>
 </body>
