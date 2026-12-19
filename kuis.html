@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Cek Kesiapan SKD CPNS 2027: Kuis 10 Soal</title>
+<title>Kuis Cek Kesiapan + Prediksi Skor SKD CPNS 2027</title>
 <meta name="claude:search" content="Kuis cek kesiapan SKD CPNS berisi 10 soal campuran TWK, TIU dan TKP. Pengguna menjawab satu per satu lalu melihat nilai tiap subtes, pembahasan, dan rekomendasi latihan. Mirip tes kepribadian singkat dengan hasil yang bisa dibagikan ke WhatsApp.">
-<meta name="description" content="Seberapa siap kamu untuk SKD CPNS 2027? Jawab 10 soal campuran TWK, TIU, TKP dan lihat subtes terlemahmu. Gratis, 3 menit, langsung ada pembahasan.">
+<meta name="description" content="Kuis cek kesiapan dan prediksi skor SKD CPNS 2027. Jawab 10 soal campuran TWK, TIU, TKP dan lihat subtes terlemahmu. Gratis, 3 menit, langsung ada pembahasan.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="top"><div class="wrap"><nav><a class="brand" href="index.html">Pusat CPNS</a><a href="tryout.html">Tryout gratis</a><a href="kalkulator.html">Kalkulator SKD</a><a href="kuis.html">Cek kesiapan</a><a href="contoh-soal.html">Contoh soal</a></nav></div></header>
+<header class="top"><div class="wrap"><nav><a class="brand" href="index.html">Pusat CPNS</a><a href="tryout.html">Tryout gratis</a><a href="kalkulator.html">Kalkulator SKD</a><a href="kuis.html">Kuis Cek Kesiapan</a><a href="contoh-soal.html">Contoh soal</a></nav></div></header>
 <div class="hero"><div class="wrap">
-<h1>Seberapa siap kamu untuk SKD?</h1>
-<p>10 soal campuran TWK, TIU, dan TKP. Sekitar 3 menit. Di akhir kamu lihat subtes terlemah dan pembahasan tiap soal.</p>
+<h1>Kuis Cek Kesiapan + Prediksi Skor SKD</h1>
+<p>10 soal campuran TWK, TIU, dan TKP. Sekitar 3 menit. Di akhir kamu dapat prediksi skor SKD, subtes terlemah, dan pembahasan tiap soal.</p>
 </div></div>
 <main class="wrap"><section><div class="card" id="app" aria-live="polite"></div></section></main>
 <footer><div class="wrap">Pusat CPNS · Soal disusun sendiri untuk latihan, bukan soal resmi BKN. Hasil kuis 10 soal hanya gambaran awal, bukan prediksi kelulusan. Bukan situs resmi BKN.</div></footer>
@@ -54,10 +54,12 @@ function result(app){
  const ks=['TWK','TIU','TKP'];
  const weak=ks.map(k=>({k,d:(pct(k)-pg[k])/pg[k]})).sort((a,b)=>a.d-b.d)[0];
  const all=Math.round(ks.reduce((t,k)=>t+sub[k][0],0)/ks.reduce((t,k)=>t+sub[k][1],0)*100);
+ const ps={TWK:Math.round(pct('TWK')/100*150/5)*5,TIU:Math.round(pct('TIU')/100*175/5)*5,TKP:Math.max(45,Math.round(pct('TKP')/100*225))};const est=ps.TWK+ps.TIU+ps.TKP;
  const lvl=all>=80?'Sudah siap tempur':all>=60?'Hampir siap':'Masih perlu banyak latihan';
  const link={TWK:U.twk,TIU:U.tiu,TKP:U.tkp}[weak.k];
- const msg=`Hasil cek kesiapan SKD aku: ${all}% (${lvl}). Kamu berani coba? ${location.href.split('#')[0]}`;
+ const msg=`Prediksi skor SKD aku ±${est}/550 (${lvl}). Kamu berani coba? ${location.href.split('#')[0]}`;
  app.innerHTML=`<p class="muted">Hasil kamu</p><div class="big">${all}%</div><h2 style="margin-top:8px">${lvl}</h2>
+ <div class="card" style="margin:12px 0"><p class="muted" style="margin:0">Prediksi Skor SKD kamu</p><div class="big">± ${est}<span class="muted"> / 550</span></div><p class="muted" style="margin:6px 0 0">Perkiraan kasar dari 10 soal (TWK ${ps.TWK}, TIU ${ps.TIU}, TKP ${ps.TKP}), bukan jaminan. Ukur lebih akurat dengan tryout 110 soal lalu Kalkulator SKD.</p></div>
  ${ks.map(k=>`<p><b>${k}</b> ${pct(k)}% <span class="muted">· setara ambang batas ≈ ${pg[k]}%</span></p><div class="bar"><i class="${pct(k)<pg[k]?'low':''}" style="width:${pct(k)}%"></i><b style="left:${pg[k]}%"></b></div>`).join('')}
  <div class="cta" style="margin-top:20px">${weak.d<0?`<h3>Subtes terlemah: ${weak.k}</h3><p>Nilai ${weak.k} kamu masih di bawah garis ambang batas. Di SKD asli, satu subtes kurang saja sudah gugur.</p>`:`<h3>Ketiganya di atas garis. Tapi ini baru 10 soal.</h3><p>SKD asli berisi 110 soal dalam 100 menit. Uji staminamu dengan tryout lengkap, lalu tambah jam terbang di subtes terlemahmu: ${weak.k}.</p>`}
  <div class="row"><a class="btn" href="${U.tryout}">Coba tryout gratis 110 soal</a><a class="btn ghost" href="${link}">Bank soal ${weak.k} (Rp7.500)</a></div>
