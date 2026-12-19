@@ -60,7 +60,7 @@ function draw(){
  $('out').innerHTML=`<h3>Skor kamu</h3><div class="big">${tot}<span class="muted"> / 550</span></div><p>${ok===3?'<span class="pass">Ketiga subtes melewati ambang batas.</span> Langkah berikutnya: menaikkan total skor, karena peringkat ditentukan total.':'<span class="fail">'+(3-ok)+' subtes belum melewati ambang batas.</span> Satu subtes saja kurang, kamu gugur walau total tinggi.'}</p>${rows}`;
  let h;
  if(worst){
-  h=`<h2>Fokus dulu di ${worst.n}</h2><p>${worst.n} paling jauh dari ambang batas. Latih ${worst.n} dengan bank soal khusus, lalu ukur lagi lewat tryout.</p><div class="row"><a class="btn" href="${U[worst.k]}">Bank soal ${worst.n} (Rp10.499)</a><a class="btn ghost" href="${U.tryout}">Tryout gratis 110 soal</a></div>`;
+  h=`<h2>Fokus dulu di ${worst.n}</h2><p>${worst.n} paling jauh dari ambang batas. Latih ${worst.n} dengan bank soal khusus, lalu ukur lagi lewat tryout.</p><div class="row"><a class="btn" href="${U[worst.k]}">Bank soal ${worst.n} (Rp12.499)</a><a class="btn ghost" href="${U.tryout}">Tryout gratis 110 soal</a></div>`;
  }else{
   h=`<h2>Saatnya kejar total skor</h2><p>Persaingan formasi ditentukan peringkat total. Perbanyak latihan campuran supaya skor naik di ketiga subtes.</p><div class="row"><a class="btn" href="${U.all}">5.000 soal + pembahasan (Rp22.900)</a><a class="btn ghost" href="${U.tryout}">Tryout gratis 110 soal</a></div>`;
  }

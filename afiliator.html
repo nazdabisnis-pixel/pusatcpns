@@ -21,7 +21,7 @@
 <div class="hero"><div class="wrap">
 <h1>Jadi afiliator Pusat CPNS</h1>
 <p>Bagikan ebook dan latihan SKD kepada temanmu, dan dapatkan komisi 40% dari tiap penjualan lewat tautanmu. Daftarnya gratis.</p>
-<div class="row"><a class="btn" href="https://www.instagram.com/trikcpns.tips/">Daftar lewat DM Instagram</a></div>
+<div class="row"><a class="btn" href="#daftar">Cara daftar (2 menit)</a></div>
 </div></div>
 <main class="wrap">
 <section>
@@ -32,16 +32,17 @@
 <tr><td style="padding:10px 6px;border-bottom:1px solid var(--line)">Paket Lengkap SKD (5.000 soal + 101 Tips)</td><td style="padding:10px 6px;border-bottom:1px solid var(--line)">Rp29.900</td><td style="padding:10px 6px;border-bottom:1px solid var(--line)"><b>sekitar Rp11.960</b></td></tr>
 <tr><td style="padding:10px 6px;border-bottom:1px solid var(--line)">101 Tips CPNS &amp; P3K</td><td style="padding:10px 6px;border-bottom:1px solid var(--line)">Rp17.100</td><td style="padding:10px 6px;border-bottom:1px solid var(--line)"><b>sekitar Rp6.840</b></td></tr>
 <tr><td style="padding:10px 6px;border-bottom:1px solid var(--line)">GASPOL SKD, 5.000 soal</td><td style="padding:10px 6px;border-bottom:1px solid var(--line)">Rp22.900</td><td style="padding:10px 6px;border-bottom:1px solid var(--line)"><b>sekitar Rp9.160</b></td></tr>
-<tr><td style="padding:10px 6px;border-bottom:1px solid var(--line)">GASPOL TWK, TIU, atau TKP</td><td style="padding:10px 6px;border-bottom:1px solid var(--line)">Rp10.499</td><td style="padding:10px 6px;border-bottom:1px solid var(--line)"><b>sekitar Rp4.200</b></td></tr>
+<tr><td style="padding:10px 6px;border-bottom:1px solid var(--line)">GASPOL TWK, TIU, atau TKP</td><td style="padding:10px 6px;border-bottom:1px solid var(--line)">Rp12.499</td><td style="padding:10px 6px;border-bottom:1px solid var(--line)"><b>sekitar Rp5.000</b></td></tr>
 </tbody>
 </table>
 </section>
-<section>
-<h2>Cara daftar</h2>
+<section id="daftar">
+<h2>Cara daftar (2 menit)</h2>
+<p class="muted">Belum punya akun Lynk? Buat dulu gratis di <a href="https://lynk.id">lynk.id</a>, lalu kembali ke sini.</p>
 <div class="grid">
-<div class="card"><h3>1. Kirim email akun Lynk</h3><p>Kirim email akun Lynk kamu lewat DM Instagram <a href="https://www.instagram.com/trikcpns.tips/">@trikcpns.tips</a>. Jangan tulis email di komentar.</p></div>
-<div class="card"><h3>2. Terima tautan khusus</h3><p>Kamu menerima tautan khusus dari Lynk lewat email.</p></div>
-<div class="card"><h3>3. Bagikan tautanmu</h3><p>Klik tercatat selama 30 hari.</p></div>
+<div class="card"><h3>1. Salin pesan</h3><p>Ketuk tombol ini. Pesan pendaftaran langsung tersalin.</p><button class="btn" id="copy" type="button">Salin pesan</button><p class="muted" id="copied" aria-live="polite"></p><p class="muted" style="margin-top:8px">Isi pesan:<br><span id="msg">Halo Pusat CPNS, saya mau jadi afiliator. Email akun Lynk saya: (tulis email kamu)</span></p></div>
+<div class="card"><h3>2. Kirim lewat DM Instagram</h3><p>Ketuk tombol di bawah, tempel pesannya, tulis email akun Lynk kamu, lalu kirim. Jangan tulis email di kolom komentar.</p><a class="btn" href="https://ig.me/m/trikcpns.tips">Buka DM @trikcpns.tips</a></div>
+<div class="card"><h3>3. Bagikan tautanmu</h3><p>Lynk akan mengirim tautan khusus ke email kamu. Bagikan tautan itu. Setiap klik tercatat selama 30 hari.</p></div>
 </div>
 </section>
 <section>
@@ -64,5 +65,11 @@
 </main>
 <footer><div class="wrap">Penghasilan tidak dijamin dan bergantung pada penjualan. Pencairan komisi mengikuti ketentuan Lynk. Bukan situs resmi BKN.</div></footer>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script>
+{
+const b=document.getElementById('copy'),o=document.getElementById('copied'),t=document.getElementById('msg').textContent;
+b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(t);o.textContent='Tersalin. Lanjut ke langkah 2.'}catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById('msg'));const s=getSelection();s.removeAllRanges();s.addRange(r);o.textContent='Pesan sudah ditandai. Tekan lama lalu pilih Salin.'}});
+}
+</script>
 </body>
 </html>
