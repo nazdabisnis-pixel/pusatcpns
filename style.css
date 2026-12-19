@@ -15,7 +15,7 @@ header.top nav a.brand{font-weight:800;opacity:1;margin-right:auto}
 .hero{background:var(--band);color:var(--band-ink);padding:30px 0 44px}
 .hero p{max-width:640px;font-size:17px;opacity:.92}
 section{padding:36px 0}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 20px;border-radius:10px;border:0;font:inherit;font-weight:700;text-decoration:none;cursor:pointer;background:var(--acc);color:var(--acc-ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:46px;padding:10px 20px;border-radius:10px;border:0;font:inherit;font-weight:700;text-decoration:none;cursor:pointer;background:var(--acc);color:var(--acc-ink)}
 .btn.ghost{background:transparent;color:inherit;border:2px solid currentColor}
 .btn:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
