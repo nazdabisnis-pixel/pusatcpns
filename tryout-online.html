@@ -36,7 +36,7 @@
 <span class="tag">Gratis · tanpa daftar</span>
 <h1 style="margin-top:12px">Simulasi CAT dan Analisa Titik Lemah Kamu Gratis</h1>
 <p>Tryout SKD online 110 soal, format seperti SKD: 30 TWK, 35 TIU, 45 TKP, waktu 100 menit. Selesai, kamu langsung dapat Prediksi Skor per subtes, titik lemah, pembahasan, dan saran latihan.</p>
-<div class="row"><button class="btn" id="bMulai">Mulai simulasi CAT</button><button class="btn ghost" id="bLanjut" hidden>Lanjutkan tryout tadi</button><a class="btn ghost" href="tryout.html">Versi PDF</a></div>
+<div class="row"><button class="btn" id="bMulai" disabled>Memuat soal...</button><button class="btn ghost" id="bLanjut" hidden>Lanjutkan tryout tadi</button><a class="btn ghost" href="tryout.html">Versi PDF</a></div>
 <p style="font-size:13px;opacity:.8">Jawabanmu hanya tersimpan di perangkat ini. Skor adalah perkiraan latihan, bukan jaminan kelulusan.</p>
 </div></div>
 </div>
@@ -80,14 +80,14 @@ const $=id=>document.getElementById(id);
 let S=[],st=null,cur=0,tick=null;
 const save=()=>localStorage.setItem(KEY,JSON.stringify(st));
 const show=v=>{for(const x of['vStart','vUji','vHasil'])$(x).hidden=x!==v;scrollTo(0,0)};
-fetch('tryout-soal.json').then(r=>r.json()).then(j=>{S=j;try{st=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+fetch('tryout-soal.json').then(r=>r.json()).then(j=>{S=j;$('bMulai').disabled=false;$('bMulai').textContent='Mulai simulasi CAT';try{st=JSON.parse(localStorage.getItem(KEY))}catch(e){}
  if(st&&st.done)hasil();else if(st&&st.ans)$('bLanjut').hidden=false;}).catch(()=>{$('bMulai').disabled=true;$('bMulai').textContent='Soal belum bisa dimuat';});
 function mulai(baru){if(baru||!st)st={start:Date.now(),ans:{},ragu:{},done:false};save();show('vUji');nums();go(0);clearInterval(tick);tick=setInterval(jam,1000);jam()}
 function sisa(){return Math.max(0,DUR-Math.floor((Date.now()-st.start)/1000))}
 function jam(){const s=sisa();$('clock').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');if(!s)selesai()}
 function go(i){cur=Math.max(0,Math.min(S.length-1,i));const q=S[cur];$('pos').textContent=(cur+1)+'/'+S.length;$('qsub').textContent=q.s;$('qtext').textContent=q.n+'. '+q.q;
  const im=$('qimg');if(q.img){im.src=q.img;im.hidden=false}else im.hidden=true;
- const o=$('opts');o.textContent='';q.o.forEach((t,k)=>{const b=document.createElement('button');b.className='opt'+(st.ans[cur]===k?' sel':'');b.textContent=t;b.onclick=()=>{st.ans[cur]=k;save();go(cur);upd()};o.append(b)});
+ const o=$('opts');o.textContent='';q.o.forEach((t,k)=>{const b=document.createElement('button');b.className='opt'+(st.ans[cur]===k?' sel':'');b.textContent=q.img?t:'ABCDE'[k]+'. '+t;b.onclick=()=>{st.ans[cur]=k;save();go(cur);upd()};o.append(b)});
  $('bRagu').textContent=st.ragu[cur]?'Batal ragu':'Ragu-ragu';$('bNext').textContent=cur===S.length-1?'Selesai':'Berikutnya';upd()}
 function nums(){const n=$('nums');n.textContent='';S.forEach((q,i)=>{const b=document.createElement('button');b.textContent=i+1;b.onclick=()=>go(i);n.append(b)});}
 function upd(){[...$('nums').children].forEach((b,i)=>{b.className=(st.ragu[i]?'r':st.ans[i]!=null?'d':'')+(i===cur?' c':'')})}
@@ -107,14 +107,17 @@ function hasil(){show('vHasil');const {sc,kat}=hitung();const tot=sc.TWK+sc.TIU+
   d.innerHTML=`<b>${s}</b> · ${sc[s]} / ${MAX[s]} · ambang ${AMB[s]} · <span style="color:var(--${lulus?'ok':'bad'})">${lulus?'di atas ambang':'kurang '+(AMB[s]-sc[s])+' poin'}</span><div class="bar"><i class="${lulus?'':'low'}" style="width:${sc[s]/MAX[s]*100}%"></i><b style="left:${AMB[s]/MAX[s]*100}%"></b></div>`;bars.append(d)}
  const nama={twk:'TWK',hit:'TIU hitungan',log:'TIU logika',fig:'TIU figural',tiu:'TIU verbal',tkp:'TKP'};
  const L=Object.entries(kat).map(([g,v])=>({g,r:v.m?v.p/v.m:1,k:v.r})).sort((a,b)=>a.r-b.r);
- const lemah=L.filter(x=>x.r<0.7).slice(0,4);
- $('lemah').innerHTML=(lemah.length?lemah:L.slice(0,1)).map(x=>`<p><b>${x.g}</b>: ${Math.round(x.r*100)}% poin didapat</p>`).join('')+'<p class="muted">Persentase dihitung dari soal di tryout ini saja.</p>';
- const rk=[...new Set((lemah.length?lemah:L.slice(0,1)).map(x=>x.k))].slice(0,2);if(!rk.includes('pkt'))rk.push('pkt');
+ const kosong=S.length-Object.keys(st.ans).length;const lemah=L.filter(x=>x.r<0.7).slice(0,4);
+ $('lemah').innerHTML=(kosong>S.length/2?'<p><b>Banyak soal masih kosong ('+kosong+' soal)</b>, jadi analisa titik lemah ini belum bisa dipercaya. Coba isi semua soal di tryout berikutnya.</p>':'')+(lemah.length?lemah.map(x=>`<p><b>${x.g}</b>: ${Math.round(x.r*100)}% poin didapat</p>`).join(''):'<p><b>Belum terlihat titik lemah.</b> Semua materi di atas 70%. Pertahankan dengan latihan rutin.</p>')+'<p class="muted">Persentase dihitung dari soal di tryout ini saja.</p>';
+ const rk=kosong>S.length/2||!lemah.length?['pkt']:[...new Set(lemah.map(x=>x.k))].slice(0,2).concat('pkt');
  $('rec').innerHTML=rk.map(k=>P[k]).filter(Boolean).map(p=>`<div class="card"><h3>${p.t}</h3><p>${p.w}</p><p class="big" style="font-size:24px">${p.h}</p><a class="btn" href="${p.u}">Investasi Sekarang</a></div>`).join('');
  const rv=$('review');rv.textContent='';S.forEach((q,i)=>{const a=st.ans[i],d=document.createElement('div');d.className='rv';
   const ok=q.s==='TKP'?null:a===q.a;const h=document.createElement('p');h.style.whiteSpace='pre-line';h.textContent=q.n+'. '+q.q;
-  const r=document.createElement('p');r.innerHTML=q.s==='TKP'?`Jawabanmu: ${a!=null?'ABCDE'[a]+' (skor '+q.p[a]+')':'kosong'} · skor tertinggi: ${'ABCDE'[q.p.indexOf(Math.max(...q.p))]}`:`<span class="${ok?'ok':'no'}">${ok?'Benar':a==null?'Kosong':'Salah'}</span> · kunci ${'ABCDE'[q.a]}`;
-  const b=document.createElement('p');b.className='muted';b.textContent=q.b||'';d.append(h,r,b);rv.append(d)})}
+  const ot=k=>k==null?'':(q.img?'':'. '+q.o[k]);const r=document.createElement('p');
+  if(q.s==='TKP'){const hi=q.p.indexOf(Math.max(...q.p));r.textContent='Jawabanmu: '+(a!=null?'ABCDE'[a]+ot(a)+' (skor '+q.p[a]+')':'kosong')+' · skor tertinggi: '+'ABCDE'[hi]+ot(hi)}
+  else{const sp=document.createElement('span');sp.className=ok?'ok':'no';sp.textContent=ok?'Benar':a==null?'Kosong':'Salah';r.append(sp,document.createTextNode((a!=null&&!ok?' · jawabanmu '+'ABCDE'[a]+ot(a):'')+' · kunci '+'ABCDE'[q.a]+ot(q.a)))}
+
+  const b=document.createElement('p');b.className='muted';b.textContent=q.b||'';d.append(h);if(q.img){const im=document.createElement('img');im.src=q.img;im.className='qimg';im.loading='lazy';im.alt='Gambar soal '+q.n;d.append(im)}d.append(r,b);rv.append(d)})}
 $('bUlang').onclick=()=>{if(confirm('Hapus jawaban dan mulai ulang?')){localStorage.removeItem(KEY);st=null;mulai(true)}};
 $('bBagi').onclick=()=>{const t='Coba tryout SKD online gratis, skornya langsung keluar: https://pusatcpns.pages.dev/tryout-online';if(navigator.share)navigator.share({text:t}).catch(()=>{});else location.href='https://wa.me/?text='+encodeURIComponent(t)};
 }
