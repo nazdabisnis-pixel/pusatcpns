@@ -59,3 +59,5 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--soft);fo
 .ticker span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:600px){header.top nav{flex-wrap:nowrap!important;overflow-x:auto;white-space:nowrap;scrollbar-width:none}header.top nav::-webkit-scrollbar{display:none}.hsub{display:none}.hcount{margin-bottom:10px}.hbtn{flex-wrap:nowrap}.hbtn .btn{flex:1;min-height:42px}}
 header.top nav a{flex-shrink:0}.ticker b{flex-shrink:0}.ticker span{min-width:0}
+.hcount .big{flex-shrink:0;min-width:1.3em;text-align:center}
+@media(max-width:600px){.prod .card>p:not(.big){display:none}.prod h3{font-size:14px}.hcount small{display:none}.hcount .big{font-size:38px}}
