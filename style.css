@@ -61,3 +61,11 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--soft);fo
 header.top nav a{flex-shrink:0}.ticker b{flex-shrink:0}.ticker span{min-width:0}
 .hcount .big{flex-shrink:0;min-width:1.3em;text-align:center}
 @media(max-width:600px){.prod .card>p:not(.big){display:none}.prod h3{font-size:14px}.hcount small{display:none}.hcount .big{font-size:38px}}
+.hbadge{margin:0 0 8px!important;font-size:14px!important;font-weight:600}.hbadge b{color:var(--acc);font-size:20px}
+.tagg{background:var(--acc);color:var(--acc-ink);border-radius:6px;padding:1px 7px;font-size:12px;font-weight:800}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.chips a{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+.chips b{display:block;font-size:14px}.chips span{display:block;font-size:12px;color:var(--soft)}
+@media(max-width:600px){#gratis{margin-top:12px}#gratis h2,#produk h2{font-size:19px;margin:0 0 8px}.hero h1{font-size:21px}}
+@media(max-width:600px){main.wrap>section{padding:18px 0}.chips{grid-template-columns:repeat(3,1fr);gap:6px}.chips a{padding:7px 8px}.chips b{font-size:12.5px;line-height:1.25}.chips span{display:none}#produk>.muted{display:none}}
+@media(max-width:600px){#berita{gap:8px}#berita .card{padding:12px 14px}#berita .card h3{margin:0 0 4px;font-size:14.5px}#berita .card p{margin:0}}
