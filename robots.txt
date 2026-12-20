@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
 Sitemap: https://nazdabisnis-pixel.github.io/pusatcpns/sitemap.xml
+Disallow: /mitra-sampel-jalan-ninja.pdf
