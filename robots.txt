@@ -6,3 +6,4 @@ Disallow: /mitra-sampel-tkp.pdf
 Disallow: /mitra-sampel-logika.pdf
 Disallow: /mitra-sampel-figural.pdf
 Disallow: /mitra-sampel-twk.pdf
+Disallow: /mitra-sampel-strategi.pdf

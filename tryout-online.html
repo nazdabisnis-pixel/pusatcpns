@@ -72,6 +72,7 @@ const P={
  fig:{t:'Jalan Ninja Figural TIU',h:'Rp39.000',u:'figural',w:'Cara cepat soal gambar dan pola.'},
  tiu:{t:'GASPOL TIU: 1.500 Soal + Pembahasan',h:'Rp12.499',u:LYNK+'qjx0xo4kj01r',w:'Latihan TIU verbal, numerik, dan figural.'},
  tkp:{t:'Jalan Ninja TKP: Cara Cepat Menjawab TKP',h:'Rp39.000',u:'tkp',w:'Cara memilih jawaban TKP dengan skor tertinggi.'},
+ str:{t:'Jalan Ninja Strategi SKD',h:'Rp39.000',u:'strategi',w:'Ambil yang mudah dulu, jangan terjebak satu soal. Potensi hemat hingga 50% waktu soal macet (perkiraan).'},
  pkt:{t:'Paket Lengkap SKD: 5.000 Soal + 101 Tips',h:'Rp29.900',u:LYNK+'gon1kn4o25vo',w:'Bank soal ketiga subtes sekaligus.'}
 };
 const G={'Berhitung':'hit','Deret Angka':'hit','Perbandingan Kuantitatif':'hit','Soal Cerita':'hit','Silogisme':'log','Penalaran Induktif':'log','Analitis':'log','Serial':'fig','Analogi Figural':'fig','Penalaran Matriks':'fig'};
@@ -109,7 +110,7 @@ function hasil(){show('vHasil');const {sc,kat}=hitung();const tot=sc.TWK+sc.TIU+
  const L=Object.entries(kat).map(([g,v])=>({g,r:v.m?v.p/v.m:1,k:v.r})).sort((a,b)=>a.r-b.r);
  const kosong=S.length-Object.keys(st.ans).length;const lemah=L.filter(x=>x.r<0.7).slice(0,4);
  $('lemah').innerHTML=(kosong>S.length/2?'<p><b>Banyak soal masih kosong ('+kosong+' soal)</b>, jadi analisa titik lemah ini belum bisa dipercaya. Coba isi semua soal di tryout berikutnya.</p>':'')+(lemah.length?lemah.map(x=>`<p><b>${x.g}</b>: ${Math.round(x.r*100)}% poin didapat</p>`).join(''):'<p><b>Belum terlihat titik lemah.</b> Semua materi di atas 70%. Pertahankan dengan latihan rutin.</p>')+'<p class="muted">Persentase dihitung dari soal di tryout ini saja.</p>';
- const rk=kosong>S.length/2||!lemah.length?['pkt']:[...new Set(lemah.map(x=>x.k))].slice(0,2).concat('pkt');
+ const rk=kosong>S.length/2||!lemah.length?['pkt']:[...new Set(lemah.map(x=>x.k))].slice(0,2).concat('pkt');if(kosong>=10&&kosong<=S.length/2)rk.unshift('str');
  $('rec').innerHTML=rk.map(k=>P[k]).filter(Boolean).map(p=>`<div class="card"><h3>${p.t}</h3><p>${p.w}</p><p class="big" style="font-size:24px">${p.h}</p><a class="btn" href="${p.u}">Investasi Sekarang</a></div>`).join('');
  const rv=$('review');rv.textContent='';S.forEach((q,i)=>{const a=st.ans[i],d=document.createElement('div');d.className='rv';
   const ok=q.s==='TKP'?null:a===q.a;const h=document.createElement('p');h.style.whiteSpace='pre-line';h.textContent=q.n+'. '+q.q;
