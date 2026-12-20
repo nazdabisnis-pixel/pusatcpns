@@ -5,3 +5,4 @@ Disallow: /mitra-sampel-jalan-ninja.pdf
 Disallow: /mitra-sampel-tkp.pdf
 Disallow: /mitra-sampel-logika.pdf
 Disallow: /mitra-sampel-figural.pdf
+Disallow: /mitra-sampel-twk.pdf
