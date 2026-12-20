@@ -76,3 +76,15 @@ header.top nav a{flex-shrink:0}.ticker b{flex-shrink:0}.ticker span{min-width:0}
 @media(max-width:600px){#unggulan{padding-top:14px!important}.feat img{width:84px;height:84px}.feat b{font-size:15px}}
 @media(max-width:600px){#cat{padding:6px 0!important}}
 .hook{margin:0 0 10px;font-size:14.5px;line-height:1.45}.hook b{color:var(--bad)}
+/* 20 Des: cara beli, FAQ, ukuran ketuk */
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:10px;counter-reset:s}
+.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px 12px 52px;position:relative}
+.steps li:before{content:counter(s);position:absolute;left:14px;top:12px;width:28px;height:28px;border-radius:50%;background:var(--acc);color:var(--acc-ink);font-weight:800;display:grid;place-items:center}
+.steps b{display:block}.steps span{display:block;color:var(--soft);font-size:15px}
+@media(min-width:700px){.steps{grid-template-columns:repeat(3,1fr)}}
+#faq details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:0 0 8px;padding:0 14px}
+#faq summary{cursor:pointer;font-weight:700;min-height:48px;display:flex;align-items:center}
+#faq details p{margin:0 0 12px;color:var(--soft)}
+.chips a{min-height:44px;display:flex;flex-direction:column;justify-content:center}
+footer a,.muted a,.hook a{display:inline-block;padding:10px 2px;margin:-10px 0}
+@media(max-width:600px){header.top{position:relative}header.top:after{content:"›";position:absolute;right:0;top:0;bottom:0;width:36px;display:grid;place-items:center;font-size:22px;font-weight:800;color:#fff;background:linear-gradient(90deg,transparent,var(--band) 60%);pointer-events:none}}
