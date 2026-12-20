@@ -74,3 +74,4 @@ header.top nav a{flex-shrink:0}.ticker b{flex-shrink:0}.ticker span{min-width:0}
 .feat small{display:block;color:#f26522;font-weight:800;font-size:12px;letter-spacing:.05em}.feat b{display:block;font-size:17px;line-height:1.25}.feat em{display:block;font-style:normal;font-size:13px;opacity:.85}.feat strong{display:block;font-size:20px;color:#ffb81c;margin-top:2px}
 #unggulan .row .btn{flex:1}
 @media(max-width:600px){#unggulan{padding-top:14px!important}.feat img{width:84px;height:84px}.feat b{font-size:15px}}
+@media(max-width:600px){#cat{padding:6px 0!important}}
