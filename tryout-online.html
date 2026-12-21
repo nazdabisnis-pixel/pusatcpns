@@ -82,9 +82,9 @@ body.cat header.top,body.cat footer,body.cat .pvbar{display:none}
 <header class="top"><div class="wrap"><nav><a class="brand" href="index.html"><img src="jn-logo.svg" alt="" width="30" height="30"><span>Jalan Ninja CPNS<small>oleh Pusat CPNS</small></span></a><a href="index.html#gratis">Bahan Gratis</a><a href="tryout.html">Tryout gratis</a><a href="kalkulator.html">Kalkulator SKD</a><a href="kuis.html">Kuis Cek Kesiapan</a><a href="strategi-30-hari.html">Strategi 30 Hari</a><a href="contoh-soal.html">Contoh soal</a><a href="index.html#produk">Produk</a></nav></div></header>
 <div id="vStart"><main class="wrap">
 <div class="intro"><div class="ih"><span class="tag">Gratis · tanpa daftar</span><h1>Simulasi CAT Jalan Ninja CPNS</h1><p>Analisa titik lemah kamu langsung keluar setelah selesai.</p></div>
-<div class="ib"><table class="itab"><tr><td>Jumlah soal</td><td>110 soal (30 TWK, 35 TIU, 45 TKP)</td></tr><tr><td>Waktu</td><td>100 menit</td></tr><tr><td>Penilaian</td><td>TWK & TIU: benar 5, salah/kosong 0. TKP: skor 1-5 per pilihan</td></tr><tr><td>Ambang batas (perkiraan)</td><td>TWK 65 · TIU 80 · TKP 166</td></tr></table>
+<div class="ib"><table class="itab"><tr><td>Mode lengkap</td><td>110 soal (30 TWK, 35 TIU, 45 TKP), 100 menit</td></tr><tr><td>Mode kilat</td><td>30 soal acak (8 TWK, 10 TIU, 12 TKP), 25 menit. Untuk yang tidak punya banyak waktu</td></tr><tr><td>Penilaian</td><td>TWK & TIU: benar 5, salah/kosong 0. TKP: skor 1-5 per pilihan</td></tr><tr><td>Ambang batas (perkiraan)</td><td>TWK 65 · TIU 80 · TKP 166</td></tr></table>
 <ol class="rules"><li>Pindah soal bebas lewat tombol atau panel nomor soal.</li><li>Tandai "Ragu-ragu" untuk soal yang ingin dicek lagi.</li><li>Waktu habis, jawaban otomatis dikumpulkan.</li><li>Jawaban hanya tersimpan di perangkat ini. Skor adalah perkiraan latihan, bukan jaminan kelulusan.</li></ol>
-<div class="row"><button class="btn" id="bMulai" disabled>Memuat soal...</button><button class="btn ghost" id="bLanjut" hidden>Lanjutkan tryout tadi</button><a class="btn ghost" href="tryout.html">Versi PDF</a></div></div></div>
+<div class="row"><button class="btn" id="bKilat" disabled>Memuat soal...</button><button class="btn" id="bMulai" disabled>Memuat soal...</button><button class="btn ghost" id="bLanjut" hidden>Lanjutkan tryout tadi</button><a class="btn ghost" href="tryout.html">Versi PDF</a></div></div></div>
 </main></div>
 <div id="vUji" hidden>
 <div class="cbar"><div class="in"><div class="ttl">Simulasi CAT Jalan Ninja<small>Pusat CPNS</small></div><button class="bNo" id="bNo">☰ Nomor</button><div class="tm"><span>Sisa waktu</span><b id="clock">100:00</b></div><button class="btn" id="bSelesai">Selesai</button></div><div class="prog"><i id="prog"></i></div></div>
@@ -99,6 +99,7 @@ body.cat header.top,body.cat footer,body.cat .pvbar{display:none}
 </div></div>
 <div id="vHasil" hidden><main class="wrap">
 <section><h1>Prediksi Skor kamu</h1><p class="muted">Perkiraan dari tryout latihan ini, bukan jaminan kelulusan. Ambang batas yang dipakai: TWK 65, TIU 80, TKP 166 (formasi umum, seperti yang diberitakan). Cek aturan resmi di sscasn.bkn.go.id.</p>
+<p class="muted" id="kilatNote" hidden><b>Mode kilat:</b> skor dari 30 soal diproyeksikan ke skala penuh 550, jadi hanya perkiraan kasar. Untuk hasil lebih akurat, coba mode lengkap 110 soal.</p>
 <p class="big" id="total" style="font-size:56px">0</p><p class="muted" style="margin-top:-6px">dari 550</p>
 <div id="bars"></div></section>
 <section><h2>Analisa titik lemah kamu</h2><div id="lemah"></div></section>
@@ -124,13 +125,15 @@ const P={
 const G={'Berhitung':'hit','Deret Angka':'hit','Perbandingan Kuantitatif':'hit','Soal Cerita':'hit','Silogisme':'log','Penalaran Induktif':'log','Analitis':'log','Serial':'fig','Analogi Figural':'fig','Penalaran Matriks':'fig'};
 const grup=q=>q.s==='TKP'?'tkp':q.s==='TWK'?'twk':(G[q.k]||'tiu');
 const $=id=>document.getElementById(id);
-let S=[],st=null,cur=0,tick=null;
+let S=[],ALL=[],st=null,cur=0,tick=null;const KIL={TWK:8,TIU:10,TKP:12},KDUR=25*60;
+const pick=()=>{const by={};ALL.forEach((q,i)=>(by[q.s]=by[q.s]||[]).push(i));let r=[];for(const s in KIL){const a=by[s].slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}r=r.concat(a.slice(0,KIL[s]))}return r.sort((x,y)=>x-y)};
+const setS=()=>{S=st&&st.idx?st.idx.map(i=>ALL[i]):ALL};
 const save=()=>localStorage.setItem(KEY,JSON.stringify(st));
 const show=v=>{for(const x of['vStart','vUji','vHasil'])$(x).hidden=x!==v;document.body.classList.toggle('cat',v==='vUji');scrollTo(0,0)};
-fetch('tryout-soal.json').then(r=>r.json()).then(j=>{S=j;$('bMulai').disabled=false;$('bMulai').textContent='Mulai simulasi CAT';try{st=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+fetch('tryout-soal.json').then(r=>r.json()).then(j=>{ALL=S=j;$('bMulai').disabled=false;$('bKilat').disabled=false;$('bMulai').textContent='Lengkap: 110 soal, 100 menit';$('bKilat').textContent='⚡ Kilat: 30 soal, 25 menit';try{st=JSON.parse(localStorage.getItem(KEY))}catch(e){}setS();
  if(st&&st.done)hasil();else if(st&&st.ans)$('bLanjut').hidden=false;}).catch(()=>{$('bMulai').disabled=true;$('bMulai').textContent='Soal belum bisa dimuat';});
-function mulai(baru){if(baru||!st)st={start:Date.now(),ans:{},ragu:{},done:false};save();show('vUji');nums();go(0);clearInterval(tick);tick=setInterval(jam,1000);jam()}
-function sisa(){return Math.max(0,DUR-Math.floor((Date.now()-st.start)/1000))}
+function mulai(baru,mode){if(baru||!st){const k=mode==='kilat';st={start:Date.now(),ans:{},ragu:{},done:false,mode:k?'kilat':'lengkap',idx:k?pick():null,dur:k?KDUR:DUR}}setS();cur=0;save();show('vUji');nums();go(0);clearInterval(tick);tick=setInterval(jam,1000);jam()}
+function sisa(){return Math.max(0,(st.dur||DUR)-Math.floor((Date.now()-st.start)/1000))}
 function jam(){const s=sisa();$('clock').classList.toggle('warn',s<600);$('clock').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');if(!s)selesai()}
 function go(i){const pv=cur;cur=Math.max(0,Math.min(S.length-1,i));if(pv!==cur)scrollTo(0,0);const q=S[cur];$('pos').textContent=(cur+1)+'/'+S.length;$('qsub').textContent=q.s;$('qtext').textContent=q.q;$('qno').textContent=cur+1;
  const im=$('qimg');if(q.img){im.src=q.img;im.hidden=false}else im.hidden=true;
@@ -139,7 +142,7 @@ function go(i){const pv=cur;cur=Math.max(0,Math.min(S.length-1,i));if(pv!==cur)s
 function nums(){const n=$('nums');n.textContent='';let g=null,box=null;S.forEach((q,i)=>{if(q.s!==g){g=q.s;const h=document.createElement('div');h.className='grp';h.textContent=g;box=document.createElement('div');box.className='nums';n.append(h,box)}const b=document.createElement('button');b.textContent=i+1;b.onclick=()=>{go(i);tutup()};box.append(b)});}
 const tutup=()=>{$('ncard').classList.remove('open');$('shade').classList.remove('open')};$('bNo').onclick=()=>{$('ncard').classList.add('open');$('shade').classList.add('open')};$('shade').onclick=tutup;$('bTutup').onclick=tutup;
 function upd(){const n=Object.keys(st.ans).length;$('nTer').textContent=n;$('prog').style.width=(n/S.length*100)+'%';[...$('nums').querySelectorAll('button')].forEach((b,i)=>{b.className=(st.ragu[i]?'r':st.ans[i]!=null?'d':'')+(i===cur?' c':'')})}
-$('bMulai').onclick=()=>mulai(true);$('bLanjut').onclick=()=>mulai(false);
+$('bMulai').onclick=()=>mulai(true,'lengkap');$('bKilat').onclick=()=>mulai(true,'kilat');$('bLanjut').onclick=()=>mulai(false);
 $('bPrev').onclick=()=>go(cur-1);$('bNext').onclick=()=>cur===S.length-1?konfirm():go(cur+1);
 $('bRagu').onclick=()=>{st.ragu[cur]=!st.ragu[cur];save();go(cur)};$('bSelesai').onclick=konfirm;
 function konfirm(){const k=S.length-Object.keys(st.ans).length;if(confirm(k?`Masih ada ${k} soal kosong. Selesai sekarang?`:'Selesai dan lihat skor?'))selesai()}
@@ -149,7 +152,7 @@ function hitung(){const sc={TWK:0,TIU:0,TKP:0},kat={};
   if(q.s==='TKP'){mx=5;pt=a!=null&&q.p?q.p[a]:0}else{mx=5;pt=a===q.a?5:0}
   sc[q.s]+=pt;const g=q.s+' · '+q.k;kat[g]=kat[g]||{p:0,m:0,r:grup(q)};kat[g].p+=pt;kat[g].m+=mx});
  return{sc,kat}}
-function hasil(){show('vHasil');const {sc,kat}=hitung();const tot=sc.TWK+sc.TIU+sc.TKP;$('total').textContent=tot;
+function hasil(){show('vHasil');const {sc,kat}=hitung();if(st.idx){const ca={},cs={};ALL.forEach(q=>ca[q.s]=(ca[q.s]||0)+1);S.forEach(q=>cs[q.s]=(cs[q.s]||0)+1);for(const s in sc)sc[s]=Math.round(sc[s]*ca[s]/(cs[s]||1))}$('kilatNote').hidden=!st.idx;const tot=sc.TWK+sc.TIU+sc.TKP;$('total').textContent=tot;
  const bars=$('bars');bars.textContent='';
  for(const s of['TWK','TIU','TKP']){const d=document.createElement('div');d.style.margin='12px 0';const lulus=sc[s]>=AMB[s];
   d.innerHTML=`<b>${s}</b> · ${sc[s]} / ${MAX[s]} · ambang ${AMB[s]} · <span style="color:var(--${lulus?'ok':'bad'})">${lulus?'di atas ambang':'kurang '+(AMB[s]-sc[s])+' poin'}</span><div class="bar"><i class="${lulus?'':'low'}" style="width:${sc[s]/MAX[s]*100}%"></i><b style="left:${AMB[s]/MAX[s]*100}%"></b></div>`;bars.append(d)}
@@ -166,7 +169,7 @@ function hasil(){show('vHasil');const {sc,kat}=hitung();const tot=sc.TWK+sc.TIU+
   else{const sp=document.createElement('span');sp.className=ok?'ok':'no';sp.textContent=ok?'Benar':a==null?'Kosong':'Salah';r.append(sp,document.createTextNode((a!=null&&!ok?' · jawabanmu '+'ABCDE'[a]+ot(a):'')+' · kunci '+'ABCDE'[q.a]+ot(q.a)))}
 
   const b=document.createElement('p');b.className='muted';b.textContent=q.b||'';d.append(h);if(q.img){const im=document.createElement('img');im.src=q.img;im.className='qimg';im.loading='lazy';im.alt='Gambar soal '+q.n;d.append(im)}d.append(r,b);rv.append(d)})}
-$('bUlang').onclick=()=>{if(confirm('Hapus jawaban dan mulai ulang?')){localStorage.removeItem(KEY);st=null;mulai(true)}};
+$('bUlang').onclick=()=>{if(confirm('Hapus jawaban dan mulai ulang?')){const m=st&&st.mode;localStorage.removeItem(KEY);st=null;mulai(true,m)}};
 $('bBagi').onclick=()=>{const t='Coba tryout SKD online gratis, skornya langsung keluar: https://pusatcpns.pages.dev/tryout-online';if(navigator.share)navigator.share({text:t}).catch(()=>{});else location.href='https://wa.me/?text='+encodeURIComponent(t)};
 }
 </script>
