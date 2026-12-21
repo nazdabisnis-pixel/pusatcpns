@@ -27,31 +27,75 @@
 .rec .card{border-color:var(--acc)}
 .rv{border-top:1px solid var(--line);padding:10px 0}.rv .ok{color:var(--ok);font-weight:700}.rv .no{color:var(--bad);font-weight:700}
 [hidden]{display:none!important}
+
+/* CAT baru */
+.pvbar{background:#ffe9a8;color:#3a2a00;font-size:14px;padding:8px 16px;text-align:center}.pvbar a{color:inherit}
+.intro{max-width:760px;margin:24px auto;background:var(--bg);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 30px rgba(11,79,138,.10);overflow:hidden}
+.intro .ih{background:var(--band);color:#fff;padding:20px 24px}.intro .ih h1{margin:6px 0 4px;font-size:26px}.intro .ih p{margin:0;opacity:.9}
+.intro .ib{padding:20px 24px}
+.itab{width:100%;border-collapse:collapse;margin:0 0 16px;font-size:15px}.itab td{padding:10px 12px;border:1px solid var(--line)}.itab td:first-child{background:var(--card);font-weight:700;width:42%}
+.rules{margin:0 0 16px;padding-left:20px;color:var(--soft);font-size:15px}.rules li{margin:4px 0}
+.intro .row .btn{min-width:200px}
+body.cat header.top,body.cat footer,body.cat .pvbar{display:none}
+.cbar{position:sticky;top:0;z-index:6;background:#0a3a66;color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+.cbar .in{max-width:1200px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
+.cbar .ttl{font-weight:800;font-size:15px;line-height:1.2}.cbar .ttl small{display:block;font-weight:600;opacity:.75;font-size:12px}
+.cbar .tm{margin-left:auto;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:6px 12px}
+.cbar .tm span{font-size:12px;opacity:.8}#clock{font-variant-numeric:tabular-nums;font-size:22px;font-weight:800;color:#ffd25e}
+#clock.warn{color:#ff8a7a}
+.cbar .btn{min-height:42px;padding:8px 16px}
+.bNo{display:none;background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.6);border-radius:10px;min-height:42px;padding:6px 12px;font:inherit;font-weight:700}
+.prog{height:4px;background:rgba(255,255,255,.15)}.prog i{display:block;height:100%;background:#ffd25e;width:0;transition:width .3s}
+.cat-wrap{max-width:1200px;margin:0 auto;padding:18px 16px 30px;display:grid;grid-template-columns:1fr 340px;gap:18px;align-items:start}
+.qcard,.ncard{background:var(--bg);border:1px solid var(--line);border-radius:14px;box-shadow:0 4px 18px rgba(11,79,138,.07)}
+.qhead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 20px;border-bottom:1px solid var(--line)}
+.qhead b{font-size:17px}.sub{display:inline-block;font-size:12px;font-weight:800;background:var(--band);color:#fff;border-radius:6px;padding:3px 9px;margin-left:8px}
+.qbody{padding:18px 20px 8px}#qtext{font-size:17px;line-height:1.65;white-space:pre-line;margin:0 0 14px}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;margin:0 0 10px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:inherit;font:inherit;font-size:16px;line-height:1.5;cursor:pointer;transition:border-color .15s,background .15s}
+.opt:hover{border-color:#7aa7d6}.opt .l{flex:0 0 32px;height:32px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-weight:800;font-size:14px;background:var(--card)}
+.opt .t{padding-top:4px}.opt.sel{border-color:var(--band);background:color-mix(in srgb,var(--band) 8%,var(--bg))}.opt.sel .l{background:var(--band);border-color:var(--band);color:#fff}
+.qfoot{display:flex;gap:10px;padding:14px 20px;border-top:1px solid var(--line);background:var(--card);border-radius:0 0 14px 14px}
+.qfoot .btn{flex:1;min-height:48px}.bRg{background:#fff4d6!important;color:#7a5200!important;border:1.5px solid #ffcf5c!important}.bRg.on{background:#ffcf5c!important;color:#3a2a00!important}
+.ncard{padding:16px;position:sticky;top:84px}.ncard h3{margin:0 0 4px;font-size:16px}
+.leg{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12.5px;color:var(--soft);margin:6px 0 12px}.leg i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:4px;border:1px solid var(--line)}
+.grp{font-size:12px;font-weight:800;color:var(--soft);margin:10px 0 6px;letter-spacing:.04em}
+.nums{display:grid;grid-template-columns:repeat(8,1fr);gap:5px}
+.nums button{aspect-ratio:1;min-height:34px;border-radius:7px;border:1px solid var(--line);background:var(--bg);color:inherit;font:inherit;font-size:13px;font-weight:700;cursor:pointer;padding:0}
+.nums button.d,.leg .d{background:#1f9d5c;color:#fff;border-color:#1f9d5c}.nums button.r,.leg .r{background:#ffcf5c;color:#3a2a00;border-color:#e0ac2a}.nums button.c{outline:3px solid var(--band);outline-offset:1px}
+.ncount{font-size:14px;margin:12px 0 0;color:var(--soft)}
+.qimg{max-width:100%;border-radius:10px;background:#fff;margin:0 0 14px;border:1px solid var(--line)}
+.shade{display:none}
+@media(min-width:861px){.ncard{max-height:calc(100vh - 100px);overflow:auto}}
+@media(max-width:860px){.bNo,.qfoot .btn,.cbar .btn{white-space:nowrap}.qfoot .btn{font-size:15px;padding:8px 6px}.cbar .in{gap:8px;padding:8px 10px}}
+@media(max-width:480px){.cbar .ttl{display:none}.cbar .tm{margin-left:auto}}
+@media(max-width:860px){.cat-wrap{grid-template-columns:1fr;padding:12px 10px 96px}.bNo{display:inline-flex;align-items:center}.cbar .ttl small{display:none}.cbar .tm span{display:none}
+ .ncard{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:8;border-radius:16px 16px 0 0;max-height:75vh;overflow:auto;transform:translateY(105%);transition:transform .25s}
+ .ncard.open{transform:none}.shade.open{display:block;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:7}
+ .qfoot{position:fixed;left:0;right:0;bottom:0;z-index:5;border-radius:0;box-shadow:0 -4px 14px rgba(0,0,0,.12);padding:10px}
+ .qhead{padding:12px 14px}.qbody{padding:14px 14px 4px}#qtext{font-size:16px}.nums{grid-template-columns:repeat(8,1fr)}}
+.xbtn{display:none}@media(max-width:860px){.xbtn{display:block;float:right;background:none;border:0;font-size:26px;line-height:1;color:inherit;cursor:pointer;min-width:44px;min-height:44px}}
 </style>
 <link rel="canonical" href="https://nazdabisnis-pixel.github.io/pusatcpns/tryout-online.html">
 </head>
 <body>
 <header class="top"><div class="wrap"><nav><a class="brand" href="index.html">Pusat CPNS</a><a href="tryout.html">Tryout gratis</a><a href="kalkulator.html">Kalkulator SKD</a><a href="kuis.html">Kuis Cek Kesiapan</a><a href="strategi-30-hari.html">Strategi 30 Hari</a><a href="contoh-soal.html">Contoh soal</a><a href="index.html#produk">Produk</a></nav></div></header>
-<div id="vStart">
-<div class="hero"><div class="wrap">
-<span class="tag">Gratis · tanpa daftar</span>
-<h1 style="margin-top:12px">Simulasi CAT dan Analisa Titik Lemah Kamu Gratis</h1>
-<p>Tryout SKD online 110 soal, format seperti SKD: 30 TWK, 35 TIU, 45 TKP, waktu 100 menit. Selesai, kamu langsung dapat Prediksi Skor per subtes, titik lemah, pembahasan, dan saran latihan.</p>
-<div class="row"><button class="btn" id="bMulai" disabled>Memuat soal...</button><button class="btn ghost" id="bLanjut" hidden>Lanjutkan tryout tadi</button><a class="btn ghost" href="tryout.html">Versi PDF</a></div>
-<p style="font-size:13px;opacity:.8">Jawabanmu hanya tersimpan di perangkat ini. Skor adalah perkiraan latihan, bukan jaminan kelulusan.</p>
-</div></div>
-</div>
+<div id="vStart"><main class="wrap">
+<div class="intro"><div class="ih"><span class="tag">Gratis · tanpa daftar</span><h1>Simulasi CAT SKD CPNS</h1><p>Analisa titik lemah kamu langsung keluar setelah selesai.</p></div>
+<div class="ib"><table class="itab"><tr><td>Jumlah soal</td><td>110 soal (30 TWK, 35 TIU, 45 TKP)</td></tr><tr><td>Waktu</td><td>100 menit</td></tr><tr><td>Penilaian</td><td>TWK & TIU: benar 5, salah/kosong 0. TKP: skor 1-5 per pilihan</td></tr><tr><td>Ambang batas (perkiraan)</td><td>TWK 65 · TIU 80 · TKP 166</td></tr></table>
+<ol class="rules"><li>Pindah soal bebas lewat tombol atau panel nomor soal.</li><li>Tandai "Ragu-ragu" untuk soal yang ingin dicek lagi.</li><li>Waktu habis, jawaban otomatis dikumpulkan.</li><li>Jawaban hanya tersimpan di perangkat ini. Skor adalah perkiraan latihan, bukan jaminan kelulusan.</li></ol>
+<div class="row"><button class="btn" id="bMulai" disabled>Memuat soal...</button><button class="btn ghost" id="bLanjut" hidden>Lanjutkan tryout tadi</button><a class="btn ghost" href="tryout.html">Versi PDF</a></div></div></div>
+</main></div>
 <div id="vUji" hidden>
-<div class="tbar"><div class="wrap"><span id="pos">1/110</span><span id="clock">100:00</span><button class="btn" id="bSelesai" style="min-height:36px;padding:6px 14px">Selesai</button></div></div>
-<main class="wrap"><section style="padding-top:16px">
-<span class="sub" id="qsub">TWK</span>
-<p id="qtext" style="font-size:17px;white-space:pre-line;margin:10px 0"></p>
-<img id="qimg" class="qimg" alt="Gambar soal" hidden>
-<div id="opts"></div>
-<div class="row" style="margin-top:10px"><button class="btn ghost" id="bPrev">Sebelumnya</button><button class="btn ghost" id="bRagu">Ragu-ragu</button><button class="btn" id="bNext">Berikutnya</button></div>
-<details style="margin-top:14px"><summary>Daftar nomor soal</summary><div class="nums" id="nums"></div></details>
-</section></main>
-</div>
+<div class="cbar"><div class="in"><div class="ttl">Simulasi CAT SKD<small>Pusat CPNS</small></div><button class="bNo" id="bNo">☰ Nomor</button><div class="tm"><span>Sisa waktu</span><b id="clock">100:00</b></div><button class="btn" id="bSelesai">Selesai</button></div><div class="prog"><i id="prog"></i></div></div>
+<div class="cat-wrap">
+<section class="qcard"><div class="qhead"><div><b>Soal nomor <span id="qno">1</span></b><span class="sub" id="qsub">TWK</span></div><span class="muted" id="pos" style="font-size:14px">1/110</span></div>
+<div class="qbody"><p id="qtext"></p><img id="qimg" class="qimg" alt="Gambar soal" hidden><div id="opts"></div></div>
+<div class="qfoot"><button class="btn ghost" id="bPrev">‹ Sebelumnya</button><button class="btn bRg" id="bRagu">Ragu-ragu</button><button class="btn" id="bNext">Berikutnya ›</button></div></section>
+<div class="shade" id="shade"></div>
+<aside class="ncard" id="ncard"><button class="xbtn" id="bTutup" aria-label="Tutup">×</button><h3>Nomor soal</h3>
+<div class="leg"><span><i class="d"></i>Sudah dijawab</span><span><i class="r"></i>Ragu-ragu</span><span><i></i>Belum</span></div>
+<div id="nums"></div><p class="ncount">Terjawab <b id="nTer">0</b> dari 110</p></aside>
+</div></div>
 <div id="vHasil" hidden><main class="wrap">
 <section><h1>Prediksi Skor kamu</h1><p class="muted">Perkiraan dari tryout latihan ini, bukan jaminan kelulusan. Ambang batas yang dipakai: TWK 65, TIU 80, TKP 166 (formasi umum, seperti yang diberitakan). Cek aturan resmi di sscasn.bkn.go.id.</p>
 <p class="big" id="total" style="font-size:56px">0</p><p class="muted" style="margin-top:-6px">dari 550</p>
@@ -81,18 +125,19 @@ const grup=q=>q.s==='TKP'?'tkp':q.s==='TWK'?'twk':(G[q.k]||'tiu');
 const $=id=>document.getElementById(id);
 let S=[],st=null,cur=0,tick=null;
 const save=()=>localStorage.setItem(KEY,JSON.stringify(st));
-const show=v=>{for(const x of['vStart','vUji','vHasil'])$(x).hidden=x!==v;scrollTo(0,0)};
+const show=v=>{for(const x of['vStart','vUji','vHasil'])$(x).hidden=x!==v;document.body.classList.toggle('cat',v==='vUji');scrollTo(0,0)};
 fetch('tryout-soal.json').then(r=>r.json()).then(j=>{S=j;$('bMulai').disabled=false;$('bMulai').textContent='Mulai simulasi CAT';try{st=JSON.parse(localStorage.getItem(KEY))}catch(e){}
  if(st&&st.done)hasil();else if(st&&st.ans)$('bLanjut').hidden=false;}).catch(()=>{$('bMulai').disabled=true;$('bMulai').textContent='Soal belum bisa dimuat';});
 function mulai(baru){if(baru||!st)st={start:Date.now(),ans:{},ragu:{},done:false};save();show('vUji');nums();go(0);clearInterval(tick);tick=setInterval(jam,1000);jam()}
 function sisa(){return Math.max(0,DUR-Math.floor((Date.now()-st.start)/1000))}
-function jam(){const s=sisa();$('clock').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');if(!s)selesai()}
-function go(i){cur=Math.max(0,Math.min(S.length-1,i));const q=S[cur];$('pos').textContent=(cur+1)+'/'+S.length;$('qsub').textContent=q.s;$('qtext').textContent=q.n+'. '+q.q;
+function jam(){const s=sisa();$('clock').classList.toggle('warn',s<600);$('clock').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');if(!s)selesai()}
+function go(i){const pv=cur;cur=Math.max(0,Math.min(S.length-1,i));if(pv!==cur)scrollTo(0,0);const q=S[cur];$('pos').textContent=(cur+1)+'/'+S.length;$('qsub').textContent=q.s;$('qtext').textContent=q.q;$('qno').textContent=cur+1;
  const im=$('qimg');if(q.img){im.src=q.img;im.hidden=false}else im.hidden=true;
- const o=$('opts');o.textContent='';q.o.forEach((t,k)=>{const b=document.createElement('button');b.className='opt'+(st.ans[cur]===k?' sel':'');b.textContent=q.img?t:'ABCDE'[k]+'. '+t;b.onclick=()=>{st.ans[cur]=k;save();go(cur);upd()};o.append(b)});
- $('bRagu').textContent=st.ragu[cur]?'Batal ragu':'Ragu-ragu';$('bNext').textContent=cur===S.length-1?'Selesai':'Berikutnya';upd()}
-function nums(){const n=$('nums');n.textContent='';S.forEach((q,i)=>{const b=document.createElement('button');b.textContent=i+1;b.onclick=()=>go(i);n.append(b)});}
-function upd(){[...$('nums').children].forEach((b,i)=>{b.className=(st.ragu[i]?'r':st.ans[i]!=null?'d':'')+(i===cur?' c':'')})}
+ const o=$('opts');o.textContent='';q.o.forEach((t,k)=>{const b=document.createElement('button');b.className='opt'+(st.ans[cur]===k?' sel':'');const l=document.createElement('span');l.className='l';l.textContent='ABCDE'[k];b.append(l);if(!q.img){const tt=document.createElement('span');tt.className='t';tt.textContent=t;b.append(tt)}else{b.style.alignItems='center';const tt=document.createElement('span');tt.className='t';tt.textContent='Pilihan '+'ABCDE'[k];b.append(tt)}b.onclick=()=>{st.ans[cur]=k;save();go(cur);upd()};o.append(b)});
+ $('bRagu').textContent=st.ragu[cur]?'✓ Ragu-ragu':'Ragu-ragu';$('bRagu').classList.toggle('on',!!st.ragu[cur]);$('bNext').textContent=cur===S.length-1?'Selesai':'Berikutnya ›';upd()}
+function nums(){const n=$('nums');n.textContent='';let g=null,box=null;S.forEach((q,i)=>{if(q.s!==g){g=q.s;const h=document.createElement('div');h.className='grp';h.textContent=g;box=document.createElement('div');box.className='nums';n.append(h,box)}const b=document.createElement('button');b.textContent=i+1;b.onclick=()=>{go(i);tutup()};box.append(b)});}
+const tutup=()=>{$('ncard').classList.remove('open');$('shade').classList.remove('open')};$('bNo').onclick=()=>{$('ncard').classList.add('open');$('shade').classList.add('open')};$('shade').onclick=tutup;$('bTutup').onclick=tutup;
+function upd(){const n=Object.keys(st.ans).length;$('nTer').textContent=n;$('prog').style.width=(n/S.length*100)+'%';[...$('nums').querySelectorAll('button')].forEach((b,i)=>{b.className=(st.ragu[i]?'r':st.ans[i]!=null?'d':'')+(i===cur?' c':'')})}
 $('bMulai').onclick=()=>mulai(true);$('bLanjut').onclick=()=>mulai(false);
 $('bPrev').onclick=()=>go(cur-1);$('bNext').onclick=()=>cur===S.length-1?konfirm():go(cur+1);
 $('bRagu').onclick=()=>{st.ragu[cur]=!st.ragu[cur];save();go(cur)};$('bSelesai').onclick=konfirm;
