@@ -107,7 +107,7 @@ body.cat header.top,body.cat footer,body.cat .pvbar{display:none}
 <section><div class="row"><button class="btn ghost" id="bUlang">Ulangi tryout</button><button class="btn ghost" id="bBagi">Bagikan ke teman</button></div></section>
 <section><details><summary><b>Lihat pembahasan semua soal</b></summary><div id="review"></div></details></section>
 </main></div>
-<footer><div class="wrap">Pusat CPNS · Disusun mandiri. Bukan situs resmi BKN. Tidak ada jaminan kelulusan.</div></footer>
+<footer><div class="wrap"><b style="color:var(--acc)">#JalanNinja #SehargaKopi</b> · Pusat CPNS · Disusun mandiri. Bukan situs resmi BKN. Tidak ada jaminan kelulusan.</div></footer>
 <script>
 {
 const KEY='pcTO',DUR=100*60,AMB={TWK:65,TIU:80,TKP:166},MAX={TWK:150,TIU:175,TKP:225};
@@ -170,7 +170,7 @@ function hasil(){show('vHasil');const {sc,kat}=hitung();if(st.idx){const ca={},c
 
   const b=document.createElement('p');b.className='muted';b.textContent=q.b||'';d.append(h);if(q.img){const im=document.createElement('img');im.src=q.img;im.className='qimg';im.loading='lazy';im.alt='Gambar soal '+q.n;d.append(im)}d.append(r,b);rv.append(d)})}
 $('bUlang').onclick=()=>{if(confirm('Hapus jawaban dan mulai ulang?')){const m=st&&st.mode;localStorage.removeItem(KEY);st=null;mulai(true,m)}};
-$('bBagi').onclick=()=>{const t='Coba tryout SKD online gratis, skornya langsung keluar: https://pusatcpns.pages.dev/tryout-online';if(navigator.share)navigator.share({text:t}).catch(()=>{});else location.href='https://wa.me/?text='+encodeURIComponent(t)};
+$('bBagi').onclick=()=>{const t='Coba Simulasi CAT gratis, skor dan titik lemahnya langsung keluar: https://pusatcpns.pages.dev/tryout-online #JalanNinja #SehargaKopi';if(navigator.share)navigator.share({text:t}).catch(()=>{});else location.href='https://wa.me/?text='+encodeURIComponent(t)};
 }
 </script>
 <script>if(location.hostname==="nazdabisnis-pixel.github.io"){var s=document.createElement("script");s.defer=1;s.src="https://static.cloudflareinsights.com/beacon.min.js";s.setAttribute("data-cf-beacon",'{"token":"a9cc08d1b3494ab39db8961db0bb1488"}');document.body.appendChild(s)}</script>
