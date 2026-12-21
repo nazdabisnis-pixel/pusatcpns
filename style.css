@@ -90,3 +90,8 @@ footer a,.muted a,.hook a{display:inline-block;padding:10px 2px;margin:-10px 0}
 @media(max-width:600px){header.top{position:relative}header.top:after{content:"›";position:absolute;right:0;top:0;bottom:0;width:36px;display:grid;place-items:center;font-size:22px;font-weight:800;color:#fff;background:linear-gradient(90deg,transparent,var(--band) 60%);pointer-events:none}}
 .jurus1{display:block;width:100%;max-width:560px;height:auto;border-radius:12px;margin:10px 0;border:1px solid var(--line)}
 #sampel-soal .grid{grid-template-columns:1fr}
+
+#gratis .gfs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px}
+#gratis .gf{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border:1px solid var(--line);border-left:4px solid #1fa463;border-radius:12px;background:var(--card);color:inherit;text-decoration:none}
+#gratis .gf span{font-size:14px;opacity:.8}
+@media(max-width:600px){#gratis .gfs{grid-template-columns:1fr 1fr}#gratis .gf span{font-size:12.5px}}
