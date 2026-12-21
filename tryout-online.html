@@ -95,7 +95,7 @@ body.cat header.top,body.cat footer,body.cat .pvbar{display:none}
 <div class="shade" id="shade"></div>
 <aside class="ncard" id="ncard"><button class="xbtn" id="bTutup" aria-label="Tutup">×</button><h3>Nomor soal</h3>
 <div class="leg"><span><i class="d"></i>Sudah dijawab</span><span><i class="r"></i>Ragu-ragu</span><span><i></i>Belum</span></div>
-<div id="nums"></div><p class="ncount">Terjawab <b id="nTer">0</b> dari 110</p></aside>
+<div id="nums"></div><p class="ncount">Terjawab <b id="nTer">0</b> dari <span id="nTot">110</span></p></aside>
 </div></div>
 <div id="vHasil" hidden><main class="wrap">
 <section><h1>Prediksi Skor kamu</h1><p class="muted">Perkiraan dari tryout latihan ini, bukan jaminan kelulusan. Ambang batas yang dipakai: TWK 65, TIU 80, TKP 166 (formasi umum, seperti yang diberitakan). Cek aturan resmi di sscasn.bkn.go.id.</p>
@@ -139,7 +139,7 @@ function go(i){const pv=cur;cur=Math.max(0,Math.min(S.length-1,i));if(pv!==cur)s
  const im=$('qimg');if(q.img){im.src=q.img;im.hidden=false}else im.hidden=true;
  const o=$('opts');o.textContent='';q.o.forEach((t,k)=>{const b=document.createElement('button');b.className='opt'+(st.ans[cur]===k?' sel':'');const l=document.createElement('span');l.className='l';l.textContent='ABCDE'[k];b.append(l);if(!q.img){const tt=document.createElement('span');tt.className='t';tt.textContent=t;b.append(tt)}else{b.style.alignItems='center';const tt=document.createElement('span');tt.className='t';tt.textContent='Pilihan '+'ABCDE'[k];b.append(tt)}b.onclick=()=>{st.ans[cur]=k;save();go(cur);upd()};o.append(b)});
  $('bRagu').textContent=st.ragu[cur]?'✓ Ragu-ragu':'Ragu-ragu';$('bRagu').classList.toggle('on',!!st.ragu[cur]);$('bNext').textContent=cur===S.length-1?'Selesai':'Berikutnya ›';upd()}
-function nums(){const n=$('nums');n.textContent='';let g=null,box=null;S.forEach((q,i)=>{if(q.s!==g){g=q.s;const h=document.createElement('div');h.className='grp';h.textContent=g;box=document.createElement('div');box.className='nums';n.append(h,box)}const b=document.createElement('button');b.textContent=i+1;b.onclick=()=>{go(i);tutup()};box.append(b)});}
+function nums(){$('nTot').textContent=S.length;const n=$('nums');n.textContent='';let g=null,box=null;S.forEach((q,i)=>{if(q.s!==g){g=q.s;const h=document.createElement('div');h.className='grp';h.textContent=g;box=document.createElement('div');box.className='nums';n.append(h,box)}const b=document.createElement('button');b.textContent=i+1;b.onclick=()=>{go(i);tutup()};box.append(b)});}
 const tutup=()=>{$('ncard').classList.remove('open');$('shade').classList.remove('open')};$('bNo').onclick=()=>{$('ncard').classList.add('open');$('shade').classList.add('open')};$('shade').onclick=tutup;$('bTutup').onclick=tutup;
 function upd(){const n=Object.keys(st.ans).length;$('nTer').textContent=n;$('prog').style.width=(n/S.length*100)+'%';[...$('nums').querySelectorAll('button')].forEach((b,i)=>{b.className=(st.ragu[i]?'r':st.ans[i]!=null?'d':'')+(i===cur?' c':'')})}
 $('bMulai').onclick=()=>mulai(true,'lengkap');$('bKilat').onclick=()=>mulai(true,'kilat');$('bLanjut').onclick=()=>mulai(false);
