@@ -1,5 +1,5 @@
 /* Pusat CPNS: gaya situs */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1a2b);--ink:light-dark(#0f2238,#eef4fb);--soft:light-dark(#5a6b80,#a9b8ca);--band:light-dark(#0b4f8a,#0f3a63);--band-ink:#ffffff;--card:light-dark(#f2f6fb,#13263d);--line:light-dark(#d6e0ec,#24405f);--acc:#ffb81c;--acc-ink:#1a1300;--ok:light-dark(#137a4b,#4fd18f);--bad:light-dark(#c0392b,#ff7a6b)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e0e);--ink:light-dark(#151515,#f2f2f2);--soft:light-dark(#5c5c5c,#b0b0b0);--band:light-dark(#111111,#000000);--band-ink:#ffffff;--card:light-dark(#f5f3f0,#1b1b1b);--line:light-dark(#e2ddd6,#2e2e2e);--acc:#ff6a13;--acc-ink:#ffffff;--ok:light-dark(#137a4b,#4fd18f);--bad:light-dark(#c0392b,#ff7a6b)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
@@ -98,3 +98,6 @@ footer a,.muted a,.hook a{display:inline-block;padding:10px 2px;margin:-10px 0}
 #gratis .gf span{color:#3b4660!important;opacity:1!important}
 #gratis .gf span{font-size:14px}
 @media(max-width:600px){#gratis .gfs{grid-template-columns:1fr 1fr}#gratis .gf span{font-size:12.5px}}
+
+header.top nav a.brand{display:flex;align-items:center;gap:8px}header.top nav a.brand img{border-radius:8px}header.top nav a.brand span{display:flex;flex-direction:column;line-height:1.05}header.top nav a.brand small{font-size:10.5px;font-weight:600;opacity:.75}
+.slogan{display:inline-block;margin:0 0 10px;padding:4px 12px;border-radius:20px;background:#ff6a13;color:#fff;font-weight:800;font-size:14px;letter-spacing:.2px}
