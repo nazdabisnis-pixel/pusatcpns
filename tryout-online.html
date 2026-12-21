@@ -82,9 +82,9 @@ body.cat header.top,body.cat footer,body.cat .pvbar{display:none}
 <header class="top"><div class="wrap"><nav><a class="brand" href="index.html"><img src="jn-logo.svg" alt="" width="30" height="30"><span>Jalan Ninja CPNS<small>oleh Pusat CPNS</small></span></a><a href="index.html#gratis">Bahan Gratis</a><a href="tryout.html">Tryout gratis</a><a href="kalkulator.html">Kalkulator SKD</a><a href="kuis.html">Kuis Cek Kesiapan</a><a href="strategi-30-hari.html">Strategi 30 Hari</a><a href="contoh-soal.html">Contoh soal</a><a href="index.html#produk">Produk</a></nav></div></header>
 <div id="vStart"><main class="wrap">
 <div class="intro"><div class="ih"><span class="tag">Gratis · tanpa daftar</span><h1>Simulasi CAT Jalan Ninja CPNS</h1><p>Analisa titik lemah kamu langsung keluar setelah selesai.</p></div>
-<div class="ib"><table class="itab"><tr><td>Mode lengkap</td><td>110 soal (30 TWK, 35 TIU, 45 TKP), 100 menit</td></tr><tr><td>Mode kilat</td><td>30 soal acak (8 TWK, 10 TIU, 12 TKP), 25 menit. Untuk yang tidak punya banyak waktu</td></tr><tr><td>Penilaian</td><td>TWK & TIU: benar 5, salah/kosong 0. TKP: skor 1-5 per pilihan</td></tr><tr><td>Ambang batas (perkiraan)</td><td>TWK 65 · TIU 80 · TKP 166</td></tr></table>
+<div class="ib"><table class="itab"><tr><td>Jumlah soal</td><td>110 soal (30 TWK, 35 TIU, 45 TKP)</td></tr><tr><td>Waktu</td><td>100 menit</td></tr><tr><td>Penilaian</td><td>TWK & TIU: benar 5, salah/kosong 0. TKP: skor 1-5 per pilihan</td></tr><tr><td>Ambang batas (perkiraan)</td><td>TWK 65 · TIU 80 · TKP 166</td></tr></table>
 <ol class="rules"><li>Pindah soal bebas lewat tombol atau panel nomor soal.</li><li>Tandai "Ragu-ragu" untuk soal yang ingin dicek lagi.</li><li>Waktu habis, jawaban otomatis dikumpulkan.</li><li>Jawaban hanya tersimpan di perangkat ini. Skor adalah perkiraan latihan, bukan jaminan kelulusan.</li></ol>
-<div class="row"><button class="btn" id="bKilat" disabled>Memuat soal...</button><button class="btn" id="bMulai" disabled>Memuat soal...</button><button class="btn ghost" id="bLanjut" hidden>Lanjutkan tryout tadi</button><a class="btn ghost" href="tryout.html">Versi PDF</a></div></div></div>
+<div class="row"><button class="btn" id="bMulai" disabled>Memuat soal...</button><button class="btn ghost" id="bKilat" disabled>Memuat soal...</button><button class="btn ghost" id="bLanjut" hidden>Lanjutkan tryout tadi</button><a class="btn ghost" href="tryout.html">Versi PDF</a></div></div></div>
 </main></div>
 <div id="vUji" hidden>
 <div class="cbar"><div class="in"><div class="ttl">Simulasi CAT Jalan Ninja<small>Pusat CPNS</small></div><button class="bNo" id="bNo">☰ Nomor</button><div class="tm"><span>Sisa waktu</span><b id="clock">100:00</b></div><button class="btn" id="bSelesai">Selesai</button></div><div class="prog"><i id="prog"></i></div></div>
@@ -99,7 +99,7 @@ body.cat header.top,body.cat footer,body.cat .pvbar{display:none}
 </div></div>
 <div id="vHasil" hidden><main class="wrap">
 <section><h1>Prediksi Skor kamu</h1><p class="muted">Perkiraan dari tryout latihan ini, bukan jaminan kelulusan. Ambang batas yang dipakai: TWK 65, TIU 80, TKP 166 (formasi umum, seperti yang diberitakan). Cek aturan resmi di sscasn.bkn.go.id.</p>
-<p class="muted" id="kilatNote" hidden><b>Mode kilat:</b> skor dari 30 soal diproyeksikan ke skala penuh 550, jadi hanya perkiraan kasar. Untuk hasil lebih akurat, coba mode lengkap 110 soal.</p>
+<p class="muted" id="kilatNote" hidden><b>Diagnosa cepat (30 soal, 25 menit):</b> skor dari 30 soal diproyeksikan ke skala penuh 550, jadi hanya perkiraan kasar. Untuk hasil lebih akurat, coba mode lengkap 110 soal.</p>
 <p class="big" id="total" style="font-size:56px">0</p><p class="muted" style="margin-top:-6px">dari 550</p>
 <div id="bars"></div></section>
 <section><h2>Analisa titik lemah kamu</h2><div id="lemah"></div></section>
@@ -130,7 +130,7 @@ const pick=()=>{const by={};ALL.forEach((q,i)=>(by[q.s]=by[q.s]||[]).push(i));le
 const setS=()=>{S=st&&st.idx?st.idx.map(i=>ALL[i]):ALL};
 const save=()=>localStorage.setItem(KEY,JSON.stringify(st));
 const show=v=>{for(const x of['vStart','vUji','vHasil'])$(x).hidden=x!==v;document.body.classList.toggle('cat',v==='vUji');scrollTo(0,0)};
-fetch('tryout-soal.json').then(r=>r.json()).then(j=>{ALL=S=j;$('bMulai').disabled=false;$('bKilat').disabled=false;$('bMulai').textContent='Lengkap: 110 soal, 100 menit';$('bKilat').textContent='⚡ Kilat: 30 soal, 25 menit';try{st=JSON.parse(localStorage.getItem(KEY))}catch(e){}setS();
+fetch('tryout-soal.json').then(r=>r.json()).then(j=>{ALL=S=j;$('bMulai').disabled=false;$('bKilat').disabled=false;$('bMulai').textContent='Mulai simulasi CAT gratis';$('bKilat').textContent='Ingin cepat? Coba Diagnosa Kelemahan Cepat';try{st=JSON.parse(localStorage.getItem(KEY))}catch(e){}setS();if(location.hash==='#kilat'&&!(st&&st.ans&&!st.done&&Object.keys(st.ans).length)){history.replaceState(null,'',location.pathname);mulai(true,'kilat');return}
  if(st&&st.done)hasil();else if(st&&st.ans)$('bLanjut').hidden=false;}).catch(()=>{$('bMulai').disabled=true;$('bMulai').textContent='Soal belum bisa dimuat';});
 function mulai(baru,mode){if(baru||!st){const k=mode==='kilat';st={start:Date.now(),ans:{},ragu:{},done:false,mode:k?'kilat':'lengkap',idx:k?pick():null,dur:k?KDUR:DUR}}setS();cur=0;save();show('vUji');nums();go(0);clearInterval(tick);tick=setInterval(jam,1000);jam()}
 function sisa(){return Math.max(0,(st.dur||DUR)-Math.floor((Date.now()-st.start)/1000))}
