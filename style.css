@@ -92,6 +92,9 @@ footer a,.muted a,.hook a{display:inline-block;padding:10px 2px;margin:-10px 0}
 #sampel-soal .grid{grid-template-columns:1fr}
 
 #gratis .gfs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px}
-#gratis .gf{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border:1px solid var(--line);border-left:4px solid #1fa463;border-radius:12px;background:var(--card);color:inherit;text-decoration:none}
-#gratis .gf span{font-size:14px;opacity:.8}
+#gratis .gf{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border:2px solid #ffc21a;border-radius:12px;background:#fff8dc;color:#14213d;text-decoration:none;box-shadow:0 2px 0 #ffc21a}
+#gratis .gf b{color:#0b1b3a;font-weight:800}
+#gratis .gf b::after{content:" Rp0";font-size:11px;font-weight:800;color:#fff;background:#1fa463;border-radius:6px;padding:1px 5px;margin-left:4px;vertical-align:2px}
+#gratis .gf span{color:#3b4660!important;opacity:1!important}
+#gratis .gf span{font-size:14px}
 @media(max-width:600px){#gratis .gfs{grid-template-columns:1fr 1fr}#gratis .gf span{font-size:12.5px}}
