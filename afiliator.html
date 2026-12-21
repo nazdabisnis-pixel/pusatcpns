@@ -147,5 +147,6 @@ const b=document.getElementById('copy'),o=document.getElementById('copied'),t=do
 b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(t);o.textContent='Tersalin. Lanjut ke langkah 2.'}catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById('msg'));const s=getSelection();s.removeAllRanges();s.addRange(r);o.textContent='Pesan sudah ditandai. Tekan lama lalu pilih Salin.'}});
 }
 </script>
+<script>if(location.hostname==="nazdabisnis-pixel.github.io"){var s=document.createElement("script");s.defer=1;s.src="https://static.cloudflareinsights.com/beacon.min.js";s.setAttribute("data-cf-beacon",'{"token":"a9cc08d1b3494ab39db8961db0bb1488"}');document.body.appendChild(s)}</script>
 </body>
 </html>
