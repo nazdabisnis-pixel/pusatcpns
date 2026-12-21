@@ -99,7 +99,7 @@ body.cat header.top,body.cat footer,body.cat .pvbar{display:none}
 </div></div>
 <div id="vHasil" hidden><main class="wrap">
 <section><h1>Prediksi Skor kamu</h1><p class="muted">Perkiraan dari tryout latihan ini, bukan jaminan kelulusan. Ambang batas yang dipakai: TWK 65, TIU 80, TKP 166 (formasi umum, seperti yang diberitakan). Cek aturan resmi di sscasn.bkn.go.id.</p>
-<p class="muted" id="kilatNote" hidden><b>Diagnosa cepat (30 soal, 25 menit):</b> skor dari 30 soal diproyeksikan ke skala penuh 550, jadi hanya perkiraan kasar. Untuk hasil lebih akurat, coba mode lengkap 110 soal.</p>
+<p class="muted" id="kilatNote" hidden><b>Cek Titik Lemah Instan (30 soal, 25 menit):</b> skor dari 30 soal diproyeksikan ke skala penuh 550, jadi hanya perkiraan kasar. Untuk hasil lebih akurat, coba mode lengkap 110 soal.</p>
 <p class="big" id="total" style="font-size:56px">0</p><p class="muted" style="margin-top:-6px">dari 550</p>
 <div id="bars"></div></section>
 <section><h2>Analisa titik lemah kamu</h2><div id="lemah"></div></section>
@@ -130,7 +130,7 @@ const pick=()=>{const by={};ALL.forEach((q,i)=>(by[q.s]=by[q.s]||[]).push(i));le
 const setS=()=>{S=st&&st.idx?st.idx.map(i=>ALL[i]):ALL};
 const save=()=>localStorage.setItem(KEY,JSON.stringify(st));
 const show=v=>{for(const x of['vStart','vUji','vHasil'])$(x).hidden=x!==v;document.body.classList.toggle('cat',v==='vUji');scrollTo(0,0)};
-fetch('tryout-soal.json').then(r=>r.json()).then(j=>{ALL=S=j;$('bMulai').disabled=false;$('bKilat').disabled=false;$('bMulai').textContent='Mulai simulasi CAT gratis';$('bKilat').textContent='Ingin cepat? Coba Diagnosa Kelemahan Cepat';try{st=JSON.parse(localStorage.getItem(KEY))}catch(e){}setS();if(location.hash==='#kilat'&&!(st&&st.ans&&!st.done&&Object.keys(st.ans).length)){history.replaceState(null,'',location.pathname);mulai(true,'kilat');return}
+fetch('tryout-soal.json').then(r=>r.json()).then(j=>{ALL=S=j;$('bMulai').disabled=false;$('bKilat').disabled=false;$('bMulai').textContent='Mulai simulasi CAT gratis';$('bKilat').textContent='Ingin cepat? Coba Cek Titik Lemah Instan';try{st=JSON.parse(localStorage.getItem(KEY))}catch(e){}setS();if(location.hash==='#kilat'&&!(st&&st.ans&&!st.done&&Object.keys(st.ans).length)){history.replaceState(null,'',location.pathname);mulai(true,'kilat');return}
  if(st&&st.done)hasil();else if(st&&st.ans)$('bLanjut').hidden=false;}).catch(()=>{$('bMulai').disabled=true;$('bMulai').textContent='Soal belum bisa dimuat';});
 function mulai(baru,mode){if(baru||!st){const k=mode==='kilat';st={start:Date.now(),ans:{},ragu:{},done:false,mode:k?'kilat':'lengkap',idx:k?pick():null,dur:k?KDUR:DUR}}setS();cur=0;save();show('vUji');nums();go(0);clearInterval(tick);tick=setInterval(jam,1000);jam()}
 function sisa(){return Math.max(0,(st.dur||DUR)-Math.floor((Date.now()-st.start)/1000))}
