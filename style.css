@@ -88,3 +88,5 @@ header.top nav a{flex-shrink:0}.ticker b{flex-shrink:0}.ticker span{min-width:0}
 .chips a{min-height:44px;display:flex;flex-direction:column;justify-content:center}
 footer a,.muted a,.hook a{display:inline-block;padding:10px 2px;margin:-10px 0}
 @media(max-width:600px){header.top{position:relative}header.top:after{content:"›";position:absolute;right:0;top:0;bottom:0;width:36px;display:grid;place-items:center;font-size:22px;font-weight:800;color:#fff;background:linear-gradient(90deg,transparent,var(--band) 60%);pointer-events:none}}
+.jurus1{display:block;width:100%;max-width:560px;height:auto;border-radius:12px;margin:10px 0;border:1px solid var(--line)}
+#sampel-soal .grid{grid-template-columns:1fr}
