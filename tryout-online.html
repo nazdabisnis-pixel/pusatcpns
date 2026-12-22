@@ -104,7 +104,7 @@ body.cat header.top,body.cat footer,body.cat .pvbar{display:none}
 <div id="bars"></div></section>
 <section><h2>Analisa titik lemah kamu</h2><div id="lemah"></div></section>
 <section class="rec"><h2>Saran latihan</h2><div class="grid" id="rec"></div><p class="muted">Pembayaran dan pengiriman PDF lewat toko resmi kami di Lynk.</p></section>
-<section><div class="row"><button class="btn ghost" id="bUlang">Ulangi tryout</button><button class="btn ghost" id="bBagi">Bagikan ke teman</button></div></section>
+<section><div class="row"><button class="btn ghost" id="bUlang">Ulangi tryout</button><button class="btn" id="bGambar">Bagikan skor ke Story/WA</button><button class="btn ghost" id="bBagi">Bagikan ke teman</button></div></section>
 <section><details><summary><b>Lihat pembahasan semua soal</b></summary><div id="review"></div></details></section>
 </main></div>
 <footer><div class="wrap"><b style="color:var(--acc)">#JalanNinja #SehargaKopi</b> · Pusat CPNS · Disusun mandiri. Bukan situs resmi BKN. Tidak ada jaminan kelulusan.</div></footer>
@@ -172,6 +172,17 @@ function hasil(){show('vHasil');const {sc,kat}=hitung();if(st.idx){const ca={},c
 
   const b=document.createElement('p');b.className='muted';b.textContent=q.b||'';d.append(h);if(q.img){const im=document.createElement('img');im.src=q.img;im.className='qimg';im.loading='lazy';im.alt='Gambar soal '+q.n;d.append(im)}d.append(r,b);rv.append(d)})}
 $('bUlang').onclick=()=>{if(confirm('Hapus jawaban dan mulai ulang?')){const m=st&&st.mode;localStorage.removeItem(KEY);st=null;mulai(true,m)}};
+
+$('bGambar').onclick=async()=>{const {sc}=hitung();if(st.idx){const ca={},cs={};ALL.forEach(q=>ca[q.s]=(ca[q.s]||0)+1);S.forEach(q=>cs[q.s]=(cs[q.s]||0)+1);for(const s in sc)sc[s]=Math.round(sc[s]*ca[s]/(cs[s]||1))}
+ const c=document.createElement('canvas');c.width=1080;c.height=1920;const x=c.getContext('2d');const g=x.createLinearGradient(0,0,0,1920);g.addColorStop(0,'#1a0d04');g.addColorStop(1,'#0e0e0e');x.fillStyle=g;x.fillRect(0,0,1080,1920);
+ const F=(w,s)=>`${w} ${s}px "Plus Jakarta Sans",system-ui,sans-serif`;x.textAlign='center';x.fillStyle='#ff6a13';x.font=F(800,54);x.fillText('JALAN NINJA CPNS',540,200);
+ x.fillStyle='#fff';x.font=F(700,56);x.fillText(st.idx?'Cek Titik Lemah Instan':'Simulasi CAT SKD',540,330);x.fillStyle='#bbb';x.font=F(500,40);x.fillText('Prediksi Skor saya (perkiraan)',540,420);
+ const tot=sc.TWK+sc.TIU+sc.TKP;x.fillStyle='#fff';x.font=F(800,260);x.fillText(tot,540,700);x.fillStyle='#bbb';x.font=F(500,44);x.fillText('dari 550',540,780);
+ let y=920;for(const s of['TWK','TIU','TKP']){const ok=sc[s]>=AMB[s];x.textAlign='left';x.fillStyle='#fff';x.font=F(700,52);x.fillText(s,140,y);x.textAlign='right';x.fillStyle=ok?'#4fd18f':'#ff7a6b';x.fillText(sc[s]+' / '+MAX[s],940,y);
+  x.fillStyle='#2e2e2e';x.fillRect(140,y+30,800,26);x.fillStyle=ok?'#1fa463':'#ff6a13';x.fillRect(140,y+30,800*Math.min(1,sc[s]/MAX[s]),26);x.fillStyle='#fff';x.fillRect(140+800*AMB[s]/MAX[s]-3,y+22,6,42);y+=190}
+ x.textAlign='center';x.fillStyle='#fff';x.font=F(700,50);x.fillText('Berani coba? Gratis, tanpa daftar:',540,1560);x.fillStyle='#ff6a13';x.font=F(800,58);x.fillText('pusatcpns.pages.dev',540,1650);x.fillStyle='#bbb';x.font=F(600,42);x.fillText('#JalanNinja #SehargaKopi',540,1760);
+ c.toBlob(async b=>{const f=new File([b],'skor-jalan-ninja.png',{type:'image/png'});const t='Prediksi Skor SKD saya '+tot+'. Coba juga gratis: https://pusatcpns.pages.dev/tryout-online #JalanNinja #SehargaKopi';
+  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text:t})}catch(e){}}else{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='skor-jalan-ninja.png';a.click()}},'image/png')};
 $('bBagi').onclick=()=>{const t='Coba Simulasi CAT gratis, skor dan titik lemahnya langsung keluar: https://pusatcpns.pages.dev/tryout-online #JalanNinja #SehargaKopi';if(navigator.share)navigator.share({text:t}).catch(()=>{});else location.href='https://wa.me/?text='+encodeURIComponent(t)};
 }
 </script>
