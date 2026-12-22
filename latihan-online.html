@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contoh Soal + Pembahasan (Versi Online): 1.000 Soal SKD CPNS 2027 | Jalan Ninja CPNS</title>
+<meta name="description" content="Latihan 1.000 soal SKD CPNS 2027 versi online: klik jawaban, langsung tahu benar atau salah, lalu baca pembahasannya. TWK, TIU, TKP. Gratis tanpa daftar.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Contoh Soal + Pembahasan (Versi Online): 1.000 Soal SKD">
+<meta property="og:description" content="Klik jawaban, langsung tahu benar/salah, lalu baca pembahasannya. TWK, TIU, TKP. Gratis.">
+<meta property="og:url" content="https://pusatcpns.pages.dev/latihan-online">
+<meta property="og:image" content="https://pusatcpns.pages.dev/og.png">
+<link rel="icon" href="jn-logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.fl{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.fl button,.fl select{font:inherit;font-weight:700;padding:8px 14px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:inherit;cursor:pointer}
+.fl button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.sk{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0}
+.sk .tg{font-size:.8rem;font-weight:700;opacity:.75}
+.sk p.q{font-weight:600;margin:6px 0 10px}
+.sk img{max-width:100%;background:#fff;border-radius:10px;border:1px solid var(--line)}
+.op{display:block;width:100%;text-align:left;font:inherit;margin:6px 0;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:transparent;color:inherit;cursor:pointer}
+.op:disabled{cursor:default}
+.op.ok{background:#1fa463;border-color:#1fa463;color:#fff}
+.op.no{background:#d93636;border-color:#d93636;color:#fff}
+.op.pk{border-color:#1fa463}
+.hs{font-weight:800;margin:10px 0 0}
+.of{margin:12px 0;padding:12px;border-radius:12px;background:#fff8dc;color:#222;border:2px solid #ffc21a;font-size:.92rem}
+.of b{display:block}.of a.btn{min-height:38px;padding:6px 14px;margin:8px 8px 0 0;font-size:.9rem}.of a.l{color:#222;font-weight:700}
+.pb{border-left:4px solid var(--acc);padding:4px 0 4px 12px;margin-top:8px}
+.st{position:sticky;top:0;z-index:5;background:var(--bg,Canvas);padding:8px 0;font-weight:700}
+.pg{display:flex;gap:10px;justify-content:center;margin:18px 0}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><nav><a class="brand" href="index.html"><img src="jn-logo.svg" alt="" width="30" height="30"><span>Jalan Ninja CPNS<small>oleh Pusat CPNS</small></span></a><a href="index.html#gratis">Bahan Gratis</a><a href="tryout.html">Tryout gratis</a><a href="kalkulator.html">Kalkulator SKD</a><a href="kuis.html">Kuis Cek Kesiapan</a><a href="strategi-30-hari.html">Strategi 30 Hari</a><a href="contoh-soal.html">Contoh soal</a><a href="index.html#produk">Produk</a></nav></div></header>
+<main class="wrap">
+<h1>Contoh Soal + Pembahasan (Versi Online)</h1>
+<p>1.000 soal SKD (TWK, TIU, TKP). Klik jawabanmu, langsung tahu benar atau salah, lalu baca pembahasannya. Gratis, tanpa daftar.</p>
+<div class="fl" id="fs" role="group" aria-label="Pilih subtes"><button data-s="" aria-pressed="true">Semua</button><button data-s="TWK" aria-pressed="false">TWK</button><button data-s="TIU" aria-pressed="false">TIU</button><button data-s="TKP" aria-pressed="false">TKP</button><select id="fk" aria-label="Pilih topik"><option value="">Semua topik</option></select></div>
+<div class="st" id="sc">Memuat soal…</div>
+<div id="ls"></div>
+<div class="pg"><button class="btn ghost" id="pv">Sebelumnya</button><button class="btn" id="nx">10 soal berikutnya</button></div>
+<p class="muted">Mau suasana ujian dengan timer? Coba <a href="tryout-online.html">Simulasi CAT Gratis</a>.</p>
+</main>
+<footer><div class="wrap">Pusat CPNS · Teman belajar SKD CPNS &amp; P3K. Bukan situs resmi BKN. <span class="tags">#JalanNinja #SehargaKopi</span></div></footer>
+<script>
+const L='https://lynk.id/pusatcpns/';
+const B={twk:['Jalan Ninja TWK','8medxeyd6xgl','buku-twk.html','Potensi hemat hingga 72% hafalan (perkiraan).'],
+tkp:['Jalan Ninja TKP','1qen2zwnvzx5','buku-tkp.html','Cara memilih jawaban TKP berskor tertinggi. Potensi hemat hingga 34% waktu menjawab (perkiraan).'],
+hit:['Jalan Ninja Hitungan TIU','mmxr4ekpjzv3','jalan-ninja.html','24 jurus, 105 trik cara cepat hitungan, deret, dan perbandingan.'],
+log:['Jalan Ninja Logika TIU','ezrydkerqeyn','buku-logika.html','Cara cepat silogisme dan penalaran. Potensi hemat hingga 29% waktu menjawab (perkiraan).'],
+fig:['Jalan Ninja Figural TIU','qjx4lmzz76pp','buku-figural.html','Cara cepat soal gambar dan pola. Potensi hemat hingga 29% waktu memeriksa (perkiraan).']};
+function bk(x){if(x.s==='TWK')return'twk';if(x.s==='TKP')return'tkp';if(/Silogisme|Induktif|Analitis/.test(x.k))return'log';if(/Serial|Figural|Matriks/.test(x.k))return'fig';return'hit'}
+const $=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let A=[],F=[],pg=0,fs='',fk='',R={};try{R=JSON.parse(localStorage.getItem('pcLat'))||{}}catch(e){}
+function skor(){const v=Object.keys(R).filter(k=>k[0]!=='j').map(k=>R[k]);$('sc').textContent='Sudah dijawab '+v.length+' dari 1.000 · Benar '+v.filter(x=>x).length}
+function topik(){const k=[...new Set(A.filter(x=>!fs||x.s===fs).map(x=>x.k))];$('fk').innerHTML='<option value="">Semua topik</option>'+k.map(t=>'<option>'+E(t)+'</option>').join('')}
+function saring(){F=A.filter(x=>(!fs||x.s===fs)&&(!fk||x.k===fk));pg=0;tampil()}
+function tampil(){const s=F.slice(pg*10,pg*10+10);$('ls').innerHTML=s.map((x,i)=>'<div class="sk" data-n="'+x.n+'"><div class="tg">Soal '+(pg*10+i+1)+' dari '+F.length+' · '+x.s+' · '+E(x.k)+'</div><p class="q">'+E(x.q)+'</p>'+(x.img?'<img src="'+x.img+'" alt="Gambar soal" loading="lazy">':'')+x.o.map((o,j)=>'<button class="op" data-j="'+j+'">'+'ABCDE'[j]+'. '+E(o)+'</button>').join('')+'<div class="hz"></div></div>').join('');
+$('pv').disabled=pg===0;$('nx').disabled=(pg+1)*10>=F.length;s.forEach(x=>{if(x.n in R&&R['j'+x.n]!=null)jawab(x.n,R['j'+x.n],1)})}
+function jawab(n,j,lama){const x=A.find(y=>y.n===n),c=document.querySelector('.sk[data-n="'+n+'"]');if(!c)return;const bs=c.querySelectorAll('.op');bs.forEach(b=>b.disabled=true);let ok,h;
+if(x.p){const m=Math.max(...x.p),b=x.p.indexOf(m);ok=x.p[j]===m;bs[j].classList.add(ok?'ok':'no');if(!ok)bs[b].classList.add('pk');h=(ok?'Tepat, skor 5.':'Skor pilihanmu '+x.p[j]+'. Skor tertinggi (5) ada di pilihan '+'ABCDE'[b]+'.')}
+else{ok=j===x.a;bs[j].classList.add(ok?'ok':'no');if(!ok)bs[x.a].classList.add('ok');h=ok?'Benar!':'Kurang tepat. Jawaban benar: '+'ABCDE'[x.a]+'.'}
+const k=B[bk(x)],ix=A.indexOf(x);const of=(ix%5===4)?'<div class="of"><b>Paket Lengkap Jalan Ninja: 6 buku cara cepat</b>Semua jurus TWK, TIU, TKP, dan strategi SKD dalam satu paket.<br><a class="btn" href="'+L+'em92prkj60dp">Investasi Rp99.000</a><a class="l" href="sampel.html">Lihat sampel gratis</a></div>':'<div class="of"><b>Mau cara cepatnya? '+k[0]+'</b>'+k[3]+'<br><a class="btn" href="'+L+k[1]+'">Investasi Rp39.000</a><a class="l" href="'+k[2]+'">Lihat isi buku</a></div>';
+c.querySelector('.hz').innerHTML='<p class="hs">'+h+'</p>'+of+'<div class="pb"><b>Pembahasan:</b> '+E(x.b)+'</div>';
+if(!lama){R[n]=ok;R['j'+n]=j;try{localStorage.setItem('pcLat',JSON.stringify(R))}catch(e){}skor()}}
+$('ls').addEventListener('click',e=>{const b=e.target.closest('.op');if(!b||b.disabled)return;jawab(+b.closest('.sk').dataset.n,+b.dataset.j)});
+$('fs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fs=b.dataset.s;fk='';document.querySelectorAll('#fs button').forEach(x=>x.setAttribute('aria-pressed',x===b));topik();saring()});
+$('fk').onchange=e=>{fk=e.target.value;saring()};
+$('nx').onclick=()=>{pg++;tampil();$('sc').scrollIntoView()};$('pv').onclick=()=>{pg--;tampil();$('sc').scrollIntoView()};
+fetch('tryout-soal-1000.json').then(r=>r.json()).then(j=>{A=j;topik();saring();skor()});
+</script>
+<script>if(location.hostname==="nazdabisnis-pixel.github.io"){var s=document.createElement("script");s.defer=1;s.src="https://static.cloudflareinsights.com/beacon.min.js";s.setAttribute("data-cf-beacon",'{"token":"a9cc08d1b3494ab39db8961db0bb1488"}');document.body.appendChild(s)}</script>
+</body>
+</html>
