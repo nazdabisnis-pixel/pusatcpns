@@ -28,16 +28,22 @@
 <footer><div class="wrap">Pusat CPNS · Soal disusun sendiri untuk latihan, bukan soal resmi BKN. Hasil kuis 10 soal hanya gambaran awal, bukan prediksi kelulusan. Bukan situs resmi BKN.</div></footer>
 <script>
 {
-const U={tryout:'https://lynk.id/pusatcpns/ozxkxzlgrdxl',twk:'https://lynk.id/pusatcpns/xnxpxjjwpp5z',tiu:'https://lynk.id/pusatcpns/qjx0xo4kj01r',tkp:'https://lynk.id/pusatcpns/88ewe8dnq0xd',all:'https://lynk.id/pusatcpns/dyqv17nyo8kn',tips:'https://lynk.id/pusatcpns/zrx5mjynj3rj',tele:'https://t.me/JalanNinjaCPNS'};
+const U={cat:'tryout-online.html',sampel:'sampel.html',paket:'https://lynk.id/pusatcpns/em92prkj60dp',tele:'https://t.me/JalanNinjaCPNS'};
+const B={
+ twk:{n:'Jalan Ninja TWK',u:'https://lynk.id/pusatcpns/8medxeyd6xgl'},
+ hit:{n:'Jalan Ninja Hitungan TIU',u:'https://lynk.id/pusatcpns/mmxr4ekpjzv3'},
+ log:{n:'Jalan Ninja Logika TIU',u:'https://lynk.id/pusatcpns/ezrydkerqeyn'},
+ tkp:{n:'Jalan Ninja TKP',u:'https://lynk.id/pusatcpns/1qen2zwnvzx5'}
+};
 // TWK/TIU: a = indeks jawaban benar. TKP: p = poin tiap pilihan (1-5).
 const Q=[
 {s:'TWK',q:'Pancasila disahkan sebagai dasar negara oleh PPKI pada tanggal...',o:['1 Juni 1945','22 Juni 1945','17 Agustus 1945','18 Agustus 1945','29 Mei 1945'],a:3,e:'PPKI mengesahkan UUD 1945, yang pembukaannya memuat Pancasila, pada sidang 18 Agustus 1945. 1 Juni 1945 adalah pidato Soekarno tentang Pancasila, 22 Juni 1945 adalah Piagam Jakarta.'},
 {s:'TWK',q:'Menurut UUD 1945, lembaga yang berwenang mengubah dan menetapkan Undang-Undang Dasar adalah...',o:['DPR','Presiden','MPR','DPD','Mahkamah Konstitusi'],a:2,e:'Pasal 3 ayat (1) UUD 1945: MPR berwenang mengubah dan menetapkan UUD.'},
 {s:'TWK',q:'Semboyan Bhinneka Tunggal Ika diambil dari kitab...',o:['Negarakertagama karya Mpu Prapanca','Sutasoma karya Mpu Tantular','Arjunawiwaha karya Mpu Kanwa','Pararaton','Bharatayudha karya Mpu Sedah'],a:1,e:'Frasa "Bhinneka tunggal ika tan hana dharma mangrwa" berasal dari kakawin Sutasoma karya Mpu Tantular.'},
-{s:'TIU',q:'Lanjutkan deret: 2, 6, 12, 20, 30, ...',o:['40','42','44','36','48'],a:1,e:'Selisihnya 4, 6, 8, 10, lalu 12. Jadi 30 + 12 = 42. Bisa juga dilihat sebagai n × (n+1): 6 × 7 = 42.'},
+{s:'TIU',b:'hit',q:'Lanjutkan deret: 2, 6, 12, 20, 30, ...',o:['40','42','44','36','48'],a:1,e:'Selisihnya 4, 6, 8, 10, lalu 12. Jadi 30 + 12 = 42. Bisa juga dilihat sebagai n × (n+1): 6 × 7 = 42.'},
 {s:'TIU',q:'PANAS : API = DINGIN : ...',o:['Angin','Salju','Es','Air','Kulkas'],a:2,e:'Api adalah benda yang bersifat panas. Pasangan yang setara: es adalah benda yang bersifat dingin. Kulkas adalah alat pendingin, bukan bendanya.'},
-{s:'TIU',q:'Harga sebuah tas setelah diskon 20% adalah Rp120.000. Harga sebelum diskon adalah...',o:['Rp140.000','Rp144.000','Rp150.000','Rp160.000','Rp96.000'],a:2,e:'Harga setelah diskon = 80% harga awal. Harga awal = 120.000 ÷ 0,8 = Rp150.000.'},
-{s:'TIU',q:'Semua pegawai yang disiplin mendapat tunjangan kinerja penuh. Andi tidak mendapat tunjangan kinerja penuh. Kesimpulannya...',o:['Andi pegawai yang disiplin','Andi bukan pegawai yang disiplin','Andi mungkin disiplin','Sebagian pegawai tidak disiplin','Tidak dapat disimpulkan'],a:1,e:'Pola modus tollens: jika P maka Q; tidak Q, maka tidak P. Andi tidak mendapat tunjangan penuh, jadi Andi bukan pegawai yang disiplin.'},
+{s:'TIU',b:'hit',q:'Harga sebuah tas setelah diskon 20% adalah Rp120.000. Harga sebelum diskon adalah...',o:['Rp140.000','Rp144.000','Rp150.000','Rp160.000','Rp96.000'],a:2,e:'Harga setelah diskon = 80% harga awal. Harga awal = 120.000 ÷ 0,8 = Rp150.000.'},
+{s:'TIU',b:'log',q:'Semua pegawai yang disiplin mendapat tunjangan kinerja penuh. Andi tidak mendapat tunjangan kinerja penuh. Kesimpulannya...',o:['Andi pegawai yang disiplin','Andi bukan pegawai yang disiplin','Andi mungkin disiplin','Sebagian pegawai tidak disiplin','Tidak dapat disimpulkan'],a:1,e:'Pola modus tollens: jika P maka Q; tidak Q, maka tidak P. Andi tidak mendapat tunjangan penuh, jadi Andi bukan pegawai yang disiplin.'},
 {s:'TKP',q:'Menjelang jam pulang, atasan memberi tugas mendesak yang harus selesai besok pagi. Sikap Anda...',o:['Menolak karena jam kerja hampir habis','Mengerjakan besok pagi sebisanya','Menerima, menyusun langkah, dan menyelesaikannya tepat waktu','Meminta rekan mengerjakannya','Menerima sambil mengeluh ke rekan'],p:[1,2,5,3,4],e:'TKP menilai komitmen dan tanggung jawab. Nilai tertinggi: menerima dan merencanakan penyelesaian tepat waktu.'},
 {s:'TKP',q:'Seorang warga marah di loket karena layanannya lambat. Sikap Anda...',o:['Meminta warga datang lagi besok','Mendengarkan keluhannya, meminta maaf, lalu menjelaskan dan mempercepat prosesnya','Membiarkan sampai warga tenang sendiri','Memanggil petugas keamanan','Menjelaskan bahwa antrean memang panjang'],p:[2,5,1,3,4],e:'Aspek pelayanan publik: dengarkan, akui, lalu beri solusi nyata. Itulah pilihan bernilai 5.'},
 {s:'TKP',q:'Kantor Anda mulai memakai aplikasi layanan baru yang belum Anda kuasai. Sikap Anda...',o:['Tetap memakai cara lama','Menunggu pelatihan resmi','Mempelajari panduannya dan bertanya pada rekan yang paham agar segera bisa','Meminta rekan mengerjakan bagian Anda','Belajar jika ada waktu luang'],p:[1,3,5,2,4],e:'Aspek teknologi informasi dan pengembangan diri: inisiatif belajar segera mendapat nilai tertinggi.'}
@@ -64,14 +70,16 @@ function result(app){
  const all=Math.round(ks.reduce((t,k)=>t+sub[k][0],0)/ks.reduce((t,k)=>t+sub[k][1],0)*100);
  const ps={TWK:Math.round(pct('TWK')/100*150/5)*5,TIU:Math.round(pct('TIU')/100*175/5)*5,TKP:Math.max(45,Math.round(pct('TKP')/100*225))};const est=ps.TWK+ps.TIU+ps.TKP;
  const lvl=all>=80?'Sudah siap tempur':all>=60?'Hampir siap':'Masih perlu banyak latihan';
- const link={TWK:U.twk,TIU:U.tiu,TKP:U.tkp}[weak.k];
+ // TIU: buku Logika bila semua soal hitungan benar tetapi soal logika/analogi salah
+ const salah=b=>Q.some((x,i)=>x.b===b&&st.ans[i]!==x.a);
+ const buku=weak.k==='TIU'?(!salah('hit')&&Q.some((x,i)=>x.s==='TIU'&&st.ans[i]!==x.a)?B.log:B.hit):B[weak.k.toLowerCase()];
  const msg=`Prediksi skor SKD aku ±${est}/550 (${lvl}). Kamu berani coba? ${location.href.split('#')[0]}`;
  app.innerHTML=`<p class="muted">Hasil kamu</p><div class="big">${all}%</div><h2 style="margin-top:8px">${lvl}</h2>
  <div class="card" style="margin:12px 0"><p class="muted" style="margin:0">Prediksi Skor SKD kamu</p><div class="big">± ${est}<span class="muted"> / 550</span></div><p class="muted" style="margin:6px 0 0">Perkiraan kasar dari 10 soal (TWK ${ps.TWK}, TIU ${ps.TIU}, TKP ${ps.TKP}), bukan jaminan. Ukur lebih akurat dengan tryout 110 soal lalu Kalkulator SKD.</p></div>
  ${ks.map(k=>`<p><b>${k}</b> ${pct(k)}% <span class="muted">· setara ambang batas ≈ ${pg[k]}%</span></p><div class="bar"><i class="${pct(k)<pg[k]?'low':''}" style="width:${pct(k)}%"></i><b style="left:${pg[k]}%"></b></div>`).join('')}
  <div class="cta" style="margin-top:20px">${weak.d<0?`<h3>Subtes terlemah: ${weak.k}</h3><p>Nilai ${weak.k} kamu masih di bawah garis ambang batas. Di SKD asli, satu subtes kurang saja sudah gugur.</p>`:`<h3>Ketiganya di atas garis. Tapi ini baru 10 soal.</h3><p>SKD asli berisi 110 soal dalam 100 menit. Uji staminamu dengan tryout lengkap, lalu tambah jam terbang di subtes terlemahmu: ${weak.k}.</p>`}
- <div class="row"><a class="btn" href="${U.tryout}">1.000 soal + pembahasan gratis</a><a class="btn ghost" href="${link}">Bank soal ${weak.k} (Rp12.499)</a></div>
- <p class="muted" style="color:inherit;opacity:.85">Mau semuanya sekaligus? <a href="${U.all}">5.000 soal + pembahasan, Rp29.900</a>. Soal harian gratis di <a href="${U.tele}">Telegram</a>.</p></div>
+ <div class="row"><a class="btn" href="${buku.u}">${buku.n} (Rp39.000)</a><a class="btn ghost" href="${U.sampel}">Lihat sampel gratis</a></div>
+ <p class="muted" style="color:inherit;opacity:.85">Lemah di lebih dari satu subtes? <a href="${U.paket}">Paket Jalan Ninja, 6 buku Rp99.000</a>. Mau ukur lebih akurat? <a href="${U.cat}">Simulasi CAT 110 soal, gratis</a>. Soal harian gratis di <a href="${U.tele}">Telegram</a>.</p></div>
  <div class="row"><a class="btn ghost" href="https://wa.me/?text=${encodeURIComponent(msg)}">Tantang teman lewat WhatsApp</a><button class="btn ghost" id="again">Ulangi kuis</button></div>
  <h3 style="margin-top:28px">Pembahasan</h3>
  ${Q.map((x,i)=>{const a=st.ans[i];const r=x.p?`Jawabanmu bernilai ${a==null?0:x.p[a]} dari 5.`:(a===x.a?'<span class="pass">Benar</span>':`<span class="fail">Kurang tepat.</span> Jawaban: ${'ABCDE'[x.a]}. ${x.o[x.a]}`);return `<details><summary>${i+1}. ${x.q}</summary><p>${r}</p><p>${x.e}</p></details>`}).join('')}`;
