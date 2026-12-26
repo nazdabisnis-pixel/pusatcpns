@@ -40,6 +40,8 @@ summary{cursor:pointer;font-weight:700;min-height:32px}
 ol.ans{padding-left:22px;margin:8px 0}
 .cta{background:var(--band);color:var(--band-ink);border-radius:16px;padding:24px}
 footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--soft);font-size:14px}
+.legal{margin:10px 0 0}.legal.bawah{margin:-20px 0 0;padding-bottom:40px;font-size:14px;color:var(--soft)}.legal.bawah a{color:inherit}.baca p,.baca li{max-width:70ch}.baca li{margin:6px 0}
+.iklan{margin:20px 0;min-height:280px}.iklan small{display:block;color:var(--soft);font-size:12px;margin-bottom:6px}
 @media(prefers-reduced-motion:no-preference){.bar i{transition:width .5s}}
 .grid.prod{grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:12px}
 .prod .card{padding:12px;display:flex;flex-direction:column}
