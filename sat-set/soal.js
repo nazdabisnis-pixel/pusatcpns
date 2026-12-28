@@ -380,7 +380,38 @@
     ];
   }
 
-  const api = { paket, BUKU, acak, semua: { persenBalik, persenRakit, persenBeruntun, persenSemula, papasan, pulangPergi, kmKeM, menyusul, kerjaBersama, ingkaran, rantai, putaran, matriks, sila, alinea, ham } };
+  /* 10 soal dari satu topik, tanpa soal kembar. */
+  const JENIS = { hit: PERSEN.concat(CERITA), log: [ingkaran, rantai], fig: [putaran, matriks], twk: TWK };
+  function topik(k, benih, bank) {
+    if (k === 'tkp') return Array.from({ length: 10 }, (_, i) => tkp(acak(benih + i), bank, benih + i));
+    const r = acak(Math.imul(benih + 7, 2654435761)), h = [], ada = new Set();
+    while (h.length < 10) {
+      const x = JENIS[k][h.length % JENIS[k].length](r), kunci = x.q + (x.gambar || '');
+      if (!ada.has(kunci)) { ada.add(kunci); h.push(x); }
+    }
+    return h;
+  }
+  /* Rujukan soal, misalnya "p:20815:3" atau "hit:512:0", cukup untuk membuat soal yang sama lagi. */
+  function susunSesi(jenis, benih, bank) {
+    return (jenis === 'p' ? paket(benih, bank) : topik(jenis, benih, bank)).map((x, i) => Object.assign(x, { ref: `${jenis}:${benih}:${i}` }));
+  }
+  function ambil(ref, bank) {
+    const [jenis, benih, i] = ref.split(':');
+    return susunSesi(jenis, +benih, bank)[+i];
+  }
+
+  /* Hari berturut-turut. Satu hari kosong per 7 hari tidak memutus rangkaian. */
+  function runtun(aktif, hari) {
+    let h = hari, n = 0, libur = null;
+    if (!aktif(h)) h--;
+    for (;; h--) {
+      if (aktif(h)) n++;
+      else if (n && aktif(h - 1) && (libur === null || libur - h >= 7)) libur = h;
+      else return n;
+    }
+  }
+
+  const api = { paket, topik, susunSesi, ambil, runtun, BUKU, acak, semua: { persenBalik, persenRakit, persenBeruntun, persenSemula, papasan, pulangPergi, kmKeM, menyusul, kerjaBersama, ingkaran, rantai, putaran, matriks, sila, alinea, ham } };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.SatSet = api;
 })(typeof self !== 'undefined' ? self : this);

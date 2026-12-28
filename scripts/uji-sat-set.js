@@ -60,4 +60,17 @@ for (let h = 0; h < 2000; h++) {
   assert.equal(JSON.stringify(p), JSON.stringify(S.paket(h, TKP)));
   const t = p[9]; assert.equal(t.p[t.a], 5);
 }
+for (const k of Object.keys(S.BUKU)) for (let b = 0; b < 400; b++) {
+  const p = S.susunSesi(k, b, TKP); assert.equal(p.length, 10); p.forEach(umum); p.forEach((x) => assert.equal(x.b, k));
+  assert.equal(new Set(p.map((x) => x.q + (x.gambar || ''))).size, 10);
+  assert.deepEqual(S.ambil(p[4].ref, TKP), p[4]);
+}
+const rt = (hari, kini) => S.runtun((h) => hari.includes(h), kini);
+assert.equal(rt([], 20), 0);
+assert.equal(rt([18, 19, 20], 20), 3);
+assert.equal(rt([18, 19], 20), 2, 'hari ini belum latihan tidak memutus');
+assert.equal(rt([15, 16, 18, 19, 20], 20), 5, 'satu hari libur');
+assert.equal(rt([14, 15, 18, 19, 20], 20), 3, 'dua hari kosong memutus');
+assert.equal(rt([14, 16, 18, 19, 20], 20), 4, 'libur kedua dalam 7 hari memutus');
+assert.equal(rt([15, 16, 17, 18], 20), 0, 'dua hari lewat');
 console.log(`Lolos: ${jumlah} soal diperiksa.`);
