@@ -1,4 +1,4 @@
-/* Latihan Sat Set: semua ilustrasi (SVG). Tidak ada gambar dari luar. */
+/* Aplikasi Jalan Ninja: semua ilustrasi (SVG). Tidak ada gambar dari luar. */
 (function (root) {
   'use strict';
   const I = '#1b1613', O = '#ff6a13', K = '#ffd23f', H = '#17834f', A = '#dccfc3', P = '#fff';
@@ -174,6 +174,8 @@
     fig: `<path d="M14 6L25 24H3Z" fill="#fff"/><rect x="27" y="7" width="17" height="17" fill="${K}"/><circle cx="14" cy="36" r="8.500" fill="${K}"/><path d="M36 26L46 36L36 46L26 36Z" fill="#fff"/>`,
     twk: `<path d="M24 3L42 10V24Q41 38 24 45Q7 38 6 24V10Z" fill="#fff"/><path d="M24 12L27 20H36L29 26L32 35L24 29L16 35L19 26L12 20H21Z" fill="#d3342c"/>`,
     tkp: `<circle cx="16" cy="15" r="7.500" fill="#fff"/><path d="M3 40V34Q3 25 16 25Q29 25 29 34V40Z" fill="#fff"/><circle cx="34" cy="18" r="6.500" fill="${K}"/><path d="M23 42V37Q24 28 34 28Q45 28 45 37V42Z" fill="${K}"/>`,
+    str: `<circle cx="24" cy="26" r="18" fill="#fff"/><path d="M24 14V26L32 31" fill="none" stroke="${I}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="19" y="2" width="10" height="6" rx="2" fill="${K}"/>`,
+    kunci: `<rect x="9" y="21" width="30" height="23" rx="5" fill="${K}"/><path d="M15 21V15A9 9 0 0 1 33 15V21" fill="none" stroke="${K}" stroke-width="5"/><circle cx="24" cy="31" r="3.500" fill="${I}"/><path d="M24 32V38" stroke="${I}" stroke-width="3"/>`,
     kilat: `<path d="M28 3L9 27H21L18 45L39 19H26Z" fill="${K}" stroke="${I}" stroke-width="2.500" stroke-linejoin="round"/>`,
     ulang: `<path d="M39 24A15 15 0 1 1 33 12" fill="none" stroke="${I}" stroke-width="5" stroke-linecap="round"/><path d="M25 9L36 14L38 2Z" fill="${I}"/>`
   };

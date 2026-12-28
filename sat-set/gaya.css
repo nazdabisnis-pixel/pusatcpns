@@ -185,3 +185,46 @@ ul.luput{outline:0;list-style:none;padding:0;margin-top:8px}ul.luput li{padding:
 
 .ninja{animation:sabet .38s cubic-bezier(.2,.8,.2,1)}
 @keyframes sabet{from{clip-path:polygon(0 0,0 0,-20% 100%,-20% 100%)}to{clip-path:polygon(0 0,120% 0,100% 100%,0 100%)}}}
+
+/* Isi buku */
+.t-str{--w:#b3246f;--wt:#fff}
+.t-hit{--bw:#c74a00}.t-log{--bw:#1d5fd0}.t-fig{--bw:#6a34ad}.t-twk{--bw:#b8281f}.t-tkp{--bw:#0b7a50}.t-str{--bw:#a01e63}
+.tanyaan{white-space:pre-line}
+.rakbuku{display:grid;gap:14px;margin-top:14px}.rakbuku.dua2{grid-template-columns:1fr 1fr}
+.sampul{display:block;border:0;padding:0 0 4px;background:none;text-align:left;line-height:1.3}
+.sampul img{display:block;width:100%;height:auto;border-radius:14px;margin-bottom:9px}
+.rakbuku:not(.dua2) .sampul{display:grid;grid-template-columns:120px 1fr;column-gap:16px;align-content:center}.rakbuku:not(.dua2) img{grid-row:1/5;margin:0}
+.sampul b{display:block;font-size:17px;font-weight:800}.sampul span{display:block;font-size:14px;color:var(--redup)}
+.sampul .maju,.kopbuku .maju{display:block;height:8px;margin:7px 0 0}.sampul .maju i,.kopbuku .maju i{background:var(--w)}
+.kopbuku{display:grid;grid-template-columns:110px 1fr;gap:16px;align-items:center;padding:22px 0 18px}
+.kopbuku img{width:110px;height:auto;border-radius:12px}.kopbuku h1{font-size:23px;line-height:1.2;font-weight:800;letter-spacing:-.02em;margin-bottom:4px}
+.alat{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.alat button{border:0;border-radius:14px;padding:13px 14px;text-align:left;background:var(--w);color:var(--wt);font-weight:800;font-size:16px;line-height:1.3}
+.alat span{display:block;font-weight:600;font-size:14px;margin-top:2px}
+.cari{display:block;margin:20px 0 4px;font-weight:700;font-size:15px}
+.cari input{display:block;width:100%;min-height:50px;margin-top:6px;padding:10px 14px;font:inherit;font-size:17px;font-weight:500;color:inherit;background:var(--kertas);border:2px solid var(--garis);border-radius:14px}
+.cari input::placeholder{color:var(--redup)}
+#daftarjurus{padding-bottom:26px}#daftarjurus .kepala{margin-bottom:2px}[hidden]{display:none!important}
+.jurus{list-style:none;padding:0;margin:10px 0 0}
+.jurus button{display:grid;grid-template-columns:38px 1fr;column-gap:13px;width:100%;padding:12px 0;border:0;border-bottom:1px solid var(--garis);background:none;text-align:left;line-height:1.35}
+.jurus i{grid-row:1/3;display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--w);color:var(--wt);font-style:normal;font-weight:800;font-size:16px}
+.jurus .lulus i{background:var(--benar-isi);color:var(--benar)}
+.jurus b{font-weight:800}.jurus span{font-size:14.5px;color:var(--redup)}
+.pelajaran .kemudi{margin-top:auto;padding-top:14px}
+.pelajaran .bk{margin-bottom:4px}
+.lipat{background:var(--kertas);border-radius:14px;margin:0 0 12px;padding:0 16px}
+.lipat summary{min-height:52px;display:flex;align-items:center;font-weight:800;cursor:pointer;list-style:none;gap:10px}
+.lipat summary::after{content:"+";margin-left:auto;font-size:24px;line-height:1;color:var(--teks-oranye)}.lipat[open] summary::after{content:"–"}
+.lipat summary::-webkit-details-marker{display:none}
+.lipat p,.lipat .langkah{margin-bottom:14px}.lipat .langkah li{font-weight:500}.lipat>.bk{padding:2px 0 8px}
+.lipat>.bk .vk{padding:8px 0;background:none}.lipat:has(>.bk){color-scheme:light;background:#fffaf5;color:#1b1613}
+.stem{color-scheme:light;background:#fffaf5;border-radius:14px;padding:14px 8px;margin-bottom:16px}
+.stem .fg{width:52px;height:52px}.stem .fseri:has(span:nth-of-type(6)) .fg{width:42px;height:42px}
+.stem .fmat{width:max-content;margin:0 auto}
+.banding{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin-bottom:12px;font-weight:700}.banding span{color:var(--redup);font-weight:500}
+.banding svg{width:48px;height:48px;background:#fffaf5;border-radius:8px}
+.ninja .inti{font-weight:600}
+a.t-hit,a.t-log,a.t-fig,a.t-twk,a.t-tkp,a.t-str{display:flex;align-items:center;gap:12px;min-height:60px;padding:8px 14px 8px 10px;border-radius:14px;background:var(--kertas);text-decoration:none}
+.arena .tbl.sepi{color:#fff}
+#bahas{scroll-margin-top:86px}
+.merek{min-height:42px}

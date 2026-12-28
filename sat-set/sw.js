@@ -1,7 +1,7 @@
 /* Naikkan angka versi setiap kali berkas di folder ini berubah. */
-const V = 'sat-set-3';
-const ISI = ['./', 'soal.js', 'tkp.js', 'gambar.js', 'app.js', 'gaya.css', 'huruf.woff2', 'logo.png', 'ikon-192.png', 'manifest.webmanifest',
-  ...['paket', 'hit', 'log', 'fig', 'twk', 'tkp'].map((n) => `sampul-${n}.jpg`)];
+const V = 'sat-set-4';
+const ISI = ['./', 'soal.js', 'gambar.js', 'kunci.js', 'gerbang.js', 'app.js', 'gaya-buku.css', 'gaya.css', 'gerbang.css', 'isi/kunci.json', 'huruf.woff2', 'logo.png', 'ikon-192.png', 'manifest.webmanifest',
+  ...['paket', 'hit', 'log', 'fig', 'twk', 'tkp', 'str'].map((n) => `sampul-${n}.jpg`), ...['hit', 'log', 'fig', 'twk', 'tkp', 'str'].map((n) => `isi/${n}.bin`)];
 self.addEventListener('install', (e) => e.waitUntil(caches.open(V).then((c) => c.addAll(ISI)).then(() => self.skipWaiting())));
 self.addEventListener('activate', (e) => e.waitUntil(caches.keys()
   .then((k) => Promise.all(k.filter((n) => n.startsWith('sat-set-') && n !== V).map((n) => caches.delete(n)))).then(() => self.clients.claim())));

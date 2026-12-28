@@ -1,4 +1,4 @@
-/* Latihan Sat Set: pembuat soal.
+/* Aplikasi Jalan Ninja: pembuat soal.
    Semua trik di sini sudah ada di sampel gratis 6 buku Jalan Ninja (sampel-gratis-*.pdf).
    Jangan menambahkan trik yang hanya ada di buku berbayar. */
 (function (root) {

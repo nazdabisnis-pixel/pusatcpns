@@ -1,7 +1,7 @@
 {
-  "name": "Latihan Sat Set · Jalan Ninja",
-  "short_name": "Sat Set",
-  "description": "Trik cepat SKD bergambar, permainan kilat, dan 10 soal per hari. Gratis, tanpa daftar.",
+  "name": "Jalan Ninja",
+  "short_name": "Jalan Ninja",
+  "description": "Jurus bergambar, latihan soal, dan simulasi SKD dari buku Jalan Ninja.",
   "lang": "id",
   "id": "./",
   "start_url": "./",
