@@ -19,6 +19,15 @@
   D.topik = D.topik || {};   // { hit: { n, ok } }
   D.salah = (D.salah || []).filter((x) => typeof x === 'string' && /^\w{3}\.\w+\.\d+$/.test(x)); // rujukan soal yang perlu diulang
   D.sim = D.sim || {};       // simulasi per buku: { jawab } yang berjalan, { b, n } hasil terbaik
+  /* Buku Logika bertambah 3 jurus di depan (29 Des 2026): geser riwayat lama supaya tetap menunjuk jurus dan soal yang sama. */
+  if (!D.log27) {
+    const SIM = [25, 4, 30, 34, 26, 21, 27, 33, 32, 28, 16, -1, 9, 18, 24, 20, 23, 12, 13, 22, 1, 31, 14, -1, 29, 6, -1, 2, 7, 5, 11, 15, 8, 19, 10];
+    const geser = (r) => r.replace(/^log\.(\d+)/, (_, n) => `log.${+n + 3}`);
+    D.jurus = Object.fromEntries(Object.entries(D.jurus || {}).map(([r, v]) => [geser(r), v]));
+    D.salah = D.salah.map((r) => (r.startsWith('log.s.') ? `log.s.${SIM[r.slice(6)]}` : geser(r))).filter((r) => r !== 'log.s.-1' && !r.endsWith('undefined'));
+    if (D.sim.log) delete D.sim.log.jawab; // simulasi yang belum selesai diulang, urutan soalnya berubah
+    D.log27 = 1;
+  }
   const MIN = 3;             // jumlah soal supaya satu hari dihitung belajar
   D.jurus = D.jurus || {};   // jurus yang latihannya sudah lulus, mis. 'hit.3'
   if (D.xp === undefined) D.xp = Object.values(D.topik).reduce((s, x) => s + x.ok, 0);

@@ -22,7 +22,7 @@ for (const b of BUKU) {
     if (!q.q || !o || !(q.a >= 0 && q.a < 5) || !q.b || (q.p && q.p[q.a] !== Math.max(...q.p))) throw new Error(`${b}: soal rusak: ${q.q}`);
   });
 }
-if (nJ !== 150 || nS !== 1200) throw new Error(`Jumlah berubah: ${nJ} jurus, ${nS} soal`);
+if (nJ !== 153 || nS !== 1218) throw new Error(`Jumlah berubah: ${nJ} jurus, ${nS} soal`);
 function kunci(k, data) {
   const iv = C.randomBytes(12), c = C.createCipheriv('aes-256-gcm', k, iv);
   return Buffer.concat([iv, c.update(data), c.final(), c.getAuthTag()]);
