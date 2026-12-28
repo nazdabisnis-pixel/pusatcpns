@@ -67,6 +67,7 @@
     const x = pilih(r, daftar), h = x / bagi;
     const s = susun(r, angka(h), sekitar(r, h, [], x > 40 ? 2 : 1).map(angka));
     return {
+      v: { t: 'persenBalik', x, y, h, bagi },
       b: 'hit', j: 'Persen Bolak-balik', q: `${x}% dari ${y} = …`, ...s,
       biasa: `${x} ÷ 100 × ${y} = ${angka(x * y)} ÷ 100 = ${angka(h)}.`,
       ninja: [`Tukar posisinya: ${x}% dari ${y} sama dengan ${y}% dari ${x}.`, `${y}% artinya dibagi ${bagi}. Jadi ${x} ÷ ${bagi} = ${angka(h)}.`]
@@ -78,6 +79,7 @@
     const h = (p * n) / 100, s10 = n / 10, k = (p - 5) / 10;
     const s = susun(r, angka(h), sekitar(r, h, [h + s10, h - s10], 6).map(angka));
     return {
+      v: { t: 'persenRakit', p, n, h },
       b: 'hit', j: 'Persen Bolak-balik', q: `${p}% dari ${n} = …`, ...s,
       biasa: `${p} ÷ 100 × ${n} = ${angka(p * n)} ÷ 100 = ${angka(h)}.`,
       ninja: [`Cari 10% dulu: ${s10}. Berarti 5% adalah ${angka(s10 / 2)}.`,
@@ -90,6 +92,7 @@
     const teks = (n) => (n === 0 ? 'tetap' : (n > 0 ? 'naik ' : 'turun ') + angka(Math.abs(n)) + '%');
     const s = susun(r, teks(d), [teks(a - b), teks(-d), teks(d - 2), teks(d + 3), teks(d - 5), teks(d + 6), teks(d + 9)]);
     return {
+      v: { t: 'persenBeruntun', a, b, akhir },
       b: 'hit', j: 'Persen Bolak-balik',
       q: `Harga sebuah barang naik ${a}%, lalu turun ${b}%. Dibanding harga awal, harga akhirnya …`, ...s,
       biasa: `Misal harga awal 100.000. Naik menjadi ${angka((100 + a) * 1000)}. Turunnya ${angka(((100 + a) * b) * 10)}, jadi ${angka(akhir * 1000)}. Lalu dibandingkan lagi dengan 100.000.`,
@@ -104,6 +107,7 @@
     const salah = Math.round((p * (100 + d)) / 100000) * 1000;
     const s = susun(r, rupiah(awal), sekitar(r, awal, [salah], 20000).map(rupiah));
     return {
+      v: { t: 'persenSemula', d, p, awal, u },
       b: 'hit', j: 'Persen Bolak-balik',
       q: `Setelah diskon ${d}%, harga sepatu menjadi ${rupiah(p)}. Harga sebelum diskon …`, ...s,
       biasa: `Misal harga awal x. Maka x − ${angka(d / 100)}x = ${angka(p)}, sehingga ${angka(1 - d / 100)}x = ${angka(p)}, lalu dibagi.`,
@@ -116,6 +120,7 @@
     const t = pilih(r, [2, 3, 4, 2.5]), v = v1 + v2, jarak = v * t;
     const s = susun(r, angka(t) + ' jam', sekitar(r, t, [], 0.5).map((n) => angka(n) + ' jam'));
     return {
+      v: { t: 'papasan', v1, v2, jarak, h: t },
       b: 'hit', j: 'Kecepatan, Jarak, dan Waktu',
       q: `Dua mobil berangkat bersamaan dari dua kota berjarak ${angka(jarak)} km dan saling mendekat dengan kecepatan ${v1} dan ${v2} km/jam. Mereka berpapasan setelah …`, ...s,
       biasa: `Misal t jam: ${v1}t + ${v2}t = ${angka(jarak)}, jadi ${v}t = ${angka(jarak)}, lalu cari t.`,
@@ -127,6 +132,7 @@
     const h = (2 * a * b) / (a + b), l = kpk(a, b);
     const s = susun(r, h + ' km/jam', sekitar(r, h, [(a + b) / 2], 3).map((n) => angka(n) + ' km/jam'));
     return {
+      v: { t: 'pulangPergi', a, b, h },
       b: 'hit', j: 'Kecepatan, Jarak, dan Waktu',
       q: `Seseorang pergi dengan kecepatan ${a} km/jam dan pulang lewat jalan yang sama dengan ${b} km/jam. Kecepatan rata-ratanya …`, ...s,
       biasa: `Misal jaraknya ${l} km: pergi ${l / a} jam, pulang ${l / b} jam. Total ${2 * l} km dalam ${l / a + l / b} jam, jadi ${h} km/jam.`,
@@ -137,6 +143,7 @@
     const k = pilih(r, [1, 2, 3, 4, 5, 6]), v = 18 * k, h = 5 * k;
     const s = susun(r, h + ' m/detik', sekitar(r, h, [v / 2], 2).map((n) => n + ' m/detik'));
     return {
+      v: { t: 'kmKeM', v, h, k },
       b: 'hit', j: 'Kecepatan, Jarak, dan Waktu', q: `Kecepatan ${v} km/jam sama dengan …`, ...s,
       biasa: `${v} km/jam = ${angka(v * 1000)} meter ÷ 3.600 detik = ${h} m/detik.`,
       ninja: k === 1
@@ -149,6 +156,7 @@
     const jarak = v1 * j, beda = v2 - v1, t = jarak / beda;
     const s = susun(r, angka(t) + ' jam', sekitar(r, t, [jarak / v2, t + j], 0.5).filter((n) => n * 2 === Math.round(n * 2)).map((n) => angka(n) + ' jam'));
     return {
+      v: { t: 'menyusul', v1, v2, jarak, h: t },
       b: 'hit', j: 'Kecepatan, Jarak, dan Waktu',
       q: `Motor berangkat dengan kecepatan ${v1} km/jam. ${j} jam kemudian, mobil berangkat dari tempat dan arah yang sama dengan ${v2} km/jam. Mobil menyusul motor setelah berjalan …`, ...s,
       biasa: `Misal mobil berjalan t jam: ${v2}t = ${v1}(t + ${j}), lalu selesaikan persamaannya.`,
@@ -164,6 +172,7 @@
     ]);
     const s = susun(r, `${h} ${sat}`, sekitar(r, h, [(a + b) / 2], 1).map((n) => `${angka(n)} ${sat}`));
     return {
+      v: { t: 'kerjaBersama', a, b, h, x, y, sat },
       b: 'hit', j: 'Kerja Bersama dan Pipa Air',
       q: `${x} bisa ${kerja} sendirian dalam ${a} ${sat}, sedangkan ${y} dalam ${b} ${sat}. Jika bersama-sama, waktunya …`, ...s,
       biasa: `1/${a} + 1/${b} disamakan penyebutnya menjadi ${kpk(a, b) / a + kpk(a, b) / b}/${kpk(a, b)}, lalu dibalik.`,
@@ -188,9 +197,10 @@
   ];
   function ingkaran(r) {
     const jenis = pilih(r, ['semua', 'sebagian', 'dan', 'atau', 'jika']);
-    let asal, benar, salah, biasa, n1, n2;
+    let asal, benar, salah, biasa, n1, n2, kata;
     if (jenis === 'semua' || jenis === 'sebagian') {
       const [s, p] = pilih(r, SP);
+      kata = [s, p];
       if (jenis === 'semua') {
         asal = `Semua ${s} ${p}`; benar = `Sebagian ${s} tidak ${p}`;
         salah = [`Semua ${s} tidak ${p}`, `Sebagian ${s} ${p}`, `Tidak ada ${s} yang ${p}`, `Hanya satu ${s} yang ${p}`];
@@ -204,6 +214,7 @@
       }
     } else {
       const [p, tp, q, tq] = pilih(r, PQ);
+      kata = [p, tp, q, tq];
       if (jenis === 'dan') {
         asal = `${besar(p)} dan ${q}`; benar = `${besar(tp)} atau ${tq}`;
         salah = [`${besar(tp)} dan ${tq}`, `${besar(p)} atau ${q}`, `${besar(p)} dan ${tq}`, `${besar(tp)} dan ${q}`];
@@ -221,7 +232,7 @@
         n1 = 'Jika P maka Q → P dan tidak Q.'; n2 = 'Syaratnya terjadi, tetapi akibatnya tidak.';
       }
     }
-    return { b: 'log', j: 'Ingkaran Kilat', q: `Ingkaran dari “${asal}” adalah …`, ...susun(r, benar, salah), biasa, ninja: [n1, n2] };
+    return { v: { t: 'ingkaran', jenis, kata }, b: 'log', j: 'Ingkaran Kilat', q: `Ingkaran dari “${asal}” adalah …`, ...susun(r, benar, salah), biasa, ninja: [n1, n2] };
   }
   const RANTAI = [
     ['penyuluh lapangan', 'pegawai dinas', 'peserta pelatihan'], ['pengrajin rotan', 'anggota koperasi', 'penerima bantuan modal'],
@@ -234,6 +245,7 @@
     const [a, b, c] = pilih(r, RANTAI);
     const s = susun(r, `Semua ${a} adalah ${c}`, [`Semua ${c} adalah ${a}`, `Sebagian ${a} bukan ${c}`, `Semua ${b} adalah ${a}`, `Tidak ada ${a} yang menjadi ${c}`]);
     return {
+      v: { t: 'rantai', a, b, c },
       b: 'log', j: 'Rantai Semua', q: `Semua ${a} adalah ${b}. Semua ${b} adalah ${c}. Kesimpulan yang tepat adalah …`, ...s,
       biasa: 'Membayangkan ceritanya, lalu mencocokkan kelima pilihan satu per satu.',
       ninja: [`“${besar(b)}” muncul dua kali. Itu penghubung, coret.`, `Baca lurus sisanya: ${a} → ${c}. Jangan dibalik.`]
@@ -251,6 +263,7 @@
     const arah = langkah > 0 ? 'searah jarum jam' : 'berlawanan arah jarum jam';
     const jam = { 45: 'satu setengah', 90: 'tiga', 135: 'empat setengah' }[Math.abs(langkah)];
     return {
+      v: { t: 'putaran', langkah, sudut: [pos(0), pos(1), pos(2), benar] },
       b: 'fig', j: 'Putaran Tetap', q: 'Gambar mana yang melanjutkan deret ini?', sudut: { deret: [pos(0), pos(1), pos(2)], pilihan: s.o },
       gambar: `<div class="deret" role="img" aria-label="Bendera berputar dengan sudut ${pos(0)}, ${pos(1)}, dan ${pos(2)} derajat, lalu tanda tanya">${[0, 1, 2].map((n) => '<span>' + bendera(pos(n), 52) + '</span>').join('')}<span class="tanya">?</span></div>`,
       o: s.o.map((d) => bendera(d, 48)), a: s.a, og: s.o.map((d) => `Bendera pada sudut ${d} derajat`),
@@ -274,6 +287,7 @@
     b.forEach((x) => w.forEach((y) => semua.push(x + '-' + y)));
     const s = susun(r, benar, kocok(r, semua.filter((x) => x !== benar && (x.startsWith(bb) || x.endsWith(bw)))).concat(kocok(r, semua)));
     return {
+      v: { t: 'matriks', baris: kotak.slice(6) },
       b: 'fig', j: 'Sekali di Setiap Baris', q: 'Gambar mana yang mengisi kotak kosong?', kotak, pilihan: s.o,
       gambar: `<div class="matriks" role="img" aria-label="Matriks 3 kali 3: ${kotak.slice(0, 8).map(sebut).join(', ')}, lalu kosong">${kotak.map((k, n) => (n === 8 ? '<span class="tanya">?</span>' : '<span>' + ubin(k, 40) + '</span>')).join('')}</div>`,
       o: s.o.map((k) => ubin(k, 44)), a: s.a, og: s.o.map(sebut),
@@ -302,12 +316,14 @@
     const n = Math.floor(r() * 5);
     if (r() < 0.35) {
       return {
+        v: { t: 'sila', n },
         b: 'twk', j: 'BIRA BEBA PA', q: `${LAMBANG[n]} pada perisai Garuda melambangkan sila …`, ...susun(r, URUT[n], URUT),
         biasa: 'Membayangkan perisai Garuda, lalu menebak letak gambarnya.',
         ninja: ['Hitung dengan jari: BI, RA, BE, BA, PA.', `${LAMBANG[n]} = ${SUKU[n]}, jari ke-${n + 1}. Jadi sila ${URUT[n]}.`]
       };
     }
     return {
+      v: { t: 'sila', n },
       b: 'twk', j: 'BIRA BEBA PA', q: `${pilih(r, SIKAP[n])} Sikap ini paling mencerminkan sila …`, ...susun(r, URUT[n], URUT),
       biasa: 'Mengingat bunyi kelima sila, lalu mencocokkannya satu per satu.', ninja: ['Cari kata kerja sikapnya.', KUNCI[n]]
     };
@@ -321,6 +337,7 @@
   function alinea(r) {
     const n = Math.floor(r() * 4), x = ALINEA[n], o = ALINEA.map((y) => 'Alinea ' + y[3] + ' Pembukaan');
     return {
+      v: { t: 'alinea', n },
       b: 'twk', j: 'HA-JU-RA-TU', q: `Kalimat “${x[0]}” dalam UUD 1945 terdapat pada …`, ...susun(r, o[n], o.concat('Pasal 1 ayat (1)')),
       biasa: 'Mengingat seluruh isi Pembukaan dari awal.',
       ninja: ['Empat alinea, empat suku kata: HA, JU, RA, TU.', `Kalimat ini soal ${x[2]} = ${x[1]}, urutan ke-${n + 1}. Jadi alinea ${x[3]}.`]
@@ -341,6 +358,7 @@
   function ham(r) {
     const h = pilih(r, Object.keys(HAM));
     return {
+      v: { t: 'ham', h },
       b: 'twk', j: 'Cerita 28A sampai 28J', q: `Ketentuan tentang ${HAM[h][0]} diatur dalam UUD 1945 …`,
       ...susun(r, 'Pasal 28' + h, kocok(r, Object.keys(HAM)).map((x) => 'Pasal 28' + x)),
       biasa: 'Menghafal sepuluh pasal satu per satu.',
@@ -361,6 +379,7 @@
   function tkp(r, bank, urutan) {
     const x = bank[urutan % bank.length], ix = kocok(r, [0, 1, 2, 3, 4]);
     return {
+      v: { t: 'tkp', k: x.k },
       b: 'tkp', j: 'Tebak Aspeknya', q: x.q, o: ix.map((i) => x.o[i]), p: ix.map((i) => x.p[i]), a: ix.findIndex((i) => x.p[i] === 5),
       biasa: 'Membaca kelima pilihan berulang-ulang, lalu memilih yang terdengar paling baik.', ninja: [ASPEK[x.k], x.b]
     };
@@ -411,7 +430,18 @@
     }
   }
 
-  const api = { paket, topik, susunSesi, ambil, runtun, BUKU, acak, semua: { persenBalik, persenRakit, persenBeruntun, persenSemula, papasan, pulangPergi, kmKeM, menyusul, kerjaBersama, ingkaran, rantai, putaran, matriks, sila, alinea, ham } };
+  /* Tebas Kilat: pernyataan pendek, benar atau salah. */
+  const KILAT = [persenBalik, persenRakit, kmKeM, sila, persenBalik, alinea, persenBeruntun, ham];
+  function pernyataan(r, i) {
+    const x = KILAT[i % KILAT.length](r), benar = r() < 0.5;
+    const isi = benar ? x.o[x.a] : pilih(r, x.o.filter((_, n) => n !== x.a));
+    const kalimat = (o) => x.q.replace(/…$/, o) + '.';
+    return { b: x.b, benar, teks: kalimat(isi), betul: kalimat(x.o[x.a]) };
+  }
+  /* Satu contoh soal untuk pelajaran bergambar. */
+  const contoh = (t, benih, bank) => (t === 'tkp' ? tkp(acak(benih), bank, benih) : api.semua[t](acak(benih)));
+
+  const api = { paket, pernyataan, contoh, topik, susunSesi, ambil, runtun, BUKU, acak, semua: { persenBalik, persenRakit, persenBeruntun, persenSemula, papasan, pulangPergi, kmKeM, menyusul, kerjaBersama, ingkaran, rantai, putaran, matriks, sila, alinea, ham } };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.SatSet = api;
 })(typeof self !== 'undefined' ? self : this);

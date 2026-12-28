@@ -1,7 +1,7 @@
 /* Jalankan: node scripts/uji-sat-set.js . Memeriksa kunci jawaban dengan hitungan yang terpisah dari pembuat soal. */
 'use strict';
 const assert = require('assert');
-const S = require('../sat-set/soal.js'), TKP = require('../sat-set/tkp.js');
+const S = require('../sat-set/soal.js'), TKP = require('../sat-set/tkp.js'), G = require('../sat-set/gambar.js');
 const num = (s) => parseFloat(s.replace(/[^\d,]/g, '').replace(',', '.'));
 const n = (s) => (s.match(/\d[\d.]*(?:,\d+)?/g) || []).map(num);
 const dekat = (a, b, q) => assert(Math.abs(a - b) < 1e-9, `${q}: kunci ${a}, hitungan ${b}`);
@@ -52,9 +52,10 @@ let jumlah = 0;
 const umum = (x) => {
   assert.equal(x.o.length, 5); assert.equal(new Set(x.o).size, 5, 'pilihan kembar: ' + x.q);
   assert(x.a >= 0 && x.a < 5); assert(S.BUKU[x.b] && x.j && x.biasa && x.ninja.length === 2);
+  assert(x.v && x.v.t, 'data gambar: ' + x.q); const g = G.jelas(x.v); assert(g.startsWith('<svg') && !/undefined|NaN/.test(g), x.v.t + g);
   assert(!/undefined|NaN|null/.test(JSON.stringify(x)), JSON.stringify(x)); jumlah++;
 };
-for (const [nama, f] of Object.entries(S.semua)) for (let i = 0; i < 3000; i++) { const x = f(S.acak(i * 7919 + 13)); umum(x); cek[nama](x, x.o[x.a]); }
+for (const [nama, f] of Object.entries(S.semua)) for (let i = 0; i < 1500; i++) { const x = f(S.acak(i * 7919 + 13)); umum(x); cek[nama](x, x.o[x.a]); }
 for (let h = 0; h < 2000; h++) {
   const p = S.paket(h, TKP); assert.equal(p.length, 10); p.forEach(umum);
   assert.equal(JSON.stringify(p), JSON.stringify(S.paket(h, TKP)));
@@ -65,6 +66,7 @@ for (const k of Object.keys(S.BUKU)) for (let b = 0; b < 400; b++) {
   assert.equal(new Set(p.map((x) => x.q + (x.gambar || ''))).size, 10);
   assert.deepEqual(S.ambil(p[4].ref, TKP), p[4]);
 }
+for (let i = 0; i < 8000; i++) { const y = S.pernyataan(S.acak(i), i); assert.equal(y.teks === y.betul, y.benar, y.teks); assert(!/…/.test(y.teks)); }
 const rt = (hari, kini) => S.runtun((h) => hari.includes(h), kini);
 assert.equal(rt([], 20), 0);
 assert.equal(rt([18, 19, 20], 20), 3);

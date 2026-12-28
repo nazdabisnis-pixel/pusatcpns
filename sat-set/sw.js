@@ -1,6 +1,6 @@
 /* Naikkan angka versi setiap kali berkas di folder ini berubah. */
-const V = 'sat-set-2';
-const ISI = ['./', 'soal.js', 'tkp.js', 'app.js', 'gaya.css', 'huruf.woff2', 'logo.png', 'ikon-192.png', 'manifest.webmanifest',
+const V = 'sat-set-3';
+const ISI = ['./', 'soal.js', 'tkp.js', 'gambar.js', 'app.js', 'gaya.css', 'huruf.woff2', 'logo.png', 'ikon-192.png', 'manifest.webmanifest',
   ...['paket', 'hit', 'log', 'fig', 'twk', 'tkp'].map((n) => `sampul-${n}.jpg`)];
 self.addEventListener('install', (e) => e.waitUntil(caches.open(V).then((c) => c.addAll(ISI)).then(() => self.skipWaiting())));
 self.addEventListener('activate', (e) => e.waitUntil(caches.keys()
