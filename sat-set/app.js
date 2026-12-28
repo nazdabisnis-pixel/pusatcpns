@@ -24,7 +24,10 @@
     const SIM = [25, 4, 30, 34, 26, 21, 27, 33, 32, 28, 16, -1, 9, 18, 24, 20, 23, 12, 13, 22, 1, 31, 14, -1, 29, 6, -1, 2, 7, 5, 11, 15, 8, 19, 10];
     const geser = (r) => r.replace(/^log\.(\d+)/, (_, n) => `log.${+n + 3}`);
     D.jurus = Object.fromEntries(Object.entries(D.jurus || {}).map(([r, v]) => [geser(r), v]));
-    D.salah = D.salah.map((r) => (r.startsWith('log.s.') ? `log.s.${SIM[r.slice(6)]}` : geser(r))).filter((r) => r !== 'log.s.-1' && !r.endsWith('undefined'));
+    const pindah = (r) => (r.startsWith('log.s.') ? `log.s.${SIM[r.slice(6)]}` : geser(r)), sah = (r) => r !== 'log.s.-1' && !r.endsWith('undefined');
+    D.salah = D.salah.map(pindah).filter(sah);
+    if (D.akhir) D.akhir = geser(D.akhir);
+    if (D.jalan && D.jalan.ref) { D.jalan.ref = D.jalan.ref.map(pindah); if (!D.jalan.ref.every(sah)) delete D.jalan; }
     if (D.sim.log) delete D.sim.log.jawab; // simulasi yang belum selesai diulang, urutan soalnya berubah
     D.log27 = 1;
   }
