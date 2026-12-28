@@ -23,7 +23,7 @@ window.SatSetGerbang = (() => {
 <form novalidate><label for="kode">Kode dari bukumu</label>
 <input id="kode" name="kode" placeholder="ABCD-1234-EFGH-5678" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-describedby="pesan petunjuk">
 <p class="pesan" id="pesan" role="alert"></p>
-<p class="petunjuk" id="petunjuk">Kodenya ada di dalam PDF, tepat setelah daftar isi. Cukup dimasukkan sekali di HP ini.</p>
+<p class="petunjuk" id="petunjuk">Kodenya ada di PDF bukumu, di halaman setelah sampul. Cukup dimasukkan sekali di HP ini.</p>
 <button class="tbl" type="submit">Buka latihan</button></form>
 <section class="belum"><h2>Belum punya bukunya?</h2><p>Aplikasi ini khusus pembeli buku Jalan Ninja.</p>
 <a class="tbl sepi" href="${TOKO}">Lihat buku Jalan Ninja</a><a class="taut" href="${CAT}">Coba Simulasi CAT gratis</a></section></div>`;
