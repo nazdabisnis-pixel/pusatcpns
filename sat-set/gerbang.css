@@ -1,13 +1,13 @@
 /* Layar kode akses. Warna dan huruf mengikuti gaya.css. */
-.gerbang{position:fixed;inset:0;z-index:50;overflow:auto;background:var(--malam);color:#f9f2ec;padding:calc(18px + env(safe-area-inset-top)) 0 calc(28px + env(safe-area-inset-bottom))}
-.gerbang .isi{min-height:100%;display:flex;flex-direction:column}
+.gerbang{flex:1;display:flex;background:var(--malam);color:#f9f2ec;padding:calc(18px + env(safe-area-inset-top)) 0 calc(28px + env(safe-area-inset-bottom))}
+.gerbang .isi{display:flex;flex-direction:column}
 .gerbang h1{font-size:clamp(38px,11.5vw,54px);line-height:1;font-weight:800;letter-spacing:-.04em;margin:34px 0 14px;text-wrap:balance}
 .gerbang h1 b{color:var(--oranye)}
 .gerbang p{color:#d8cabf}
 .gerbang form{margin:26px 0 0}
 .gerbang label{display:block;font-weight:800;margin-bottom:8px}
-.gerbang input{width:100%;min-height:60px;padding:0 18px;border:2px solid #6b5c50;border-radius:14px;background:#231d19;color:#fff;font:800 22px/1 "Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase}
-.gerbang input::placeholder{color:#a08f82;font-weight:600;letter-spacing:0;text-transform:none;font-size:17px;opacity:1}
+.gerbang input{width:100%;min-height:60px;padding:0 18px;border:2px solid #6b5c50;border-radius:14px;background:#231d19;color:#fff;font:800 clamp(17px,5.1vw,22px)/1 "Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:.03em;text-transform:uppercase}
+.gerbang input::placeholder{color:#a08f82;font-weight:600;opacity:1}
 .gerbang input:focus{border-color:var(--oranye);outline:none}
 .gerbang input[aria-invalid=true]{border-color:#ff9a90}
 .gerbang .petunjuk{font-size:15px;margin:10px 0 18px}

@@ -1,8 +1,6 @@
 /* Layar kode akses aplikasi Jalan Ninja.
-   Memakai window.SatSetKunci: buka(kode) dan pulihkan() memberi Promise berisi daftar buku yang terbuka
-   ('hit', 'log', 'fig', 'twk', 'tkp', 'str'), kosong kalau tidak ada.
-   SatSetGerbang.mulai(siap)  : pulihkan akses; kalau belum ada, tampilkan layar kode. siap(buku) dipanggil setelah terbuka.
-   SatSetGerbang.tambah(siap) : layar yang sama untuk memasukkan kode buku lain, bisa dibatalkan.
+   SatSetGerbang.tampil(wadah, { kembali }): kembali = fungsi tombol tutup, atau null bila belum ada buku terbuka.
+   Setelah kode benar, kunci.js mengirim event "satset-terbuka" dan app.js yang berpindah ke beranda.
    Tautan dari PDF boleh memakai #kode=... supaya kode terisi sendiri. */
 window.SatSetGerbang = (() => {
   'use strict';
@@ -15,27 +13,26 @@ window.SatSetGerbang = (() => {
     try { return decodeURIComponent(m[1]); } catch (e) { return ''; }
   }
 
-  function tampil(siap, { batal = false, kode = '' } = {}) {
-    const g = document.createElement('div'), latar = document.getElementById('layar'), asal = document.activeElement;
+  function tampil(wadah, { kembali = null } = {}) {
+    const g = document.createElement('div'), kode = kodeTautan();
     g.className = 'gerbang';
     g.innerHTML = `<div class="isi">
-<div class="merek"><img src="logo.png" alt="" width="42" height="42"><span>Jalan Ninja</span>${batal ? '<button class="batal" type="button">Batal</button>' : ''}</div>
-<h1>${batal ? 'Buka buku <b>berikutnya</b>' : 'Baca jurusnya. <b>Latih sampai refleks.</b>'}</h1>
-<p>${batal ? 'Masukkan kode dari buku Jalan Ninja yang lain. Buku yang sudah terbuka tetap tersimpan.' : 'Semua jurus dan soal dari buku Jalan Ninja milikmu bisa dilatih di sini.'}</p>
+<div class="merek"><img src="logo.png" alt="" width="42" height="42"><span>Jalan Ninja</span>${kembali ? '<button class="batal" type="button">Batal</button>' : ''}</div>
+<h1>${kembali ? 'Buka buku <b>berikutnya</b>' : 'Baca jurusnya. <b>Latih sampai refleks.</b>'}</h1>
+<p>${kembali ? 'Masukkan kode dari buku Jalan Ninja yang lain. Buku yang sudah terbuka tetap tersimpan.' : 'Semua jurus dan soal dari buku Jalan Ninja milikmu bisa dilatih di sini.'}</p>
 <form novalidate><label for="kode">Kode dari bukumu</label>
-<input id="kode" name="kode" placeholder="Ketik kode di sini" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-describedby="pesan petunjuk">
+<input id="kode" name="kode" placeholder="ABCD-1234-EFGH-5678" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-describedby="pesan petunjuk">
 <p class="pesan" id="pesan" role="alert"></p>
 <p class="petunjuk" id="petunjuk">Kodenya ada di dalam PDF, tepat setelah daftar isi. Cukup dimasukkan sekali di HP ini.</p>
 <button class="tbl" type="submit">Buka latihan</button></form>
 <section class="belum"><h2>Belum punya bukunya?</h2><p>Aplikasi ini khusus pembeli buku Jalan Ninja.</p>
 <a class="tbl sepi" href="${TOKO}">Lihat buku Jalan Ninja</a><a class="taut" href="${CAT}">Coba Simulasi CAT gratis</a></section></div>`;
-    document.body.append(g);
-    if (latar) latar.inert = true;
+    wadah.replaceChildren(g);
+    scrollTo(0, 0);
     const f = g.querySelector('form'), isian = f.elements.kode, tombol = f.querySelector('.tbl'), pesan = g.querySelector('.pesan');
-    const tutup = () => { g.remove(); if (latar) latar.inert = false; };
     const salah = (teks) => { pesan.textContent = teks; isian.setAttribute('aria-invalid', 'true'); isian.focus(); };
     isian.addEventListener('input', () => { pesan.textContent = ''; isian.removeAttribute('aria-invalid'); });
-    if (batal) g.querySelector('.batal').addEventListener('click', () => { tutup(); if (asal) asal.focus(); });
+    if (kembali) g.querySelector('.batal').addEventListener('click', () => kembali());
     f.addEventListener('submit', async (e) => {
       e.preventDefault();
       if (tombol.disabled) return;
@@ -48,19 +45,8 @@ window.SatSetGerbang = (() => {
       tombol.disabled = false; tombol.textContent = 'Buka latihan';
       if (!buku) return salah('Isi buku belum bisa dimuat. Periksa internetmu, lalu coba lagi.');
       if (!buku.length) return salah('Kode ini tidak cocok. Salin lagi dari bukumu, termasuk tanda hubungnya.');
-      tutup(); siap(buku);
     });
-    if (kode) { isian.value = kode; f.requestSubmit(); } else if (batal) isian.focus();
+    if (kode) { isian.value = kode; f.requestSubmit(); } else if (kembali) isian.focus();
   }
-
-  async function mulai(siap) {
-    const kode = kodeTautan();
-    let buku = [];
-    try { buku = await window.SatSetKunci.pulihkan() || []; } catch (e) { /* belum ada akses tersimpan */ }
-    if (kode && !buku.length) return tampil(siap, { kode });
-    if (!buku.length) return tampil(siap);
-    siap(buku);
-    if (kode) tampil(siap, { batal: true, kode });
-  }
-  return { mulai, tambah: (siap) => tampil(siap, { batal: true }) };
+  return { tampil };
 })();
