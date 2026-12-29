@@ -1,5 +1,5 @@
 /* Naikkan angka versi setiap kali berkas di folder ini berubah. */
-const V = 'sat-set-6';
+const V = 'sat-set-7';
 const ISI = ['./', 'soal.js', 'gambar.js', 'kunci.js', 'gerbang.js', 'app.js', 'gaya-buku.css', 'gaya.css', 'gerbang.css', 'isi/kunci.json', 'huruf.woff2', 'logo.png', 'ikon-192.png', 'manifest.webmanifest',
   ...['paket', 'hit', 'log', 'fig', 'twk', 'tkp', 'str'].map((n) => `sampul-${n}.jpg`), ...['hit', 'log', 'fig', 'twk', 'tkp', 'str'].map((n) => `isi/${n}.bin`)];
 self.addEventListener('install', (e) => e.waitUntil(caches.open(V).then((c) => c.addAll(ISI)).then(() => self.skipWaiting())));

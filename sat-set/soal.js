@@ -50,7 +50,7 @@
   }
 
   const BUKU = {
-    hit: { nama: 'Jalan Ninja Hitungan TIU', topik: 'Hitungan', id: 'mmxr4ekpjzv3', isi: 'jalan-ninja' },
+    hit: { nama: 'Jalan Ninja Hitungan TIU', topik: 'Hitungan', id: 'mmxr4ekpjzv3', isi: 'buku-hitungan' },
     log: { nama: 'Jalan Ninja Logika TIU', topik: 'Logika', id: 'ezrydkerqeyn', isi: 'buku-logika' },
     fig: { nama: 'Jalan Ninja Figural TIU', topik: 'Figural', id: 'qjx4lmzz76pp', isi: 'buku-figural' },
     twk: { nama: 'Jalan Ninja TWK', topik: 'TWK', id: '8medxeyd6xgl', isi: 'buku-twk' },
