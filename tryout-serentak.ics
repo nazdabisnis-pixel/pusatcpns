@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Jalan Ninja//Tryout//ID
+BEGIN:VEVENT
+UID:tryout-20270109@pusatcpns.pages.dev
+DTSTAMP:20261229T000000Z
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270112
+SUMMARY:Tryout Serentak SKD Jalan Ninja
+DESCRIPTION:Gratis\, 110 soal\, 100 menit. https://pusatcpns.pages.dev/tryout-serentak
+URL:https://pusatcpns.pages.dev/tryout-serentak
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Tryout Serentak SKD dibuka hari ini
+TRIGGER:PT8H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

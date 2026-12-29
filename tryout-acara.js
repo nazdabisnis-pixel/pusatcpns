@@ -1,0 +1,6 @@
+// Tryout serentak. Untuk tryout berikutnya: ganti kunci, tanggal, teks, dan daftar soal.
+window.ACARA={kunci:'pcTS0901',nama:'Tryout Serentak 9–11 Januari',alamat:'pusatcpns.pages.dev/tryout-serentak',hasil:'tryout-hasil.html',
+mulai:Date.parse('2027-01-09T00:00:00+07:00'),akhir:Date.parse('2027-01-12T00:00:00+07:00'),
+buka(){const n=Date.now();return n>=this.mulai&&n<this.akhir},
+ajak(s){const a='https://'+this.alamat;return this.buka()?(s!=null?'Prediksi Skor SKD saya '+s+' dari 550. ':'')+'Ikut Tryout Serentak SKD, soalnya sama untuk semua peserta. Berani adu skor? Gratis sampai 11 Januari: '+a:(s!=null?'Prediksi Skor SKD saya '+s+' dari 550. ':'')+'Coba simulasi CAT gratis, titik lemahnya langsung keluar: https://pusatcpns.pages.dev/tryout-online'},
+soal:[2,20,22,24,32,37,42,43,73,79,89,90,107,117,126,132,134,147,150,162,172,180,182,196,220,231,244,245,248,265,280,281,296,299,300,302,305,312,321,325,333,347,368,373,374,387,408,427,429,434,441,442,448,455,470,491,492,497,499,513,540,548,557,569,582,591,592,594,596,607,611,615,618,622,629,666,669,671,677,697,702,708,710,714,719,734,744,764,768,772,778,788,793,820,824,839,862,873,891,913,920,922,923,929,947,964,969,974,979,997]};
