@@ -10,7 +10,7 @@ const P={
  tiu:{t:'GASPOL TIU: 1.500 Soal + Pembahasan',h:'Rp12.499',u:LYNK+'qjx0xo4kj01r',w:'Latihan TIU verbal, numerik, dan figural.'},
  tkp:{t:'Jalan Ninja TKP: Cara Cepat Menjawab TKP',h:'Rp29.900',u:'tkp',w:'Cara memilih jawaban TKP dengan skor tertinggi.'},
  str:{t:'Jalan Ninja Strategi SKD: Atur Skor dan Waktu',h:'Rp29.900',u:'strategi',w:'Ambil yang mudah dulu, jangan terjebak satu soal. Potensi hemat hingga 50% waktu soal macet (perkiraan).'},
- pjn:{t:'Paket Jalan Ninja: 6 buku cara cepat',h:'Rp99.000',u:LYNK+'em92prkj60dp',w:'Semua buku Jalan Ninja yang disarankan di atas ada di satu paket: 157 jurus, bonus 1.254 soal latihan.'},
+ pjn:{t:'Paket Jalan Ninja: 6 buku cara cepat',h:'Rp99.000',u:LYNK+'em92prkj60dp',w:'Semua buku Jalan Ninja yang disarankan di atas ada di satu paket: 160 jurus, bonus 1.281 soal latihan.'},
  pkt:{t:'Paket Bank Soal: 5.000 Soal + 101 Tips',h:'Rp49.000',u:LYNK+'gon1kn4o25vo',w:'Bank soal ketiga subtes sekaligus.'}
 };
 const J={twk:'jurus-twk.jpg',hit:'jurus-hitungan.jpg',log:'jurus-logika.jpg',fig:'jurus-figural.jpg',tkp:'jurus-tkp.jpg',str:'jurus-strategi.jpg'};
@@ -71,7 +71,7 @@ if(!A)$('bUlang').onclick=()=>{if(confirm('Hapus jawaban dan mulai ulang?')){con
 
 // Tryout bertanggal: satu buku yang paling cocok, lalu Paket.
 const B={
- hit:{n:'Hitungan TIU',c:'jalan-ninja',i:'hitungan',j:'46 jurus dan 420 soal latihan',w:'Potensi hemat waktu menghitung hingga 60%*'},
+ hit:{n:'Hitungan TIU',c:'jalan-ninja',i:'hitungan',j:'49 jurus dan 447 soal latihan',w:'Potensi hemat waktu menghitung hingga 60%*'},
  log:{n:'Logika TIU',c:'logika',i:'logika',j:'27 jurus dan 197 soal latihan',w:'Potensi hemat waktu menjawab hingga 27%*'},
  fig:{n:'Figural TIU',c:'figural',i:'figural',j:'23 jurus dan 177 soal latihan',w:'Potensi hemat waktu memeriksa gambar hingga 29%*'},
  twk:{n:'TWK',c:'twk',i:'twk',j:'27 jurus dan 202 soal latihan',w:'Potensi hafalan lebih ringan hingga 74%*'},
@@ -87,7 +87,7 @@ function cocok(sc,kosong){
  if(kurang)return[kurang.toLowerCase(),`${kurang} kamu kurang ${AMB[kurang]-sc[kurang]} poin dari ambang batas.`];
  const k=Object.keys(grp).filter(k=>B[k]).sort((a,b)=>r(a)-r(b))[0];
  return[k,`Semua subtes sudah di atas ambang. Bagian terendahmu ${B[k].n} (${Math.round(r(k)*100)}% poin didapat), jadi di situ skor paling mungkin naik.`]}
-function saran(sc,L,kosong){const paket=`<div class="card pkt"><img src="paket-ninja-cover.jpg" alt="Sampul Paket Jalan Ninja" width="600" height="600"><div><h3>Mau perbaiki semua bagian?</h3><p>Paket 6 buku Jalan Ninja: 157 jurus dan 1.254 soal latihan dengan pembahasan, plus akses aplikasinya.</p><a class="btn" href="${LYNK}em92prkj60dp">Investasi Rp99.000</a><a class="lk" href="jalan-ninja.html">Bandingkan semua buku</a></div></div>`;
+function saran(sc,L,kosong){const paket=`<div class="card pkt"><img src="paket-ninja-cover.jpg" alt="Sampul Paket Jalan Ninja" width="600" height="600"><div><h3>Mau perbaiki semua bagian?</h3><p>Paket 6 buku Jalan Ninja: 160 jurus dan 1.281 soal latihan dengan pembahasan, plus akses aplikasinya.</p><a class="btn" href="${LYNK}em92prkj60dp">Investasi Rp99.000</a><a class="lk" href="jalan-ninja.html">Bandingkan semua buku</a></div></div>`;
  if(kosong>S.length/2){$('rec').innerHTML='<p>Lebih dari setengah soal masih kosong, jadi saran buku belum bisa dipercaya. Kerjakan dulu <a href="tryout-online.html">simulasi CAT biasa</a> sampai selesai.</p>'+paket;return}
  const [k,al]=cocok(sc,kosong),b=B[k];
  $('rec').innerHTML=`<div class="card satu"><img src="${b.c}-cover.jpg" alt="Sampul buku Jalan Ninja ${b.n}" width="600" height="600"><div><span class="tag">Paling cocok untukmu</span><h3>Jalan Ninja ${b.n}</h3><p><b>Kenapa ini?</b> ${al}</p><p>${b.w}. ${b.j}, plus akses aplikasinya.</p><a class="btn" href="${LYNK+LINK[k]}">Investasi Rp29.900</a><a class="lk" href="buku-${b.i}.html">Lihat isi buku</a></div></div>${paket}`}
