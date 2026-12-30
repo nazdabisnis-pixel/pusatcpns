@@ -138,7 +138,7 @@
     <p class="kecil">Simulasi CAT berisi 110 soal dengan waktu 100 menit.</p>
     <a class="taut" href="${SITUS}tryout-online" target="_blank" rel="noopener">Buka Simulasi CAT</a></section>
 </div>
-<footer class="kaki"><div class="isi">Untuk pemakaian pribadi pembeli buku. Bukan aplikasi resmi BKN. Semua soal ditulis Jalan Ninja, bukan soal resmi dan bukan bocoran.</div></footer>`);
+<footer class="kaki"><div class="isi">Penulis: Taufik Najda, S.E., M.Sc., Ak., CA, ACPA, CertDA, CertIPSAS. Untuk pemakaian pribadi pembeli buku. Bukan aplikasi resmi BKN. Semua soal ditulis sendiri, bukan soal resmi dan bukan bocoran.</div></footer>`);
     ajakPasang();
   }
 
