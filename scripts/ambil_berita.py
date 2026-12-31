@@ -1,5 +1,5 @@
 """Ambil tajuk berita CPNS dari Google News RSS, tulis berita.json (judul, sumber, tanggal, tautan)."""
-import json, urllib.request, xml.etree.ElementTree as ET
+import json, re, urllib.request, xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
 from datetime import datetime, timezone
 import os, sys
@@ -20,6 +20,9 @@ for it in root.iter("item"):
     if not any(k in src.lower() for k in OK):
         continue
     key = title.lower()[:60]
+    # Tajuk campuran seperti "[POPULER TREN] ... | ..." atau yang tidak menyebut CPNS membingungkan di pita beranda.
+    if title.startswith("[") or not re.search(r"cpns|casn|\basn\b|pppk|sscasn|\bskd\b|\bskb\b", title, re.I):
+        continue
     if not title or key in seen:
         continue
     seen.add(key)
