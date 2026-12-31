@@ -7,11 +7,10 @@ const P={
  hit:{t:'Jalan Ninja: Cara Cepat Hitungan TIU',h:'Rp29.900',u:'ninja',w:'Cara cepat soal hitungan, deret, dan perbandingan.'},
  log:{t:'Jalan Ninja Logika TIU',h:'Rp29.900',u:'logika',w:'Cara cepat soal logika dan silogisme.'},
  fig:{t:'Jalan Ninja Figural TIU',h:'Rp29.900',u:'figural',w:'Cara cepat soal gambar dan pola.'},
- tiu:{t:'GASPOL TIU: 1.500 Soal + Pembahasan',h:'Rp12.499',u:LYNK+'qjx0xo4kj01r',w:'Latihan TIU verbal, numerik, dan figural.'},
+ tiu:{t:'Jalan Ninja Logika TIU',h:'Rp29.900',u:'logika',w:'Cara cepat soal logika dan silogisme.'},
  tkp:{t:'Jalan Ninja TKP: Cara Cepat Menjawab TKP',h:'Rp29.900',u:'tkp',w:'Cara memilih jawaban TKP dengan skor tertinggi.'},
  str:{t:'Jalan Ninja Strategi SKD: Atur Skor dan Waktu',h:'Rp29.900',u:'strategi',w:'Ambil yang mudah dulu, jangan terjebak satu soal. Potensi hemat hingga 50% waktu soal macet (perkiraan).'},
- pjn:{t:'Paket Jalan Ninja: 6 buku cara cepat',h:'Rp99.000',u:LYNK+'em92prkj60dp',w:'Semua buku Jalan Ninja yang disarankan di atas ada di satu paket: 160 jurus, bonus 1.281 soal latihan.'},
- pkt:{t:'Paket Bank Soal: 5.000 Soal + 101 Tips',h:'Rp49.000',u:LYNK+'gon1kn4o25vo',w:'Bank soal ketiga subtes sekaligus.'}
+ pjn:{t:'Paket Jalan Ninja: 6 buku cara cepat',h:'Rp99.000',u:LYNK+'em92prkj60dp',w:'Enam buku cara cepat dalam satu paket: 160 jurus, bonus 1.281 soal latihan.'}
 };
 const J={twk:'jurus-twk.jpg',hit:'jurus-hitungan.jpg',log:'jurus-logika.jpg',fig:'jurus-figural.jpg',tkp:'jurus-tkp.jpg',str:'jurus-strategi.jpg'};
 const G={'Berhitung':'hit','Deret Angka':'hit','Perbandingan Kuantitatif':'hit','Soal Cerita':'hit','Silogisme':'log','Penalaran Induktif':'log','Analitis':'log','Serial':'fig','Analogi Figural':'fig','Penalaran Matriks':'fig'};
@@ -58,8 +57,8 @@ function hasil(){show('vHasil');const {sc,kat}=hitung();if(st.mode==='kilat')for
  const L=Object.entries(kat).map(([g,v])=>({g,r:v.m?v.p/v.m:1,k:v.r})).sort((a,b)=>a.r-b.r);
  const kosong=S.length-Object.keys(st.ans).length;const lemah=L.filter(x=>x.r<0.7).slice(0,4);
  $('lemah').innerHTML=(kosong>S.length/2?'<p><b>Banyak soal masih kosong ('+kosong+' soal)</b>, jadi analisa titik lemah ini belum bisa dipercaya. Coba isi semua soal di tryout berikutnya.</p>':'')+(lemah.length?lemah.map(x=>`<p><b>${x.g}</b>: ${Math.round(x.r*100)}% poin didapat</p>`).join(''):'<p><b>Belum terlihat titik lemah.</b> Semua materi di atas 70%. Pertahankan dengan latihan rutin.</p>')+'<p class="muted">Persentase dihitung dari soal di tryout ini saja.</p>';
- const rk=kosong>S.length/2||!lemah.length?['pkt']:[...new Set(lemah.map(x=>x.k))].slice(0,2);if(rk.filter(k=>J[k]).length>=2)rk.push('pjn');rk.push('pkt');if(kosong>=10&&kosong<=S.length/2)rk.unshift('str');
- if(A)saran(sc,L,kosong);else $('rec').innerHTML=rk.filter(k=>P[k]).map(k=>[P[k],J[k]]).map(([p,j])=>`<div class="card"><h3>${p.t}</h3><p>${p.w}</p>${j?`<details><summary><b>Intip 1 halaman strateginya</b></summary><img src="${j}" alt="Contoh halaman ${p.t}" loading="lazy" style="width:100%;border-radius:10px;margin-top:8px"></details>`:''}<p class="big" style="font-size:24px">${p.h}</p><a class="btn" href="${p.u}">Investasi Sekarang</a></div>`).join('');
+ const rk=kosong>S.length/2||!lemah.length?['pjn']:[...new Set(lemah.map(x=>x.k))].slice(0,2);if(!rk.includes('pjn'))rk.push('pjn');if(kosong>=10&&kosong<=S.length/2)rk.unshift('str');
+ if(A)saran(sc,L,kosong);else $('rec').innerHTML=rk.filter((k,i)=>P[k]&&rk.findIndex(x=>P[x]&&P[x].u===P[k].u)===i).map(k=>[P[k],J[k]]).map(([p,j])=>`<div class="card"><h3>${p.t}</h3><p>${p.w}</p>${j?`<details><summary><b>Intip 1 halaman strateginya</b></summary><img src="${j}" alt="Contoh halaman ${p.t}" loading="lazy" style="width:100%;border-radius:10px;margin-top:8px"></details>`:''}<p class="big" style="font-size:24px">${p.h}</p><a class="btn" href="${p.u}">Investasi Sekarang</a></div>`).join('');
  const rv=$('review');rv.textContent='';S.forEach((q,i)=>{const a=st.ans[i],d=document.createElement('div');d.className='rv';
   const ok=q.s==='TKP'?null:a===q.a;const h=document.createElement('p');h.style.whiteSpace='pre-line';h.textContent=(i+1)+'. '+q.q;
   const ot=k=>k==null?'':(q.img?'':'. '+q.o[k]);const r=document.createElement('p');
