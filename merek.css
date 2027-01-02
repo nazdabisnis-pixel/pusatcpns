@@ -111,6 +111,6 @@ body.cat .mk-top,body.cat .mk-demo{display:none}
 .mk-langkah li::before{content:counter(l);display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--tinta);color:#fff;font:500 20px "Outfit",sans-serif}
 .mk-tanya details{border-bottom:1px solid var(--line)}.mk-tanya details:last-child{border:0}.mk-tanya summary{min-height:56px;display:flex;align-items:center;font-weight:600}.mk-tanya p{margin:0 0 16px;line-height:1.6;color:var(--soft)}
 .mk-bento h2.besar{font:400 clamp(26px,6vw,34px)/1.1 "Outfit",sans-serif;letter-spacing:-.02em;color:var(--ink);margin:0 0 14px}.gelap h2.besar{color:#fff}
-@media(min-width:900px){.mk-dapat{grid-template-columns:1fr 1fr;column-gap:40px}.mk-langkah{grid-template-columns:repeat(3,1fr);gap:28px}.mk-hp-ubin{grid-row:span 2}.mk-hp img{width:48%;max-width:none}.mk-utama.satu{grid-row:span 1}}
+@media(min-width:900px){.mk-dapat{grid-template-columns:1fr 1fr;column-gap:40px}.mk-langkah{grid-template-columns:repeat(3,1fr);gap:28px}.mk-hp img{width:48%;max-width:none}.mk-utama.satu{grid-row:span 1}}
 @media(prefers-reduced-motion:reduce){.mk *{transition:none!important}}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.kaca,.mk .qcard,.mk .ncard{background:rgba(255,255,255,.92)}}
