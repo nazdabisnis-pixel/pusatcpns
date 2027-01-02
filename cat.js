@@ -1,6 +1,6 @@
 {
 // CAT dipakai tryout-online, tryout-serentak, dan tryout-hasil. window.ACARA mengatur tryout bertanggal.
-const A=window.ACARA||null,M=window.MEREK||null,KEY=A?A.kunci:'pcTO1000',SEEN='pcTO1000s',DUR=100*60,AMB={TWK:65,TIU:80,TKP:166},MAX={TWK:150,TIU:175,TKP:225};
+const A=window.ACARA||null,M=window.MEREK||null,KEY=A?A.kunci:M&&M.kunci||'pcTO1000',SEEN=M&&M.kunci?M.kunci+'s':'pcTO1000s',DUR=100*60,AMB={TWK:65,TIU:80,TKP:166},MAX={TWK:150,TIU:175,TKP:225};
 const LYNK='https://lynk.id/pusatcpns/';
 const P={
  twk:{t:'Jalan Ninja TWK: Cara Cepat Hafal TWK',h:'Rp29.900',u:'twk',w:'Potensi hemat hingga 74% hafalan (perkiraan: 110 butir hafalan menjadi 28 kunci). Cukup ingat kuncinya, lalu jawab soalnya.'},
