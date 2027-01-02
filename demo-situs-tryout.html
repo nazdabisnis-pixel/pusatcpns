@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="cat.css">
 <link rel="stylesheet" href="merek.css">
+<link rel="manifest" href="mk-contoh.webmanifest"><meta name="theme-color" content="#15171a">
 </head>
 <body class="mk">
 <div class="mk-demo pvbar">Ini contoh. Nama, logo, warna, dan tombolnya diganti dengan milik bimbelmu. <a href="situs-tryout.html">Lihat penawarannya</a></div>
@@ -18,7 +19,7 @@
 <div class="mk-bento">
 <div class="mk-utama kaca"><h1>Coba ujiannya dulu, sebelum hari tes.</h1>
 <p class="ld">Simulasi CAT SKD seperti di ruang ujian. Skor per subtes keluar begitu kamu selesai. Gratis, tanpa daftar.</p>
-<div class="mk-aksi"><button class="btn panah" id="bMulai" disabled>Memuat soal...</button><button class="btn ghost" id="bKilat" disabled>Memuat soal...</button><button class="btn ghost" id="bLanjut" hidden>Lanjutkan simulasi tadi</button><small>Versi cepat: 30 soal, 25 menit.</small></div></div>
+<div class="mk-aksi"><button class="btn panah" id="bMulai" disabled>Memuat soal...</button><button class="btn ghost" id="bKilat" disabled>Memuat soal...</button><button class="btn ghost" id="bLanjut" hidden>Lanjutkan simulasi tadi</button><small>Versi cepat: 30 soal, 25 menit.</small><small id="mkLuring" hidden></small></div></div>
 <section class="mk-ubin kaca u5"><h2>Jumlah soal</h2><span class="angka">110<small>soal, diacak dari 1.000</small></span>
 <div class="mk-bagi"><div>TWK<i style="--w:67%"></i>30</div><div>TIU<i style="--w:78%"></i>35</div><div>TKP<i style="--w:100%"></i>45</div></div></section>
 <section class="mk-ubin kaca u5"><h2>Waktu</h2><div class="mk-waktu"><div class="mk-cincin" style="--p:78" aria-hidden="true"></div><div><span class="angka">100<small>menit</small></span><p>Habis waktu, jawaban terkumpul otomatis.</p></div></div></section>
@@ -66,5 +67,14 @@ t('footer .wrap',function(e){e.textContent=n+' (contoh, belum resmi). Soal disus
 t('.mk-demo',function(e){var a=e.querySelector('a');e.textContent='Contoh untuk '+n+', belum resmi dan belum dipakai. Dibuat oleh Jalan Ninja. ';e.append(a)})})();
 </script>
 <script src="cat.js"></script>
+<script>
+// Mode tanpa internet: setelah sekali dibuka saat online, soal, gambar, dan tampilan tersimpan di perangkat.
+if('serviceWorker' in navigator){const el=document.getElementById('mkLuring'),tulis=t=>{el.textContent=t;el.hidden=false};
+ navigator.serviceWorker.register('mk-sw.js?h=demo-situs-tryout.html',{scope:'./demo-situs-tryout'}).then(r=>{
+  const siap=()=>tulis('Tersimpan di perangkat ini. Bisa dipakai tanpa internet.');
+  if(r.active)return siap();
+  tulis('Menyimpan soal untuk dipakai tanpa internet...');
+  const w=r.installing||r.waiting;if(w)w.addEventListener('statechange',()=>{if(w.state==='activated')siap();if(w.state==='redundant')el.hidden=true})}).catch(()=>{})}
+</script>
 </body>
 </html>
