@@ -1,7 +1,7 @@
 // Mode tanpa internet untuk situs tryout bermerek. Didaftarkan dengan scope sebatas halaman tryout-nya,
 // jadi halaman lain di situs ini tidak ikut disimpan. Halaman dikirim lewat ?h=nama-berkas.html.
 const HAL = new URL(location).searchParams.get('h') || 'demo-situs-tryout.html';
-const CACHE = 'mk-luring-v1-' + HAL;
+const CACHE = 'mk-luring-v2-' + HAL;
 const FONT = 'https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap';
 const INTI = [HAL, 'style.css', 'cat.css', 'merek.css', 'cat.js', 'tryout-soal-1000.json', 'latar-mk.jpg'];
 
