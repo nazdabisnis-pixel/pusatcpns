@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Contoh aplikasi pendamping buku anak</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#eaf3ff">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--tinta:#14213d;--lembut:#55607a;--aksen:#2563eb;--hijau:#16a34a;--merah:#dc2626;--kuning:#f59e0b;--kaca:rgba(255,255,255,.72);--garis:rgba(20,33,61,.1);--r:26px}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;min-height:100dvh;font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:var(--tinta);background:linear-gradient(180deg,#fff 0%,#eaf3ff 55%,#dce8ff 100%) fixed;line-height:1.5}
+h1,h2,.judul{font-family:"Baloo 2","Plus Jakarta Sans",system-ui,sans-serif;font-weight:700;line-height:1.15;margin:0}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;-webkit-tap-highlight-color:transparent}
+.pita{font-size:13px;text-align:center;padding:8px 14px;background:#14213d;color:#fff}
+.pita a{color:#fff;font-weight:600}
+.bungkus{max-width:520px;margin:0 auto;padding:16px 16px calc(96px + env(safe-area-inset-bottom))}
+.kaca{background:var(--kaca);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.9);border-radius:var(--r);box-shadow:0 10px 30px rgba(37,99,235,.08)}
+.kepala{display:flex;align-items:center;gap:12px;padding:12px 14px;margin-bottom:14px}
+.kepala svg{flex:none;width:44px;height:44px}
+.kepala b{display:block;font-family:"Baloo 2",system-ui,sans-serif;font-size:20px;line-height:1.1}
+.kepala small{color:var(--lembut);font-size:13px}
+.bintang-atas{margin-left:auto;font-weight:700;font-size:15px;background:#fff;border-radius:999px;padding:6px 12px;border:1px solid var(--garis);white-space:nowrap}
+.layar{display:none}.layar.aktif{display:block;animation:masuk .25s ease}
+@keyframes masuk{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.kartu{padding:20px}
+.kartu h1{font-size:30px;margin-bottom:8px}.kartu h2{font-size:24px;margin-bottom:6px}
+.kartu p{margin:0 0 14px;color:var(--lembut);font-size:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 22px;border-radius:999px;background:#14213d;color:#fff;font-weight:700;font-size:17px;width:100%}
+.btn:active{transform:scale(.98)}.btn.garis{background:#fff;color:var(--tinta);border:1.5px solid var(--garis)}
+.btn[disabled]{opacity:.45}
+.kode{display:flex;gap:8px;margin:6px 0 12px}
+.kode input{flex:1;min-width:0;height:56px;border-radius:18px;border:1.5px solid var(--garis);background:#fff;font:700 24px "Baloo 2",system-ui,sans-serif;letter-spacing:.2em;text-align:center;text-transform:uppercase;color:var(--tinta)}
+.kode input:focus{outline:3px solid rgba(37,99,235,.3);border-color:var(--aksen)}
+.salah{color:var(--merah);font-weight:600;font-size:15px;min-height:22px;margin:0 0 8px}
+.petunjuk{font-size:14px;background:#fff8e6;border:1px solid #fde3a7;border-radius:16px;padding:10px 12px;color:#7a5200}
+.gambar{border-radius:22px;overflow:hidden;background:#cfe8ff;aspect-ratio:4/3;margin-bottom:14px}
+.gambar svg{display:block;width:100%;height:100%}
+.teks{font-size:21px;line-height:1.55;color:var(--tinta);margin:0 0 14px;min-height:130px}
+.teks span{border-radius:6px;transition:background .15s}.teks span.baca{background:#ffe08a}
+.baris{display:flex;gap:10px}.baris .btn{flex:1;padding:0 12px}
+.titik{display:flex;justify-content:center;gap:6px;margin:12px 0 0}.titik i{width:8px;height:8px;border-radius:50%;background:rgba(20,33,61,.18)}.titik i.on{background:var(--aksen);width:22px;border-radius:99px}
+.pilihan{display:grid;gap:10px;margin:14px 0}
+.pilihan button{min-height:56px;text-align:left;padding:12px 16px;border-radius:18px;background:#fff;border:1.5px solid var(--garis);font-size:17px;font-weight:600}
+.pilihan button.benar{background:#dcfce7;border-color:var(--hijau)}.pilihan button.keliru{background:#fee2e2;border-color:var(--merah)}
+.umpan{font-weight:700;min-height:26px;margin:0 0 10px}
+.papan{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
+.papan button{aspect-ratio:1;border-radius:16px;background:#14213d;font-size:30px;display:grid;place-items:center;transition:transform .2s,background .2s}
+.papan button span{opacity:0;transition:opacity .15s}
+.papan button.buka,.papan button.cocok{background:#fff;border:1.5px solid var(--garis)}.papan button.buka span,.papan button.cocok span{opacity:1}
+.papan button.cocok{background:#dcfce7;border-color:var(--hijau)}
+.piagam{text-align:center;border:3px dashed #f59e0b;border-radius:22px;padding:22px 16px;background:#fffdf5;margin-bottom:14px}
+.piagam .besar{font-size:44px;line-height:1}.piagam .judul{font-size:26px;margin:6px 0}
+.piagam input{width:100%;height:50px;border-radius:14px;border:1.5px solid var(--garis);text-align:center;font:700 20px "Baloo 2",system-ui,sans-serif;margin:8px 0;background:#fff;color:var(--tinta)}
+.menu{position:fixed;left:0;right:0;bottom:0;padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:none;justify-content:center;z-index:5}
+.menu.tampil{display:flex}
+.menu nav{display:flex;gap:4px;padding:6px;border-radius:999px;width:100%;max-width:520px}
+.menu button{flex:1;min-height:52px;border-radius:999px;font-weight:700;font-size:14px;color:var(--lembut);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1.1}
+.menu button b{font-size:20px;line-height:1}.menu button.on{background:#14213d;color:#fff}
+.untuk{margin-top:16px;padding:18px;font-size:15px}.untuk h2{font-size:20px;margin-bottom:8px}.untuk ul{margin:0;padding-left:18px;color:var(--lembut)}.untuk li{margin-bottom:6px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="pita">Ini contoh. Cerita, gambar, suara, dan kuisnya diganti dengan isi bukumu. <a href="mailto:ninja.casn@gmail.com?subject=Aplikasi%20pendamping%20buku&body=Judul%20buku%3A%0AUntuk%20usia%3A%0AJumlah%20halaman%3A">Tanya lewat email</a></div>
+<div class="bungkus">
+<header class="kepala kaca">
+<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#dcfce7"/><ellipse cx="24" cy="27" rx="13" ry="9" fill="#16a34a"/><path d="M14 27a10 8 0 0 1 20 0z" fill="#15803d"/><circle cx="37" cy="24" r="5" fill="#86efac"/><circle cx="38.5" cy="23" r="1.2" fill="#14213d"/><rect x="15" y="33" width="4" height="5" rx="2" fill="#86efac"/><rect x="29" y="33" width="4" height="5" rx="2" fill="#86efac"/></svg>
+<div><b>Kiko Mencari Hujan</b><small>Aplikasi pendamping buku</small></div>
+<span class="bintang-atas" id="bintangAtas" aria-label="Jumlah bintang">⭐ 0</span>
+</header>
+
+<section class="layar aktif" id="L-kode">
+<div class="kartu kaca">
+<h1>Buka dengan kode dari bukumu</h1>
+<p>Kodenya ada di halaman terakhir buku. Ketik di sini supaya cerita, kuis, dan permainannya terbuka.</p>
+<form class="kode" id="formKode"><input id="isiKode" inputmode="text" autocomplete="off" autocapitalize="characters" maxlength="8" aria-label="Kode dari buku" placeholder="KODE"></form>
+<p class="salah" id="salahKode" role="alert"></p>
+<button class="btn" id="tombolKode" type="submit" form="formKode">Buka</button>
+<p class="petunjuk" style="margin:14px 0 0">Untuk contoh ini, kodenya <b>KIKO</b>. Di buku aslimu, tiap judul punya kodenya sendiri, jadi hanya pembeli yang bisa masuk.</p>
+</div>
+</section>
+
+<section class="layar" id="L-cerita">
+<div class="kartu kaca">
+<div class="gambar" id="gambar"></div>
+<p class="teks" id="teks" aria-live="polite"></p>
+<div class="baris"><button class="btn garis" id="dengar" type="button">🔊 Dengarkan</button></div>
+<div class="baris" style="margin-top:10px"><button class="btn garis" id="mundur" type="button">Sebelumnya</button><button class="btn" id="maju" type="button">Lanjut</button></div>
+<div class="titik" id="titik" aria-hidden="true"></div>
+</div>
+</section>
+
+<section class="layar" id="L-kuis">
+<div class="kartu kaca">
+<h2 id="soal"></h2>
+<div class="pilihan" id="pilihan"></div>
+<p class="umpan" id="umpan" aria-live="polite"></p>
+<button class="btn" id="soalLanjut" type="button" disabled>Soal berikutnya</button>
+</div>
+</section>
+
+<section class="layar" id="L-main">
+<div class="kartu kaca">
+<h2>Cari pasangannya</h2>
+<p id="ketMain">Ketuk dua kartu. Kalau gambarnya sama, kartunya tetap terbuka.</p>
+<div class="papan" id="papan"></div>
+<button class="btn garis" id="ulangMain" type="button">Acak lagi</button>
+</div>
+</section>
+
+<section class="layar" id="L-piagam">
+<div class="kartu kaca">
+<div class="piagam">
+<div class="besar">🏅</div>
+<div class="judul">Piagam Sahabat Kiko</div>
+<p style="margin:0;color:var(--lembut)">diberikan kepada</p>
+<input id="namaAnak" maxlength="24" placeholder="Tulis namamu" aria-label="Nama anak">
+<p style="margin:0;font-weight:700" id="hasilPiagam"></p>
+</div>
+<p id="ketPiagam"></p>
+<button class="btn" id="ulangSemua" type="button">Main dari awal</button>
+</div>
+</section>
+
+<section class="untuk kaca">
+<h2>Untuk penulis dan penerbit</h2>
+<ul>
+<li>Pembeli membuka aplikasi dari kode di buku, langsung di HP, tanpa unduh dari toko aplikasi.</li>
+<li>Isinya dari bukumu sendiri: cerita yang dibacakan, kuis, permainan, dan piagam.</li>
+<li>Di contoh ini suara memakai pembaca bawaan HP. Rekaman suaramu sendiri bisa dipasang.</li>
+<li>Cerita dan gambar di contoh ini kami karang sendiri, bukan dari buku mana pun.</li>
+</ul>
+</section>
+</div>
+
+<div class="menu" id="menu"><nav class="kaca" aria-label="Menu">
+<button type="button" data-ke="cerita" class="on"><b>📖</b>Cerita</button>
+<button type="button" data-ke="kuis"><b>❓</b>Kuis</button>
+<button type="button" data-ke="main"><b>🧩</b>Main</button>
+<button type="button" data-ke="piagam"><b>🏅</b>Piagam</button>
+</nav></div>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var KODE='KIKO',KUNCI='pba-kiko';
+var st={buka:false,hal:0,kuis:[],main:false};
+try{var s=JSON.parse(localStorage.getItem(KUNCI)||'null');if(s&&typeof s==='object'){st.buka=!!s.buka;st.kuis=Array.isArray(s.kuis)?s.kuis:[];st.main=!!s.main}}catch(e){}
+function simpan(){try{localStorage.setItem(KUNCI,JSON.stringify({buka:st.buka,kuis:st.kuis,main:st.main}))}catch(e){}}
+
+function dasar(langit,tanah,isi){return '<svg viewBox="0 0 400 300" role="img" aria-hidden="true"><rect width="400" height="300" fill="'+langit+'"/><path d="M0 215 Q100 190 200 212 T400 205 V300 H0Z" fill="'+tanah+'"/>'+isi+'</svg>'}
+function kiko(x,y,senyum){return '<g transform="translate('+x+','+y+')"><ellipse cx="0" cy="0" rx="46" ry="30" fill="#16a34a"/><path d="M-40 0a40 26 0 0 1 80 0z" fill="#15803d"/><path d="M-18 -14l8 12M6 -20l4 16M26 -10l-6 10" stroke="#86efac" stroke-width="4" stroke-linecap="round"/><circle cx="56" cy="-8" r="17" fill="#86efac"/><circle cx="61" cy="-12" r="3.4" fill="#14213d"/><path d="'+(senyum?'M52 -2q8 8 15 0':'M53 1h12')+'" stroke="#14213d" stroke-width="2.6" fill="none" stroke-linecap="round"/><rect x="-32" y="22" width="14" height="16" rx="7" fill="#86efac"/><rect x="18" y="22" width="14" height="16" rx="7" fill="#86efac"/></g>'}
+function matahari(x,y){return '<circle cx="'+x+'" cy="'+y+'" r="30" fill="#fbbf24"/><g stroke="#fbbf24" stroke-width="6" stroke-linecap="round"><path d="M'+x+' '+(y-48)+'v-14M'+(x-48)+' '+y+'h-14M'+(x+48)+' '+y+'h14M'+(x-34)+' '+(y-34)+'l-10 -10M'+(x+34)+' '+(y-34)+'l10 -10"/></g>'}
+function awan(x,y,w){return '<g fill="'+w+'"><ellipse cx="'+x+'" cy="'+y+'" rx="44" ry="22"/><ellipse cx="'+(x-30)+'" cy="'+(y+8)+'" rx="30" ry="16"/><ellipse cx="'+(x+32)+'" cy="'+(y+8)+'" rx="32" ry="17"/></g>'}
+function hujan(){var o='<g stroke="#60a5fa" stroke-width="4" stroke-linecap="round">';for(var i=0;i<14;i++){var x=30+i*26,y=70+(i%3)*34;o+='<path d="M'+x+' '+y+'l-6 18"/><path d="M'+(x+10)+' '+(y+60)+'l-6 18"/>'}return o+'</g>'}
+function katak(x,y){return '<g transform="translate('+x+','+y+')"><ellipse cx="0" cy="0" rx="26" ry="18" fill="#4ade80"/><circle cx="-12" cy="-16" r="8" fill="#4ade80"/><circle cx="12" cy="-16" r="8" fill="#4ade80"/><circle cx="-12" cy="-17" r="3" fill="#14213d"/><circle cx="12" cy="-17" r="3" fill="#14213d"/><path d="M-10 2q10 8 20 0" stroke="#14213d" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>'}
+function tunas(x,y,layu){return '<g transform="translate('+x+','+y+')"><path d="M0 0'+(layu?'q-2 -18 12 -26':'v-34')+'" stroke="#15803d" stroke-width="5" fill="none" stroke-linecap="round"/>'+(layu?'<ellipse cx="14" cy="-24" rx="10" ry="5" fill="#a3a380" transform="rotate(40 14 -24)"/>':'<ellipse cx="-10" cy="-30" rx="11" ry="6" fill="#22c55e" transform="rotate(-30 -10 -30)"/><ellipse cx="10" cy="-36" rx="11" ry="6" fill="#22c55e" transform="rotate(30 10 -36)"/>')+'</g>'}
+var HAL=[
+{t:'Kiko si kura-kura tinggal di kebun kecil. Sudah lama hujan tidak turun. Tanah kering, dan tunas kesayangannya mulai layu.',g:function(){return dasar('#fde9b8','#d9a35a',matahari(330,70)+tunas(120,222,true)+kiko(230,214,false))}},
+{t:'"Aku akan mencari hujan," kata Kiko. Ia berjalan pelan, selangkah demi selangkah, menuju bukit yang jauh.',g:function(){return dasar('#cfe8ff','#9ad08a','<path d="M230 215 Q310 90 400 170 V215Z" fill="#6fbf73"/>'+matahari(70,64)+kiko(150,218,false))}},
+{t:'Di tepi kolam, Kiko bertemu Tata si katak. "Hujan datang dari awan kelabu," kata Tata. "Lihat, awannya berkumpul di atas bukit."',g:function(){return dasar('#d6ecff','#9ad08a','<ellipse cx="300" cy="244" rx="90" ry="24" fill="#7cc6f5"/>'+awan(300,70,'#9aa5b8')+awan(220,56,'#b8c1d1')+katak(300,232)+kiko(120,220,true))}},
+{t:'Kiko terus mendaki walau kakinya lelah. Tiba-tiba, tik, tik, tik. Butir air jatuh di tempurungnya. Hujan turun!',g:function(){return dasar('#b9c9de','#7fb77e',awan(120,48,'#8b97ab')+awan(280,44,'#7d899e')+hujan()+kiko(190,216,true))}},
+{t:'Kiko pulang dengan hati senang. Kebunnya basah, dan tunasnya berdiri tegak lagi. Kiko belajar: yang berjalan pelan pun akan sampai, asal tidak berhenti.',g:function(){return dasar('#cfe8ff','#7fc97f','<path d="M60 200a140 140 0 0 1 280 0" fill="none" stroke="#f87171" stroke-width="10"/><path d="M76 200a124 124 0 0 1 248 0" fill="none" stroke="#fbbf24" stroke-width="10"/><path d="M92 200a108 108 0 0 1 216 0" fill="none" stroke="#60a5fa" stroke-width="10"/>'+tunas(110,224,false)+kiko(230,216,true))}}
+];
+var SOAL=[
+{q:'Mengapa tunas Kiko layu?',p:['Karena sudah lama tidak hujan','Karena dimakan katak','Karena terlalu banyak air'],b:0},
+{q:'Siapa yang ditemui Kiko di tepi kolam?',p:['Seekor burung','Tata si katak','Seekor kelinci'],b:1},
+{q:'Kata Tata, hujan datang dari mana?',p:['Dari kolam','Dari matahari','Dari awan kelabu'],b:2},
+{q:'Apa yang dipelajari Kiko?',p:['Yang berjalan pelan pun akan sampai, asal tidak berhenti','Lebih baik diam di rumah','Hujan tidak perlu dicari'],b:0}
+];
+var KARTU=['🐢','🐸','🌧️','🌱','🌈','☀️'];
+
+function bintang(){var n=st.kuis.filter(function(x){return x===1}).length+(st.main?2:0);$('bintangAtas').textContent='⭐ '+n;return n}
+function ke(nama){
+ berhenti();
+ ['kode','cerita','kuis','main','piagam'].forEach(function(n){$('L-'+n).classList.toggle('aktif',n===nama)});
+ var tb=document.querySelectorAll('#menu button');for(var i=0;i<tb.length;i++){var on=tb[i].getAttribute('data-ke')===nama;tb[i].classList.toggle('on',on);if(on)tb[i].setAttribute('aria-current','page');else tb[i].removeAttribute('aria-current')}
+ $('menu').classList.toggle('tampil',nama!=='kode');
+ if(nama==='cerita')halaman();if(nama==='kuis')mulaiKuis();if(nama==='main'&&!$('papan').children.length)acak();if(nama==='piagam')piagam();
+ window.scrollTo(0,0)
+}
+$('formKode').addEventListener('submit',function(e){e.preventDefault();var v=$('isiKode').value.trim().toUpperCase();
+ if(v===KODE){st.buka=true;simpan();$('salahKode').textContent='';ke('cerita')}
+ else{$('salahKode').textContent=v?'Kodenya belum cocok. Coba lihat lagi halaman terakhir buku.':'Ketik kodenya dulu, ya.';$('isiKode').focus()}});
+var tb=document.querySelectorAll('#menu button');for(var i=0;i<tb.length;i++)tb[i].addEventListener('click',function(){ke(this.getAttribute('data-ke'))});
+
+/* cerita */
+var bisaSuara='speechSynthesis' in window&&'SpeechSynthesisUtterance' in window,sedang=false;
+function halaman(){var h=HAL[st.hal];$('gambar').innerHTML=h.g();
+ $('teks').innerHTML=h.t.split(' ').map(function(k){return '<span>'+k.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</span>'}).join(' ');
+ $('mundur').disabled=st.hal===0;$('maju').textContent=st.hal===HAL.length-1?'Ke kuis':'Lanjut';
+ var t='';for(var i=0;i<HAL.length;i++)t+='<i'+(i===st.hal?' class="on"':'')+'></i>';$('titik').innerHTML=t}
+function berhenti(){if(bisaSuara)try{speechSynthesis.cancel()}catch(e){}sedang=false;$('dengar').textContent='🔊 Dengarkan';var s=document.querySelectorAll('#teks span.baca');for(var i=0;i<s.length;i++)s[i].classList.remove('baca')}
+$('dengar').addEventListener('click',function(){
+ if(!bisaSuara){$('dengar').textContent='Suara tidak tersedia di HP ini';return}
+ if(sedang){berhenti();return}
+ var teks=HAL[st.hal].t,u=new SpeechSynthesisUtterance(teks);u.lang='id-ID';u.rate=.88;u.pitch=1.1;
+ var sv=speechSynthesis.getVoices().filter(function(v){return /^id/i.test(v.lang)})[0];if(sv)u.voice=sv;
+ var sp=document.querySelectorAll('#teks span'),awal=[],p=0;teks.split(' ').forEach(function(k){awal.push(p);p+=k.length+1});
+ u.onboundary=function(e){if(e.name&&e.name!=='word')return;var n=0;for(var i=0;i<awal.length;i++)if(awal[i]<=e.charIndex)n=i;for(var j=0;j<sp.length;j++)sp[j].classList.toggle('baca',j===n)};
+ u.onend=u.onerror=function(){berhenti()};
+ sedang=true;$('dengar').textContent='⏹ Berhenti';speechSynthesis.speak(u)});
+$('mundur').addEventListener('click',function(){if(st.hal>0){berhenti();st.hal--;halaman()}});
+$('maju').addEventListener('click',function(){berhenti();if(st.hal<HAL.length-1){st.hal++;halaman()}else ke('kuis')});
+
+/* kuis */
+var no=0;
+function mulaiKuis(){no=0;for(var i=0;i<SOAL.length;i++)if(st.kuis[i]===undefined){no=i;break}if(st.kuis.length>=SOAL.length&&st.kuis.every(function(x){return x!==undefined}))no=0,st.kuis=[];soal()}
+function soal(){var s=SOAL[no];$('soal').textContent=(no+1)+'. '+s.q;$('umpan').textContent='';$('soalLanjut').disabled=true;$('soalLanjut').textContent=no===SOAL.length-1?'Lihat piagam':'Soal berikutnya';
+ var w=$('pilihan');w.innerHTML='';s.p.forEach(function(p,i){var b=document.createElement('button');b.type='button';b.textContent=p;b.addEventListener('click',function(){jawab(i)});w.appendChild(b)})}
+function jawab(i){var s=SOAL[no],tb=$('pilihan').children;if($('soalLanjut').disabled===false)return;
+ for(var k=0;k<tb.length;k++){tb[k].disabled=true;if(k===s.b)tb[k].classList.add('benar')}
+ if(i===s.b){st.kuis[no]=1;$('umpan').textContent='Benar! Kamu dapat satu bintang.';$('umpan').style.color='var(--hijau)'}
+ else{tb[i].classList.add('keliru');st.kuis[no]=0;$('umpan').textContent='Belum tepat. Jawabannya yang berwarna hijau.';$('umpan').style.color='var(--merah)'}
+ simpan();bintang();$('soalLanjut').disabled=false}
+$('soalLanjut').addEventListener('click',function(){if(no<SOAL.length-1){no++;soal()}else ke('piagam')});
+
+/* permainan */
+var buka=[],kunci=false,cocok=0;
+function acak(){var a=KARTU.concat(KARTU);for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}
+ var w=$('papan');w.innerHTML='';buka=[];kunci=false;cocok=0;$('ketMain').textContent='Ketuk dua kartu. Kalau gambarnya sama, kartunya tetap terbuka.';
+ a.forEach(function(g,i){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Kartu '+(i+1)+', tertutup');b.innerHTML='<span>'+g+'</span>';b.addEventListener('click',function(){ketuk(b,g,i)});w.appendChild(b)})}
+function ketuk(b,g,i){if(kunci||b.classList.contains('buka')||b.classList.contains('cocok'))return;b.classList.add('buka');b.setAttribute('aria-label','Kartu '+(i+1)+': '+g);buka.push({b:b,g:g,i:i});
+ if(buka.length<2)return;var x=buka[0],y=buka[1];buka=[];
+ if(x.g===y.g){x.b.classList.add('cocok');y.b.classList.add('cocok');cocok++;if(cocok===KARTU.length){st.main=true;simpan();bintang();$('ketMain').textContent='Semua pasangan ketemu! Kamu dapat dua bintang.'}}
+ else{kunci=true;setTimeout(function(){[x,y].forEach(function(k){k.b.classList.remove('buka');k.b.setAttribute('aria-label','Kartu '+(k.i+1)+', tertutup')});kunci=false},800)}}
+$('ulangMain').addEventListener('click',acak);
+
+/* piagam */
+function piagam(){var n=bintang(),maks=SOAL.length+2;$('hasilPiagam').textContent='⭐ '+n+' dari '+maks+' bintang';
+ $('ketPiagam').textContent=n===maks?'Hebat, semua bintang terkumpul!':'Masih ada bintang yang bisa dikumpulkan di kuis dan permainan.';
+ try{$('namaAnak').value=localStorage.getItem(KUNCI+'-nama')||''}catch(e){}}
+$('namaAnak').addEventListener('input',function(){try{localStorage.setItem(KUNCI+'-nama',this.value)}catch(e){}});
+$('ulangSemua').addEventListener('click',function(){st.kuis=[];st.main=false;st.hal=0;simpan();bintang();$('papan').innerHTML='';ke('cerita')});
+
+bintang();if(st.buka)ke('cerita');
+})();
+</script>
+</body>
+</html>
