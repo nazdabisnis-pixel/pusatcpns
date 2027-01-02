@@ -56,7 +56,7 @@ function hitung(){const sc={TWK:0,TIU:0,TKP:0},kat={};
   if(q.s==='TKP'){mx=5;pt=a!=null&&q.p?q.p[a]:0}else{mx=5;pt=a===q.a?5:0}
   sc[q.s]+=pt;const g=q.s+' · '+q.k;kat[g]=kat[g]||{p:0,m:0,r:grup(q)};kat[g].p+=pt;kat[g].m+=mx});
  return{sc,kat}}
-function hasil(){show('vHasil');const {sc,kat}=hitung();if(st.mode==='kilat')for(const s in sc)sc[s]=Math.round(sc[s]*FULL[s]/KIL[s]);$('kilatNote').hidden=st.mode!=='kilat';const tot=sc.TWK+sc.TIU+sc.TKP;$('total').textContent=tot;
+function hasil(){show('vHasil');const {sc,kat}=hitung();if(st.mode==='kilat')for(const s in sc)sc[s]=Math.round(sc[s]*FULL[s]/KIL[s]);$('kilatNote').hidden=st.mode!=='kilat';const tot=sc.TWK+sc.TIU+sc.TKP;$('total').textContent=tot;duel(tot);
  const bars=$('bars');bars.textContent='';
  for(const s of['TWK','TIU','TKP']){const d=document.createElement('div');d.style.margin='12px 0';const lulus=sc[s]>=AMB[s];
   d.innerHTML=`<b>${s}</b> · ${sc[s]} / ${MAX[s]} · ambang ${AMB[s]} · <span style="color:var(--${lulus?'ok':'bad'})">${lulus?'di atas ambang':'kurang '+(AMB[s]-sc[s])+' poin'}</span><div class="bar"><i class="${lulus?'':'low'}" style="width:${sc[s]/MAX[s]*100}%"></i><b style="left:${AMB[s]/MAX[s]*100}%"></b></div>`;bars.append(d)}
@@ -106,6 +106,15 @@ $('bGambar').onclick=async()=>{const {sc}=hitung();if(st.mode==='kilat')for(cons
   x.fillStyle='#2e2e2e';x.fillRect(140,y+30,800,26);x.fillStyle=ok?'#1fa463':WM;x.fillRect(140,y+30,800*Math.min(1,sc[s]/MAX[s]),26);x.fillStyle='#fff';x.fillRect(140+800*AMB[s]/MAX[s]-3,y+22,6,42);y+=190}
  x.textAlign='center';x.fillStyle='#fff';x.font=F(700,50);x.fillText(A&&A.buka()?'Soalnya sama. Berani adu skor?':'Berani coba? Gratis, tanpa daftar:',540,1560);x.fillStyle=WM;x.font=F(800,A?44:58);x.fillText(M?M.alamat:A?A.alamat:'pusatcpns.pages.dev',540,1650);x.fillStyle='#bbb';x.font=F(600,42);x.fillText(M?(M.tagar||''):'#JalanNinja #SehargaKopi',540,1760);
  c.toBlob(async b=>{const f=new File([b],'skor-jalan-ninja.png',{type:'image/png'});const t=M?'Prediksi Skor SKD saya '+tot+' dari 550. Coba juga gratis: https://'+M.alamat:A?A.ajak(tot):'Prediksi Skor SKD saya '+tot+'. Coba juga gratis: https://pusatcpns.pages.dev/tryout-online #JalanNinja #SehargaKopi';
-  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text:t})}catch(e){}}else{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='skor-jalan-ninja.png';a.click()}},'image/png')};
-$('bBagi').onclick=()=>{const t=M?'Simulasi CAT SKD gratis dari '+M.nama+', skor dan titik lemahnya langsung keluar: https://'+M.alamat:A?A.ajak():'1.000 Soal + Pembahasan Gratis. Coba Simulasi CAT-nya, skor dan titik lemahnya langsung keluar: https://pusatcpns.pages.dev/tryout-online #JalanNinja #SehargaKopi';if(navigator.share)navigator.share({text:t}).catch(()=>{});else location.href='https://wa.me/?text='+encodeURIComponent(t)};
+  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text:tantang(t,tot)})}catch(e){}}else{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='skor-jalan-ninja.png';a.click()}},'image/png')};
+$('bBagi').onclick=()=>{const t=M?'Simulasi CAT SKD gratis dari '+M.nama+', skor dan titik lemahnya langsung keluar: https://'+M.alamat:A?A.ajak():'1.000 Soal + Pembahasan Gratis. Coba Simulasi CAT-nya, skor dan titik lemahnya langsung keluar: https://pusatcpns.pages.dev/tryout-online #JalanNinja #SehargaKopi';const u=SKOR==null?t:tantang('Prediksi Skor SKD saya '+SKOR+' dari 550. Bisa lebih tinggi? '+t,SKOR);if(navigator.share)navigator.share({text:u}).catch(()=>{});else location.href='https://wa.me/?text='+encodeURIComponent(u)};
 }
+
+// Tantang teman: tautan ajakan membawa skor pengirim (?lawan=412). Tanpa server dan tanpa nama; skor hanya dibandingkan di perangkat penerima.
+var SKOR;
+function tantang(t,s){return t.replace(/https:\/\/[^\s?#]+/,m=>m+'?lawan='+s)}
+function lawan(){try{const q=new URLSearchParams(location.search).get('lawan');if(q&&/^\d{1,3}$/.test(q)&&+q<=550)sessionStorage.setItem('pcLawan',q);const v=sessionStorage.getItem('pcLawan');return v==null?null:+v}catch(e){return null}}
+function kotakDuel(id,induk,teks){let d=document.getElementById(id);if(!d){d=document.createElement('p');d.id=id;d.style.cssText='margin:0 0 16px;padding:14px 18px;border-radius:16px;background:#15171a;color:#fff;font-weight:600;line-height:1.45';induk.prepend(d)}d.textContent=teks}
+function duel(tot){SKOR=tot;const l=lawan(),w=document.querySelector('#vHasil main')||$('vHasil');if(l==null||!w)return;
+ kotakDuel('duelHasil',w,tot>l?'Kamu unggul '+(tot-l)+' poin dari temanmu (skor dia '+l+'). Tantang balik lewat tombol di bawah.':tot<l?'Temanmu masih unggul '+(l-tot)+' poin (skor dia '+l+'). Coba lagi, lalu tantang balik.':'Seri, skor kalian sama-sama '+l+'. Tantang teman lain lewat tombol di bawah.')}
+(function(){const l=lawan(),w=document.querySelector('#vStart main')||document.getElementById('vStart');if(l!=null&&w)kotakDuel('duelAwal',w,'Kamu ditantang. Temanmu dapat Prediksi Skor '+l+' dari 550. Kerjakan sampai selesai, lalu lihat siapa yang lebih tinggi.')})();
