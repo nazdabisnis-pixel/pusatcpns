@@ -42,7 +42,14 @@ function upd(){const n=Object.keys(st.ans).length;$('nTer').textContent=n;$('pro
 if(!A){$('bMulai').onclick=()=>mulai(true,'lengkap');$('bKilat').onclick=()=>mulai(true,'kilat');$('bLanjut').onclick=()=>mulai(false)}
 $('bPrev').onclick=()=>go(cur-1);$('bNext').onclick=()=>cur===S.length-1?konfirm():go(cur+1);
 $('bRagu').onclick=()=>{st.ragu[cur]=!st.ragu[cur];save();go(cur)};$('bSelesai').onclick=konfirm;
-function konfirm(){const k=S.length-Object.keys(st.ans).length;if(confirm(k?`Masih ada ${k} soal kosong. Selesai sekarang?`:'Selesai dan lihat skor?'))selesai()}
+// Situs bermerek memakai dialog bergaya sendiri; tanpa MEREK tetap kotak konfirmasi bawaan browser.
+function tanya(t,ya,ok){if(!M){if(confirm(t))ya();return}
+ const l=document.createElement('div');l.className='mk-tanya-lapis';l.innerHTML='<div class="mk-tanya-kotak" role="alertdialog" aria-modal="true" aria-labelledby="mkTanyaT"><p id="mkTanyaT"></p><div><button type="button" class="btn ghost" data-a="batal">Batal</button><button type="button" class="btn" data-a="ya"></button></div></div>';
+ l.querySelector('p').textContent=t;const y=l.querySelector('[data-a=ya]');y.textContent=ok;const dulu=document.activeElement;
+ const tutup=()=>{l.remove();document.removeEventListener('keydown',esc);if(dulu&&dulu.focus)dulu.focus()},esc=e=>{if(e.key==='Escape')tutup()};
+ l.onclick=e=>{const b=e.target.closest('button');if(e.target===l||b&&b.dataset.a==='batal')tutup();else if(b){tutup();ya()}};
+ document.addEventListener('keydown',esc);document.body.append(l);y.focus()}
+function konfirm(){const k=S.length-Object.keys(st.ans).length;tanya(k?`Masih ada ${k} soal kosong. Selesai sekarang?`:'Selesai dan lihat skor?',selesai,'Selesai')}
 function selesai(){clearInterval(tick);st.done=true;st.end=Date.now();save();if(A)location.replace(A.hasil);else hasil()}
 function hitung(){const sc={TWK:0,TIU:0,TKP:0},kat={};
  S.forEach((q,i)=>{const a=st.ans[i];let pt=0,mx;
@@ -66,7 +73,7 @@ function hasil(){show('vHasil');const {sc,kat}=hitung();if(st.mode==='kilat')for
   else{const sp=document.createElement('span');sp.className=ok?'ok':'no';sp.textContent=ok?'Benar':a==null?'Kosong':'Salah';r.append(sp,document.createTextNode((a!=null&&!ok?' · jawabanmu '+'ABCDE'[a]+ot(a):'')+' · kunci '+'ABCDE'[q.a]+ot(q.a)))}
 
   const b=document.createElement('p');b.className='muted';b.textContent=q.b||'';d.append(h);if(q.img){const im=document.createElement('img');im.src=q.img;im.className='qimg';im.loading='lazy';im.alt='Gambar soal '+(i+1);d.append(im)}d.append(r,b);rv.append(d)})}
-if(!A)$('bUlang').onclick=()=>{if(confirm('Hapus jawaban dan mulai ulang?')){const m=st&&st.mode;localStorage.removeItem(KEY);st=null;mulai(true,m)}};
+if(!A)$('bUlang').onclick=()=>{tanya('Hapus jawaban dan mulai ulang?',()=>{const m=st&&st.mode;localStorage.removeItem(KEY);st=null;mulai(true,m)},'Mulai ulang')};
 
 // Tryout bertanggal: satu buku yang paling cocok, lalu Paket.
 const B={
