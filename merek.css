@@ -7,6 +7,10 @@ body.mk{margin:0;color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,sans
 radial-gradient(70% 46% at 8% 0%,color-mix(in srgb,var(--mk) 46%,#fff) 0,transparent 72%),
 radial-gradient(56% 40% at 100% 12%,#ffd9a8 0,transparent 70%),
 radial-gradient(80% 50% at 50% 104%,color-mix(in srgb,var(--mk) 34%,#fff) 0,transparent 72%),#e9edf3;background-attachment:fixed}
+/* Gambar latar: lapisan tetap di belakang panel kaca (aman di Safari iPhone). Ganti --latar per klien; gradasi di atas jadi cadangan bila gambar gagal dimuat. */
+body.mk{--latar:url("latar-mk.jpg")}
+body.mk::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(rgba(255,255,255,.18),rgba(255,255,255,.34)),var(--latar) center/cover no-repeat;pointer-events:none}
+body.mk.cat::before{background:linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,.7)),var(--latar) center/cover no-repeat}
 .mk h1,.mk h2,.mk h3,.mk .angka,.mk #clock,.mk #total{font-family:"Outfit","Plus Jakarta Sans",system-ui,sans-serif;font-weight:400;letter-spacing:-.02em}
 .mk .wrap{max-width:1120px;padding-left:16px;padding-right:16px}
 .mk section{padding:0}
