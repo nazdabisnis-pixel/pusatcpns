@@ -44,7 +44,11 @@ self.addEventListener('fetch', e => {
     try {
       // Jaringan dulu supaya pembaruan soal dan tampilan langsung terpakai; simpanan dipakai saat jaringan putus atau lambat.
       const r = await Promise.race([fetch(q), tunggu(5000)]);
-      if (r && r.ok && (await c.match(q, { ignoreSearch: q.mode === 'navigate' }))) c.put(q.mode === 'navigate' ? HAL : q, r.clone());
+      // Navigasi selalu memperbarui simpanan halaman: di hosting tanpa akhiran .html alamatnya tidak sama dengan nama simpanan (HAL).
+      if (r && r.ok && !r.redirected) {
+        if (q.mode === 'navigate') c.put(HAL, r.clone());
+        else if (await c.match(q)) c.put(q, r.clone());
+      }
       return r;
     } catch (err) {
       const t = await tersimpan();
