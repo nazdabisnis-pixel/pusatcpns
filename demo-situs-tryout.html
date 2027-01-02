@@ -54,7 +54,7 @@
 <script>window.MEREK={kunci:"mkContoh",nama:"Bimbel Contoh",alamat:"pusatcpns.pages.dev/demo-situs-tryout",tagar:"#BimbelContoh",warna:"#2f6bff",mulai:"Mulai simulasi lengkap",kilat:"Cek cepat 30 soal",cta:{judul:"Mau skormu naik sebelum hari tes?",teks:"Di situs bimbelmu, tombol ini membuka WhatsApp, Instagram, atau halaman pendaftaran kelasmu.",tombol:"Daftar kelas lewat WhatsApp",url:"situs-tryout.html"}};
 new MutationObserver(()=>document.getElementById("cincin").style.setProperty("--p",Math.round((+document.getElementById("total").textContent||0)/5.5))).observe(document.getElementById("total"),{childList:true})
 // Contoh atas nama calon klien: ?n=Nama+Bimbel (&w=1f9d63 untuk warna). Hanya nama; tombol tetap ke halaman penawaran.
-;(function(){var q=new URLSearchParams(location.search),n=(q.get('n')||'').replace(/[^\p{L}\p{N} .&'-]/gu,'').replace(/\s+/g,' ').trim().replace(/^(.{1,40})(?: .*)?$/,'$1').slice(0,40),w=(q.get('w')||'').match(/^[0-9a-fA-F]{6}$/);
+;(function(){var q=new URLSearchParams(location.search);if(q.get('t')==='gelap')document.body.classList.add('malam');var n=(q.get('n')||'').replace(/[^\p{L}\p{N} .&'-]/gu,'').replace(/\s+/g,' ').trim().replace(/^(.{1,40})(?: .*)?$/,'$1').slice(0,40),w=(q.get('w')||'').match(/^[0-9a-fA-F]{6}$/);
 if(w){window.MEREK.warna='#'+w[0];document.documentElement.style.setProperty('--mk','#'+w[0])}
 if(!n)return;var M=window.MEREK;M.nama=n;M.tagar='#'+n.replace(/[^\p{L}\p{N}]/gu,'');
 var ini=n.split(' ').filter(function(k){return /^[\p{L}\p{N}]/u.test(k)}).slice(0,2).map(function(k){return k[0].toUpperCase()}).join('');
