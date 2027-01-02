@@ -1,6 +1,5 @@
 // Pita harga promo Paket 6 buku. Hilang sendiri setelah 7 Jan 2027 23.59 WIB.
 (function(){
-  return; // DIMATIKAN 2 Jan: harga Lynk Rp99.000, menunggu keputusan Aq. Hapus baris ini untuk menyalakan lagi.
   var akhir=Date.parse("2027-01-07T23:59:59+07:00"),kini=Date.now();
   if(kini>akhir)return;
   var hari=Math.ceil((akhir-kini)/864e5);
