@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Etalase: halaman jualan jadi dalam 2 menit | Jalan Ninja</title>
+<meta name="description" content="Isi nama toko, produk, harga, dan tautan beli. Langsung jadi halaman etalase yang rapi untuk ditaruh di bio Threads, Instagram, atau TikTok.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="cat.css">
+<link rel="stylesheet" href="merek.css">
+<link rel="icon" href="jn-logo.png" type="image/png">
+<style>
+.et-form{display:grid;gap:16px}
+.et-form label{display:grid;gap:6px;font-size:14px;font-weight:600;color:var(--tinta)}
+.et-form label small{font-weight:400;color:var(--soft)}
+.et-form input,.et-form textarea{font:inherit;font-weight:400;font-size:16px;color:var(--tinta);background:rgba(255,255,255,.78);border:1px solid rgba(21,23,26,.14);border-radius:16px;padding:12px 14px;width:100%;box-sizing:border-box}
+.et-form input:focus,.et-form textarea:focus{outline:2px solid var(--mk);outline-offset:1px}
+.et-form input[type=color]{padding:4px;height:48px;width:72px}
+.et-dua{display:grid;gap:12px}
+.et-prod{display:grid;gap:12px;padding:18px;border-radius:22px;background:rgba(255,255,255,.5);border:1px solid var(--tepi)}
+.et-prod h3{margin:0;font-size:18px;display:flex;justify-content:space-between;align-items:center}
+.et-prod h3 button{font:inherit;font-size:13px;background:none;border:0;color:var(--soft);text-decoration:underline;cursor:pointer;padding:6px}
+.et-galat{color:var(--bad);font-size:14px;margin:0}
+.et-hasil{display:grid;gap:12px}
+.et-hasil input{font-size:14px}
+.mk .mk-bento>.et-kisi{display:grid;gap:16px;grid-template-columns:minmax(0,1fr);padding:0}
+.et-kartu{display:flex;flex-direction:column;gap:10px;padding:18px;border-radius:24px}
+.et-gbr{aspect-ratio:4/3;border-radius:18px;background:linear-gradient(135deg,color-mix(in srgb,var(--mk) 70%,#fff),color-mix(in srgb,var(--mk) 25%,#fff));display:grid;place-items:center;overflow:hidden;font-family:"Outfit",sans-serif;font-size:56px;color:#fff}
+.et-gbr img{width:100%;height:100%;object-fit:cover;display:block}
+.et-kartu h3{margin:4px 0 0;font-size:20px;line-height:1.25;overflow-wrap:anywhere}
+.et-kartu p{margin:0;color:var(--soft);font-size:15px;line-height:1.5;overflow-wrap:anywhere}
+.et-harga{font-family:"Outfit",sans-serif;font-size:24px;color:var(--tinta)}
+.et-kartu .btn{margin-top:auto;align-self:flex-start}
+.et-kepala{text-align:left}
+.et-kepala h1{overflow-wrap:anywhere}
+.et-catatan{font-size:13px;color:var(--soft)}
+@media(min-width:700px){.mk .mk-bento>.et-kisi{grid-template-columns:repeat(2,minmax(0,1fr))}.et-dua{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.mk .mk-bento>.et-kisi{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body class="mk">
+
+<!-- ====== Tampilan etalase (saat alamat memuat data toko) ====== -->
+<div id="lihat" hidden>
+<header class="mk-top"><div class="in kaca"><span class="mk-logo" aria-hidden="true" id="lLogo"></span><span class="mk-nama"><span id="lNama"></span><small id="lKecil">Etalase</small></span><a class="btn panah" id="lWaAtas" href="#" hidden>Chat penjual</a></div></header>
+<main class="wrap"><div class="mk-bento">
+<div class="mk-utama satu kaca u12 et-kepala"><h1 id="lJudul"></h1><p class="ld" id="lKet"></p></div>
+<div class="u12 et-kisi" id="lKisi"></div>
+<section class="mk-ubin gelap mk-ajak u12" id="lAjak" hidden><h3>Mau tanya dulu sebelum beli?</h3><a class="btn terang panah" id="lWa" href="#" style="align-self:flex-start">Chat penjual lewat WhatsApp</a></section>
+</div></main>
+<footer><div class="wrap">Halaman ini dibuat oleh penjualnya sendiri dengan Etalase Jalan Ninja; isi dan transaksi menjadi tanggung jawab penjual. <a href="etalase.html">Buat etalasemu, gratis</a></div></footer>
+</div>
+
+<!-- ====== Pembuat etalase ====== -->
+<div id="buat" hidden>
+<header class="mk-top"><div class="in kaca"><img class="mk-logo" src="jn-logo.png" alt="" width="40" height="40"><span class="mk-nama">Etalase<small>oleh Jalan Ninja</small></span><a class="btn panah" href="#form">Buat sekarang</a></div></header>
+<main class="wrap"><div class="mk-bento">
+<div class="mk-utama satu kaca"><h1>Halaman jualanmu, jadi dalam 2 menit.</h1>
+<p class="ld">Isi nama toko, produk, harga, dan tautan beli. Kamu langsung dapat satu alamat rapi untuk ditaruh di bio Threads, Instagram, atau TikTok.</p>
+<div class="mk-aksi"><a class="btn panah" href="#form">Buat etalase gratis</a><a class="btn ghost" id="bContoh" href="#">Lihat contohnya</a></div></div>
+<section class="mk-ubin kaca u5 mk-aturan"><h2>Cara kerjanya</h2><ul style="grid-template-columns:1fr;gap:14px">
+<li>Tanpa daftar dan tanpa aplikasi.</li>
+<li>Pembeli menekan tombol beli, lalu diarahkan ke tautan yang kamu isi: WhatsApp, Lynk, Shopee, atau lainnya.</li>
+<li>Isi etalase tersimpan di dalam alamatnya sendiri, bukan di server kami. Mau mengubah, buka lagi halaman ini di HP yang sama.</li></ul></section>
+
+<section class="mk-ubin kaca u12" id="form"><h2 class="besar">Isi etalasemu</h2>
+<form class="et-form" id="f" novalidate>
+<div class="et-dua"><label>Nama toko atau namamu<input id="iNama" maxlength="40" placeholder="Toko Buku Rara" required></label>
+<label>Nomor WhatsApp <small>boleh dikosongkan</small><input id="iWa" inputmode="tel" maxlength="16" placeholder="081234567890"></label></div>
+<label>Kalimat pembuka <small>satu kalimat tentang apa yang kamu jual</small><input id="iKet" maxlength="140" placeholder="Buku latihan dan e-book untuk pejuang kerja, ditulis sendiri."></label>
+<label>Warna toko<input type="color" id="iWarna" value="#2f6bff"></label>
+<div id="prods" class="et-form"></div>
+<button type="button" class="btn ghost" id="bTambah" style="justify-self:start">Tambah produk</button>
+<p class="et-galat" id="galat" hidden></p>
+<button type="submit" class="btn panah" style="justify-self:start">Buat etalase</button>
+</form></section>
+
+<section class="mk-ubin gelap u12" id="hasil" hidden><h2>Etalasemu sudah jadi</h2><div class="et-hasil"><input id="oLink" readonly aria-label="Alamat etalase"><div class="mk-aksi"><button type="button" class="btn terang" id="bSalin">Salin alamat</button><a class="btn terang panah" id="bBuka" href="#" target="_blank" rel="noopener">Buka etalase</a></div><p class="et-catatan" style="color:rgba(255,255,255,.7);margin:0">Alamatnya memang panjang karena memuat isi etalasemu. Tempel apa adanya di bio. Mau alamat pendek dengan nama tokomu dan desain sendiri? Tulis ke ninja.casn@gmail.com.</p></div></section>
+</div></main>
+<footer><div class="wrap">Etalase oleh Jalan Ninja. Kami tidak menyimpan isi etalase dan tidak ikut dalam transaksi antara penjual dan pembeli.</div></footer>
+</div>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},MAKS=6,KUNCI='etalaseDraf';
+var enc=function(o){var b=new TextEncoder().encode(JSON.stringify(o)),s='';b.forEach(function(x){s+=String.fromCharCode(x)});return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+var dec=function(t){t=t.replace(/-/g,'+').replace(/_/g,'/');var s=atob(t),b=new Uint8Array(s.length);for(var i=0;i<s.length;i++)b[i]=s.charCodeAt(i);return JSON.parse(new TextDecoder().decode(b))};
+var teks=function(v,n){return String(v==null?'':v).replace(/\s+/g,' ').trim().slice(0,n)};
+var tautan=function(v){v=teks(v,300);if(!v)return'';if(!/^https?:\/\//i.test(v))v='https://'+v;try{var u=new URL(v);return u.protocol==='https:'||u.protocol==='http:'?u.href.replace(/^http:/,'https:'):''}catch(e){return''}};
+var wa=function(v){v=String(v||'').replace(/\D/g,'');if(v.indexOf('0')===0)v='62'+v.slice(1);return v.length>=9&&v.length<=15?v:''};
+var inisial=function(n){return n.split(' ').filter(function(k){return /^[\p{L}\p{N}]/u.test(k)}).slice(0,2).map(function(k){return k[0].toUpperCase()}).join('')};
+var bersih=function(d){d=d||{};var w=/^#[0-9a-fA-F]{6}$/.test(d.w)?d.w:'#2f6bff';return{n:teks(d.n,40),k:teks(d.k,140),a:wa(d.a),w:w,p:(Array.isArray(d.p)?d.p:[]).slice(0,MAKS).map(function(p){return{n:teks(p.n,60),h:teks(p.h,24),k:teks(p.k,120),u:tautan(p.u),g:tautan(p.g)}}).filter(function(p){return p.n})}};
+
+function tampil(d){
+ document.documentElement.style.setProperty('--mk',d.w);
+ $('lihat').hidden=false;document.title=d.n+' | Etalase';
+ $('lLogo').textContent=inisial(d.n);$('lNama').textContent=d.n;$('lJudul').textContent=d.n;$('lKet').textContent=d.k;$('lKet').hidden=!d.k;
+ if(d.a){var h='https://wa.me/'+d.a+'?text='+encodeURIComponent('Halo, saya lihat etalase '+d.n+'.');['lWa','lWaAtas'].forEach(function(i){$(i).href=h;$(i).target='_blank';$(i).rel='noopener'});$('lWaAtas').hidden=false;$('lAjak').hidden=false}
+ d.p.forEach(function(p){var k=document.createElement('article');k.className='et-kartu kaca';
+  var g=document.createElement('div');g.className='et-gbr';
+  if(p.g){var im=document.createElement('img');im.alt='';im.loading='lazy';im.referrerPolicy='no-referrer';im.onerror=function(){g.textContent=(p.n[0]||'').toUpperCase()};im.src=p.g;g.append(im)}else g.textContent=(p.n[0]||'').toUpperCase();
+  var j=document.createElement('h3');j.textContent=p.n;k.append(g,j);
+  if(p.h){var hg=document.createElement('span');hg.className='et-harga';hg.textContent=p.h;k.append(hg)}
+  if(p.k){var kt=document.createElement('p');kt.textContent=p.k;k.append(kt)}
+  var u=p.u||(d.a?'https://wa.me/'+d.a+'?text='+encodeURIComponent('Halo, saya mau pesan '+p.n+'.'):'');
+  if(u){var b=document.createElement('a');b.className='btn panah';b.href=u;b.target='_blank';b.rel='noopener nofollow';b.textContent='Beli';k.append(b)}
+  $('lKisi').append(k)});
+}
+
+var CONTOH={n:'Toko Buku Rara',k:'Buku latihan dan e-book untuk pejuang kerja, ditulis sendiri.',a:'',w:'#7a4fd6',p:[{n:'E-book Lolos Wawancara Kerja',h:'Rp35.000',k:'60 halaman, contoh jawaban untuk 25 pertanyaan.',u:'https://example.com',g:''},{n:'Template CV siap pakai',h:'Rp19.000',k:'5 desain, bisa diedit di Word dan Canva.',u:'https://example.com',g:''},{n:'Paket keduanya',h:'Rp45.000',k:'Dikirim otomatis setelah bayar.',u:'https://example.com',g:''}]};
+
+function barisProduk(p,i){
+ var w=document.createElement('div');w.className='et-prod';
+ var h=document.createElement('h3');h.textContent='Produk '+(i+1)+' ';var x=document.createElement('button');x.type='button';x.textContent='Hapus';x.onclick=function(){w.remove();nomor()};h.append(x);w.append(h);
+ var f=function(l,c,a){var lb=document.createElement('label');lb.append(l);if(a.kecil){var s=document.createElement('small');s.textContent=a.kecil;lb.append(' ',s)}var inp=document.createElement('input');inp.className=c;inp.maxLength=a.maks;inp.placeholder=a.ph||'';if(a.mode)inp.inputMode=a.mode;inp.value=p[a.f]||'';lb.append(inp);return lb};
+ var dua=document.createElement('div');dua.className='et-dua';
+ dua.append(f('Nama produk','pN',{f:'n',maks:60,ph:'E-book Lolos Wawancara Kerja'}),f('Harga','pH',{f:'h',maks:24,ph:'Rp35.000'}));
+ var dua2=document.createElement('div');dua2.className='et-dua';
+ dua2.append(f('Tautan beli','pU',{f:'u',maks:300,ph:'lynk.id/tokomu/produk',mode:'url',kecil:'kosong = tombol beli ke WhatsApp-mu'}),f('Tautan gambar','pG',{f:'g',maks:300,ph:'https://...jpg',mode:'url',kecil:'boleh dikosongkan'}));
+ w.append(dua,f('Keterangan singkat','pK',{f:'k',maks:120,ph:'60 halaman, contoh jawaban untuk 25 pertanyaan.'}),dua2);
+ $('prods').append(w)}
+function nomor(){[].forEach.call(document.querySelectorAll('.et-prod h3'),function(h,i){h.firstChild.textContent='Produk '+(i+1)+' '});$('bTambah').hidden=document.querySelectorAll('.et-prod').length>=MAKS}
+function baca(){return{n:$('iNama').value,k:$('iKet').value,a:$('iWa').value,w:$('iWarna').value,p:[].map.call(document.querySelectorAll('.et-prod'),function(w){var q=function(c){return w.querySelector('.'+c).value};return{n:q('pN'),h:q('pH'),k:q('pK'),u:q('pU'),g:q('pG')}})}}
+function alamat(d){return location.origin+location.pathname+'#e='+enc(d)}
+
+function pembuat(){
+ $('buat').hidden=false;var draf=null;try{draf=JSON.parse(localStorage.getItem(KUNCI))}catch(e){}
+ if(draf){$('iNama').value=draf.n||'';$('iKet').value=draf.k||'';$('iWa').value=draf.a||'';if(/^#[0-9a-fA-F]{6}$/.test(draf.w))$('iWarna').value=draf.w}
+ ((draf&&draf.p&&draf.p.length)?draf.p:[{}]).slice(0,MAKS).forEach(barisProduk);nomor();
+ $('bTambah').onclick=function(){barisProduk({},document.querySelectorAll('.et-prod').length);nomor()};
+ $('bContoh').href=alamat(CONTOH);$('bContoh').target='_blank';
+ $('f').addEventListener('input',function(){try{localStorage.setItem(KUNCI,JSON.stringify(baca()))}catch(e){}});
+ $('f').addEventListener('submit',function(ev){ev.preventDefault();var mentah=baca(),d=bersih(mentah),g=$('galat'),salah='';
+  if(!d.n)salah='Isi nama toko dulu.';else if(!d.p.length)salah='Isi minimal satu produk beserta namanya.';
+  else if(teks(mentah.a,20)&&!d.a)salah='Nomor WhatsApp tidak terbaca. Tulis angka saja, contoh 081234567890.';
+  else if(d.p.some(function(p){return !p.u})&&!d.a)salah='Tiap produk perlu tautan beli, atau isi nomor WhatsApp supaya tombol beli mengarah ke sana.';
+  g.hidden=!salah;g.textContent=salah;if(salah){g.scrollIntoView({block:'center'});return}
+  var u=alamat(d);$('oLink').value=u;$('bBuka').href=u;$('hasil').hidden=false;$('hasil').scrollIntoView({behavior:'smooth',block:'start'})});
+ $('bSalin').onclick=function(){var b=this,ok=function(){b.textContent='Tersalin';setTimeout(function(){b.textContent='Salin alamat'},1800)};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText($('oLink').value).then(ok,function(){$('oLink').select()});else{$('oLink').select();try{document.execCommand('copy');ok()}catch(e){}}};
+}
+
+var m=location.hash.match(/^#e=([A-Za-z0-9_-]+)$/),d=null;
+if(m){try{d=bersih(dec(m[1]))}catch(e){d=null}}
+if(d&&d.n&&d.p.length)tampil(d);else pembuat();
+window.addEventListener('hashchange',function(){location.reload()});
+})();
+</script>
+</body>
+</html>
