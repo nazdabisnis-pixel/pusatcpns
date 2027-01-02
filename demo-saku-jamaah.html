@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Contoh aplikasi saku jamaah umrah</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#eaf3ff">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--tinta:#15171a;--lembut:#5b6472;--aksen:#0f766e;--kaca:rgba(255,255,255,.74);--garis:rgba(21,23,26,.1);--r:26px}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;min-height:100dvh;font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:var(--tinta);background:linear-gradient(180deg,#fff 0%,#eaf3ff 55%,#dce8ff 100%) fixed;line-height:1.5}
+h1,h2,h3{font-family:Outfit,"Plus Jakarta Sans",system-ui,sans-serif;font-weight:500;line-height:1.15;margin:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;-webkit-tap-highlight-color:transparent}
+.pita{font-size:13px;text-align:center;padding:8px 14px;background:#15171a;color:#fff}
+.pita a{color:#fff;font-weight:600}
+.bungkus{max-width:520px;margin:0 auto;padding:16px 16px calc(100px + env(safe-area-inset-bottom))}
+.kaca{background:var(--kaca);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.9);border-radius:var(--r);box-shadow:0 10px 30px rgba(37,99,235,.08)}
+.kepala{display:flex;align-items:center;gap:12px;padding:12px 14px;margin-bottom:14px}
+.logo{flex:none;width:44px;height:44px;border-radius:14px;background:#15171a;color:#fff;display:grid;place-items:center;font:600 18px Outfit,system-ui,sans-serif}
+.kepala b{display:block;font:500 19px/1.15 Outfit,system-ui,sans-serif}
+.kepala small{color:var(--lembut);font-size:13px}
+.luring{margin-left:auto;font-size:12px;font-weight:600;border-radius:999px;padding:5px 10px;background:#fff;border:1px solid var(--garis);color:var(--lembut);white-space:nowrap}
+.luring.siap{color:var(--aksen);border-color:rgba(15,118,110,.35)}
+.layar{display:none}.layar.aktif{display:block}
+.kartu{padding:20px;margin-bottom:14px}
+.kartu h1{font-size:30px;font-weight:400;margin-bottom:8px}.kartu h2{font-size:22px;margin-bottom:10px}
+.kartu p{margin:0 0 12px;color:var(--lembut);font-size:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 22px;border-radius:999px;background:#15171a;color:#fff;font-weight:600;font-size:16px;width:100%}
+.btn:active{transform:scale(.98)}.btn.garis{background:#fff;color:var(--tinta);border:1.5px solid var(--garis)}
+.kode{margin:6px 0 12px}
+.kode input,.isian input{width:100%;height:54px;border-radius:18px;border:1.5px solid var(--garis);background:#fff;font-size:18px;padding:0 16px}
+.kode input{font-weight:700;letter-spacing:.2em;text-align:center;text-transform:uppercase;font-size:22px}
+input:focus{outline:3px solid rgba(15,118,110,.25);border-color:var(--aksen)}
+.salah{color:#b91c1c;font-weight:600;font-size:15px;min-height:22px;margin:0 0 8px}
+.petunjuk{font-size:14px;background:#fff8e6;border:1px solid #fde3a7;border-radius:16px;padding:10px 12px;color:#7a5200}
+.kabar{border-left:5px solid #f59e0b;background:#fffbeb;border-radius:18px;padding:14px 16px;margin-bottom:14px}
+.kabar b{display:block;margin-bottom:2px}.kabar small{color:#7a5200}
+.hari{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin:0 -4px;scrollbar-width:none}
+.hari::-webkit-scrollbar{display:none}
+.hari button{flex:none;min-width:58px;height:58px;border-radius:18px;background:#fff;border:1.5px solid var(--garis);font-weight:600;font-size:13px;line-height:1.15;color:var(--lembut)}
+.hari button b{display:block;font-size:19px;color:var(--tinta)}
+.hari button.on{background:#15171a;border-color:#15171a;color:#cbd5e1}.hari button.on b{color:#fff}
+.acara{list-style:none;margin:0;padding:0}
+.acara li{display:flex;gap:14px;padding:12px 0;border-top:1px solid var(--garis)}
+.acara li:first-child{border-top:0}
+.acara time{flex:none;width:52px;font:500 17px Outfit,system-ui,sans-serif}
+.acara b{display:block;font-size:16px}.acara span{color:var(--lembut);font-size:14px}
+.acara .ubah{display:inline-block;margin-top:4px;font-size:12px;font-weight:700;color:#7a5200;background:#fde9b8;border-radius:99px;padding:2px 9px}
+.doa{border-top:1px solid var(--garis)}.doa:first-of-type{border-top:0}
+.doa summary{list-style:none;cursor:pointer;padding:14px 0;font-weight:600;font-size:17px;display:flex;justify-content:space-between;gap:10px}
+.doa summary::-webkit-details-marker{display:none}.doa summary::after{content:"+";font:300 24px/1 Outfit,system-ui,sans-serif;color:var(--lembut)}
+.doa[open] summary::after{content:"−"}
+.arab{direction:rtl;font-size:26px;line-height:2;margin:0 0 8px;font-family:"Amiri","Scheherazade New","Noto Naskh Arabic","Traditional Arabic",serif;color:var(--tinta)}
+.latin{font-style:italic;color:var(--tinta)!important}
+.cek{list-style:none;margin:0;padding:0}
+.cek label{display:flex;align-items:center;gap:12px;min-height:50px;border-top:1px solid var(--garis);font-size:16px;cursor:pointer}
+.cek li:first-child label{border-top:0}
+.cek input{width:24px;height:24px;accent-color:#0f766e;flex:none}
+.cek input:checked+span{color:var(--lembut);text-decoration:line-through}
+.hitung{font-weight:600;color:var(--aksen)!important}
+.orang{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--garis)}
+.orang:first-of-type{border-top:0}
+.orang i{flex:none;width:44px;height:44px;border-radius:50%;background:#e2e8f0;display:grid;place-items:center;font-style:normal;font-weight:700}
+.orang b{display:block}.orang span{color:var(--lembut);font-size:14px}
+.orang em{margin-left:auto;font-style:normal;font-weight:600;font-size:14px;white-space:nowrap}
+.isian{display:grid;gap:10px;margin-bottom:12px}
+.isian label{font-size:13px;font-weight:600;color:var(--lembut)}
+.tersesat{background:#15171a;color:#fff;border-radius:22px;padding:20px;text-align:center}
+.tersesat .arab{color:#fff;font-size:24px}.tersesat p{color:#cbd5e1;font-size:14px;margin:0 0 6px}
+.tersesat h3{font-size:24px;margin:6px 0}
+.menu{position:fixed;left:0;right:0;bottom:0;padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:none;justify-content:center;z-index:5}
+.menu.tampil{display:flex}
+.menu nav{display:flex;gap:2px;padding:6px;border-radius:999px;width:100%;max-width:520px}
+.menu button{flex:1;min-height:50px;border-radius:999px;font-weight:600;font-size:13px;color:var(--lembut)}
+.menu button.on{background:#15171a;color:#fff}
+.penjual ul{margin:0 0 12px;padding-left:20px;color:var(--lembut)}.penjual li{margin-bottom:6px}
+</style>
+</head>
+<body>
+<div class="pita">Ini contoh. Nama travel, jadwal, doa, dan kontak diganti dengan milik travel Anda. <a href="mailto:ninja.casn@gmail.com?subject=Aplikasi%20saku%20jamaah">Tanya lewat email</a></div>
+<div class="bungkus">
+ <div class="kaca kepala">
+  <div class="logo">NT</div>
+  <div><b>Nama Travel Anda</b><small>Rombongan 14 Februari, 9 hari</small></div>
+  <span class="luring" id="luring">Daring</span>
+ </div>
+
+ <section class="layar aktif" id="L-kode">
+  <div class="kaca kartu">
+   <h1>Saku Jamaah</h1>
+   <p>Jadwal, doa, daftar bawaan, dan kontak pembimbing rombongan Anda dalam satu tempat. Masukkan kode rombongan dari travel.</p>
+   <div class="kode"><input id="isiKode" maxlength="8" autocomplete="off" autocapitalize="characters" aria-label="Kode rombongan" placeholder="KODE"></div>
+   <p class="salah" id="salahKode" role="alert"></p>
+   <button class="btn" id="tombolKode">Buka</button>
+   <p class="petunjuk" style="margin-top:14px">Untuk contoh ini, kodenya <b>UMRAH</b>. Tiap rombongan punya kode sendiri.</p>
+  </div>
+ </section>
+
+ <section class="layar" id="L-hari">
+  <div class="kabar"><b>Perubahan jadwal</b>Bus ke Madinah hari ke-6 berangkat 07.30, bukan 08.00. Kumpul di lobi 07.00.<br><small>Dikirim pembimbing, 18 Feb 21.10</small></div>
+  <div class="kaca kartu">
+   <h2 id="judulHari">Hari ke-1</h2>
+   <div class="hari" id="pilihHari"></div>
+   <ul class="acara" id="acara"></ul>
+  </div>
+ </section>
+
+ <section class="layar" id="L-doa">
+  <div class="kaca kartu">
+   <h2>Doa dan bacaan</h2>
+   <p>Bisa dibuka tanpa internet. Ikuti arahan pembimbing rombongan.</p>
+   <div id="daftarDoa"></div>
+  </div>
+ </section>
+
+ <section class="layar" id="L-bawa">
+  <div class="kaca kartu">
+   <h2>Daftar bawaan</h2>
+   <p class="hitung" id="hitung"></p>
+   <ul class="cek" id="cek"></ul>
+  </div>
+ </section>
+
+ <section class="layar" id="L-kontak">
+  <div class="kaca kartu">
+   <h2>Pembimbing dan petugas</h2>
+   <div class="orang"><i>UA</i><div><b>Ustaz Ahmad</b><span>Pembimbing ibadah</span></div><em>0812-0000-0001</em></div>
+   <div class="orang"><i>BR</i><div><b>Bu Rina</b><span>Ketua rombongan</span></div><em>0812-0000-0002</em></div>
+   <div class="orang"><i>PF</i><div><b>Pak Fahri</b><span>Petugas di Makkah</span></div><em>+966 50 000 0003</em></div>
+   <p style="margin:10px 0 0;font-size:13px">Nomor di atas hanya contoh. Di aplikasi asli, nomor bisa langsung ditekan untuk menelepon.</p>
+  </div>
+  <div class="kaca kartu">
+   <h2>Kartu saya</h2>
+   <p>Disimpan di HP ini saja, tidak dikirim ke mana pun.</p>
+   <div class="isian">
+    <div><label for="nama">Nama</label><input id="nama" autocomplete="off" placeholder="Nama jamaah"></div>
+    <div><label for="kamar">Nomor kamar</label><input id="kamar" autocomplete="off" inputmode="numeric" placeholder="Misalnya 1207"></div>
+   </div>
+   <div class="tersesat">
+    <p>Tunjukkan layar ini ke petugas bila terpisah dari rombongan</p>
+    <p class="arab">أنا معتمر من إندونيسيا. من فضلك ساعدني للوصول إلى فندقي</p>
+    <p>Saya jamaah umrah dari Indonesia. Tolong bantu saya kembali ke hotel saya.</p>
+    <h3>Hotel Contoh Makkah</h3>
+    <p id="kartuSaya">Nama dan kamar belum diisi</p>
+   </div>
+  </div>
+  <div class="kaca kartu penjual">
+   <h2>Untuk pemilik travel</h2>
+   <ul>
+    <li>Tiap rombongan mendapat kode dan jadwalnya sendiri.</li>
+    <li>Kalau jadwal berubah, Anda kabari kami, lalu semua jamaah melihat perubahan itu di layar pertama.</li>
+    <li>Jamaah memasang dari browser, tanpa toko aplikasi, dan tetap bisa membuka jadwal dan doa saat tidak ada internet.</li>
+    <li>Nama, warna, logo, doa, dan daftar bawaan mengikuti travel Anda. Kami yang memasang dan merawat.</li>
+   </ul>
+   <a class="btn" href="mailto:ninja.casn@gmail.com?subject=Aplikasi%20saku%20jamaah" style="text-decoration:none">Tanya lewat email</a>
+  </div>
+ </section>
+</div>
+
+<div class="menu" id="menu"><nav class="kaca">
+ <button data-ke="hari" class="on">Jadwal</button><button data-ke="doa">Doa</button><button data-ke="bawa">Bawaan</button><button data-ke="kontak">Kontak</button>
+</nav></div>
+
+<script>
+const $=s=>document.querySelector(s),KUNCI='saku-jamaah-contoh';
+let simpan={};try{simpan=JSON.parse(localStorage.getItem(KUNCI))||{}}catch(e){}
+const tulis=()=>{try{localStorage.setItem(KUNCI,JSON.stringify(simpan))}catch(e){}};
+
+const JADWAL=[
+ {tgl:'14 Feb',kota:'Jakarta',acara:[['13.00','Kumpul di Terminal 3','Pintu 4, cari bendera rombongan'],['17.10','Terbang ke Jeddah','Pakaian ihram dibawa di tas kabin']]},
+ {tgl:'15 Feb',kota:'Makkah',acara:[['00.30','Tiba di Jeddah','Imigrasi, lalu bus ke Makkah'],['04.00','Masuk hotel','Hotel Contoh Makkah, 350 m dari Masjidil Haram'],['09.00','Umrah pertama','Tawaf, sai, tahalul bersama pembimbing']]},
+ {tgl:'16 Feb',kota:'Makkah',acara:[['04.30','Subuh di Masjidil Haram','Berangkat bersama dari lobi'],['09.00','Ibadah mandiri',''],['20.00','Kajian malam','Ruang pertemuan lantai 2']]},
+ {tgl:'17 Feb',kota:'Makkah',acara:[['07.00','Ziarah kota Makkah','Jabal Tsur, Arafah, Mina, Jabal Nur'],['13.00','Kembali ke hotel',''],['16.00','Umrah kedua (pilihan)','Miqat dari Ji\'ranah']]},
+ {tgl:'18 Feb',kota:'Makkah',acara:[['04.30','Subuh di Masjidil Haram',''],['09.00','Ibadah mandiri',''],['20.30','Tawaf wada','Koper besar ditaruh di depan kamar pukul 21.30']]},
+ {tgl:'19 Feb',kota:'Madinah',acara:[['07.00','Kumpul di lobi','Bawa tas kecil saja',1],['07.30','Bus ke Madinah','Perjalanan sekitar 5 jam',1],['14.00','Masuk hotel Madinah','Hotel Contoh Madinah, 200 m dari Masjid Nabawi']]},
+ {tgl:'20 Feb',kota:'Madinah',acara:[['04.30','Subuh di Masjid Nabawi',''],['08.00','Raudhah','Sesuai jadwal izin rombongan'],['16.00','Ziarah makam Baqi','']]},
+ {tgl:'21 Feb',kota:'Madinah',acara:[['07.00','Ziarah kota Madinah','Masjid Quba, Jabal Uhud, kebun kurma'],['13.00','Kembali ke hotel',''],['20.00','Pengarahan pulang','Timbang koper, maksimal 23 kg']]},
+ {tgl:'22 Feb',kota:'Pulang',acara:[['06.00','Koper di depan kamar',''],['09.00','Bus ke bandara Madinah',''],['13.20','Terbang ke Jakarta','Tiba 23 Feb pukul 03.40']]}
+];
+const DOA=[
+ ['Niat umrah','لَبَّيْكَ اللّٰهُمَّ عُمْرَةً','Labbaika Allahumma \'umratan.','Aku penuhi panggilan-Mu, ya Allah, untuk berumrah.'],
+ ['Talbiyah','لَبَّيْكَ اللّٰهُمَّ لَبَّيْكَ، لَبَّيْكَ لَا شَرِيْكَ لَكَ لَبَّيْكَ، إِنَّ الْحَمْدَ وَالنِّعْمَةَ لَكَ وَالْمُلْكَ، لَا شَرِيْكَ لَكَ','Labbaika Allahumma labbaik, labbaika la syarika laka labbaik, innal hamda wan ni\'mata laka wal mulk, la syarika lak.','Aku penuhi panggilan-Mu, ya Allah. Tiada sekutu bagi-Mu. Segala puji, nikmat, dan kerajaan adalah milik-Mu. Tiada sekutu bagi-Mu.'],
+ ['Masuk masjid','اللّٰهُمَّ افْتَحْ لِيْ أَبْوَابَ رَحْمَتِكَ','Allahummaftah li abwaba rahmatik.','Ya Allah, bukakanlah untukku pintu-pintu rahmat-Mu.'],
+ ['Di antara Rukun Yamani dan Hajar Aswad','رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ','Rabbana atina fid dunya hasanah, wa fil akhirati hasanah, wa qina \'adzaban nar.','Ya Tuhan kami, berilah kami kebaikan di dunia dan kebaikan di akhirat, dan lindungilah kami dari azab neraka.'],
+ ['Saat mendaki Shafa','إِنَّ الصَّفَا وَالْمَرْوَةَ مِنْ شَعَائِرِ اللّٰهِ','Innas shafa wal marwata min sya\'airillah.','Sesungguhnya Shafa dan Marwah termasuk syiar Allah.']
+];
+const BAWA=['Paspor dan visa','Kartu identitas rombongan','Kain ihram atau mukena','Sabuk ihram','Sandal dan kantong sandal','Obat pribadi','Masker dan penyanitasi tangan','Botol minum','Pengisi daya dan colokan kaki tiga','Uang riyal secukupnya','Gunting kecil untuk tahalul (di koper besar)','Fotokopi paspor'];
+
+function ke(nama){
+ document.querySelectorAll('.layar').forEach(l=>l.classList.toggle('aktif',l.id==='L-'+nama));
+ document.querySelectorAll('#menu button').forEach(b=>b.classList.toggle('on',b.dataset.ke===nama));
+ $('#menu').classList.toggle('tampil',nama!=='kode');
+ scrollTo(0,0);
+}
+function hari(i){
+ simpan.hari=i;tulis();
+ const h=JADWAL[i];
+ $('#judulHari').textContent='Hari ke-'+(i+1)+', '+h.tgl+' · '+h.kota;
+ document.querySelectorAll('#pilihHari button').forEach((b,n)=>{b.classList.toggle('on',n===i);if(n===i)b.parentNode.scrollLeft=Math.max(0,b.offsetLeft-b.parentNode.offsetLeft-120)});
+ $('#acara').innerHTML='';
+ h.acara.forEach(a=>{
+  const li=document.createElement('li'),t=document.createElement('time'),d=document.createElement('div'),b=document.createElement('b');
+  t.textContent=a[0];b.textContent=a[1];d.append(b);
+  if(a[2]){const s=document.createElement('span');s.textContent=a[2];d.append(s)}
+  if(a[3]){const u=document.createElement('span');u.className='ubah';u.textContent='Jadwal berubah';d.append(document.createElement('br'),u)}
+  li.append(t,d);$('#acara').append(li);
+ });
+}
+JADWAL.forEach((h,i)=>{const b=document.createElement('button');b.innerHTML='Hari<b>'+(i+1)+'</b>';b.setAttribute('aria-label','Hari ke-'+(i+1));b.onclick=()=>hari(i);$('#pilihHari').append(b)});
+DOA.forEach(d=>{
+ const e=document.createElement('details');e.className='doa';
+ const s=document.createElement('summary');s.textContent=d[0];
+ const a=document.createElement('p');a.className='arab';a.lang='ar';a.textContent=d[1];
+ const l=document.createElement('p');l.className='latin';l.textContent=d[2];
+ const m=document.createElement('p');m.textContent=d[3];
+ e.append(s,a,l,m);$('#daftarDoa').append(e);
+});
+simpan.bawa=simpan.bawa||{};
+function hitung(){const n=BAWA.filter((_,i)=>simpan.bawa[i]).length;$('#hitung').textContent=n+' dari '+BAWA.length+' sudah siap'}
+BAWA.forEach((t,i)=>{
+ const li=document.createElement('li'),lb=document.createElement('label'),c=document.createElement('input'),s=document.createElement('span');
+ c.type='checkbox';c.checked=!!simpan.bawa[i];s.textContent=t;
+ c.onchange=()=>{simpan.bawa[i]=c.checked;tulis();hitung()};
+ lb.append(c,s);li.append(lb);$('#cek').append(li);
+});
+hitung();
+function kartu(){
+ const n=(simpan.nama||'').trim(),k=(simpan.kamar||'').trim();
+ $('#kartuSaya').textContent=n||k?[n,k&&'Kamar '+k].filter(Boolean).join(' · '):'Nama dan kamar belum diisi';
+}
+['nama','kamar'].forEach(id=>{const e=$('#'+id);e.value=simpan[id]||'';e.oninput=()=>{simpan[id]=e.value;tulis();kartu()}});
+kartu();
+function buka(){
+ const v=$('#isiKode').value.trim().toUpperCase();
+ if(v==='UMRAH'){simpan.masuk=1;tulis();ke('hari')}
+ else $('#salahKode').textContent=v?'Kode belum cocok. Tanyakan ke ketua rombongan.':'Isi kodenya dulu.';
+}
+$('#tombolKode').onclick=buka;
+$('#isiKode').addEventListener('keydown',e=>{if(e.key==='Enter')buka()});
+document.querySelectorAll('#menu button').forEach(b=>b.onclick=()=>ke(b.dataset.ke));
+hari(Math.min(simpan.hari??5,JADWAL.length-1));
+if(simpan.masuk)ke('hari');
+
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){
+ navigator.serviceWorker.register('saku-sw.js',{scope:'./demo-saku-jamaah'}).then(()=>navigator.serviceWorker.ready).then(()=>{
+  const l=$('#luring');l.textContent='Siap luring';l.classList.add('siap');
+ }).catch(()=>{});
+}
+</script>
+</body>
+</html>
