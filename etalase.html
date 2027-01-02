@@ -146,7 +146,8 @@ function pembuat(){
 var m=location.hash.match(/^#e=([A-Za-z0-9_-]+)$/),d=null;
 if(m){try{d=bersih(dec(m[1]))}catch(e){d=null}}
 if(d&&d.n&&d.p.length)tampil(d);else pembuat();
-window.addEventListener('hashchange',function(){location.reload()});
+// Muat ulang hanya saat berpindah ke atau dari sebuah etalase (#e=...); tautan dalam halaman seperti #form tidak memuat ulang.
+window.addEventListener('hashchange',function(){if(m||/^#e=/.test(location.hash))location.reload()});
 })();
 </script>
 </body>
