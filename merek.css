@@ -118,3 +118,5 @@ body.cat .mk-top,body.cat .mk-demo{display:none}
 @media(min-width:900px){.mk-dapat{grid-template-columns:1fr 1fr;column-gap:40px}.mk-langkah{grid-template-columns:repeat(3,1fr);gap:28px}.mk-hp img{width:48%;max-width:none}.mk-utama.satu{grid-row:span 1}}
 @media(prefers-reduced-motion:reduce){.mk *{transition:none!important}}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.kaca,.mk .qcard,.mk .ncard{background:rgba(255,255,255,.92)}}
+/* HP: efek kaca di kartu soal membuat tombol bawah (position:fixed) menempel ke kartu, bukan ke layar, sehingga menutupi pilihan E. */
+@media(max-width:860px){.mk .qcard{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(255,255,255,.9)}}
